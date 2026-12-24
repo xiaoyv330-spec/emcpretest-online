@@ -88,6 +88,10 @@ def validate_quality_gate(payload: dict, whitelist_urls: set[str]) -> list[str]:
     if not (30 <= len(seo_title) <= 60):
         errors.append(f"seo_title length {len(seo_title)} exceeds hard cap <= 60")
 
+    desc = str(payload.get("description", "")).strip()
+    if not (120 <= len(desc) <= 158):
+        errors.append(f"description length {len(desc)} outside 120-158 char range")
+
     takeaway = str(payload.get("takeaway", "")).strip()
     tk_words = len(takeaway.split())
     if not (40 <= tk_words <= 65):
@@ -156,9 +160,13 @@ def validate_quality_gate(payload: dict, whitelist_urls: set[str]) -> list[str]:
             except Exception as exc:
                 errors.append(f"Whitelist URL request error ({cu}): {exc}")
 
+    question_h2s = sum(1 for h in re.findall(r"^## .+", body, re.M) if h.strip().endswith("?"))
+    if question_h2s < 2:
+        errors.append(f"Expected >= 2 question-style H2 headings ending in '?' (found {question_h2s})")
+
     faqs = payload.get("faqs", [])
-    if not (2 <= len(faqs) <= 4):
-        errors.append(f"FAQ count {len(faqs)} outside 2-4 range")
+    if not (2 <= len(faqs) <= 5):
+        errors.append(f"FAQ count {len(faqs)} outside 2-5 range")
 
     return errors
 
@@ -196,7 +204,7 @@ def main() -> int:
     topic = pending[0]
     published_siblings = [t for t in topics_data["topics"] if t.get("status") == "published"][-6:]
     template_id, template_desc = random.choice(TEMPLATES)
-    faq_count = random.choice([2, 3, 4])
+    faq_count = random.choice([2, 3, 4, 5])
     author_id = random.choice(AUTHORS)
 
     stage1_prompt = f"""Write an authoritative, practical engineering lab note in English for {SITE_DOMAIN}.
@@ -208,15 +216,15 @@ Structure template ({template_id}): {template_desc}
 
 STRICT CONSTRAINTS:
 1. Return valid JSON ONLY with keys:
-   title (50-68 chars H1), seo_title (strictly <= 60 chars for HTML <title>), description (110-160 chars), category (short 2-3 words),
+   title (50-68 chars H1), seo_title (strictly <= 60 chars for HTML <title>), description (125-155 chars), category (short 2-3 words),
    takeaway (45-60 words with concrete numerical values),
-   body_markdown (950-1200 words, H2/H3 sections, short 25-45 word paragraphs),
+   body_markdown (950-1200 words, H2/H3 sections, short 25-45 word paragraphs; make 2-3 core troubleshooting/decision H2 headings natural questions ending in '?' while keeping formula/data table H2s crisp),
    faqs (exact array of {faq_count} objects with keys q and a),
    citations (1-3 items picked verbatim from WHITELIST below),
    chart_spec (object with chart_type: "line" or "bar", chart_title, x_label, y_label, x_log: boolean, x_values: array, series: [{{name, values}}], og_metric, figcaption, chart_alt).
 2. Inside body_markdown, include:
    - One native HTML table wrapped as:
-     <div class="{TABLE_WRAP_CLASS}"><table><caption>...</caption><thead><tr><th scope="col">...</th></tr></thead><tbody>...</tbody></table></div><p class="{SCROLL_HINT_CLASS}" data-nosnippet>Swipe horizontally to view full measurement table &rarr;</p>
+     <div class="{TABLE_WRAP_CLASS}"><table><caption>...</caption><thead><tr><th scope="col">...</th></tr></thead><tbody>...</tbody></table></div><p class="{SCROLL_HINT_CLASS}" data-nosnippet>Scroll laterally for full sweep columns.</p>
    - Outbound <a href="..." rel="noopener noreferrer"> links matching ONLY the exact URLs in your chosen citations from WHITELIST.
    - 2 internal links to sibling notes on {SITE_DOMAIN} using exact paths from SIBLING_NOTES below (format: <a href="{URL_PREFIX}slug/">...</a>).
 3. NEVER use AI clichés (delve, tapestry, crucial, in conclusion, landscape, game-changer, seamless, revolutionize, pivotal, vibrant, multifaceted, furthermore, moreover).
@@ -293,7 +301,7 @@ DRAFT_JSON:
         chart_json_path.unlink(missing_ok=True)
         return 1
 
-    related_slugs = [s["slug"] for s in published_siblings[:3]]
+    related_slugs = [s["slug"] for s in published_siblings[:2]]
     frontmatter = {
         "title": payload["title"],
         "seoTitle": payload["seo_title"],

@@ -1,21 +1,49 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import { CONTRIBUTORS } from '../data/site';
+import { CONTRIBUTORS, SITE_META, getOrgNode } from '../data/site';
 
 const deskList = Object.values(CONTRIBUTORS);
+const pageUrl = `${SITE_META.origin}/about/`;
+const description = 'Independent editorial review standards, pre-compliance bench validation workflow, and non-commercial scope of EMC Pretest Lab Notes.';
+
+const schema = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    getOrgNode(),
+    {
+      '@type': 'AboutPage',
+      '@id': `${pageUrl}#about`,
+      url: pageUrl,
+      name: 'About & Editorial Methodology | EMC Pretest Lab Notes',
+      description,
+      inLanguage: 'en-US',
+      mainEntity: { '@id': SITE_META.orgId },
+      publisher: { '@id': SITE_META.orgId },
+    },
+  ],
+};
 ---
 <BaseLayout
   title="About & Editorial Methodology | EMC Pretest Lab Notes"
-  description="Editorial methodology, instrumentation bench scope, and contributor desks for EMC Pretest Lab Notes."
+  description={description}
   canonicalPath="/about/"
+  jsonLd={schema}
 >
   <h1 class="emc-h1">About EMC Pretest Lab Notes</h1>
   <div class="emc-prose">
     <p>
-      <strong>EMC Pretest Lab Notes</strong> is an independent technical publication documenting reproducible pre-compliance electromagnetic compatibility diagnostics, near-field probe workflows, and automotive emission triage.
+      <strong>EMC Pretest Lab Notes</strong> is an independent, non-commercial technical publication documenting reproducible pre-compliance electromagnetic compatibility diagnostics, near-field probe workflows, conducted LISN separation methods, and enclosure shielding verification. Our engineering articles exist strictly as open technical references for hardware designers preparing boards and harnesses before scheduling formal accredited test chamber time.
+    </p>
+    <h2>Cross-Verification &amp; Standards Governance</h2>
+    <p>
+      Every formula, threshold limit, and bench diagnostic trace published across this repository undergoes multi-step desk cross-verification prior to release. Test limit lines, detector bandwidth rules, and measurement distances are checked verbatim against official open and regulatory primary documents, including eCFR Title 47 Part 15 subparts, EUR-Lex Directive 2014/30/EU, published IEC standards abstracts, and SAE automotive bench practices.
     </p>
     <p>
-      Every published bench note cites official regulatory and standards publications including eCFR Title 47 Part 15, IEC Webstore standards, EUR-Lex Directive 2014/30/EU, SAE International, and ETSI. Pre-scan measurements and calculations support engineering debugging prior to accredited third-party chamber qualification.
+      When hardware debugging fixes are compared—such as buck regulator gate damping, common-mode choke insertion, or via-fenced shield cans—tabulated data records exact pre-scan probe geometry, standoff height, and instrumentation detector modes so engineers can distinguish relative attenuation trends from absolute far-field compliance readings. Solid-sheet shielding calculations are bounded realistically against aperture leakage and 120 dB practical enclosure limits rather than unphysical idealized numbers.
+    </p>
+    <h2>Editorial Independence &amp; Conflict Policy</h2>
+    <p>
+      EMC Pretest Lab Notes accepts zero hardware vendor sponsorships, component placement fees, affiliate commissions, or paid testing advertisements. Reference tool values, ferrite choke comparisons, and probe geometries represent generic electromagnetic physics benchmarks rather than commercial product endorsements. Corrections reported by practicing engineers are audited directly against cited standards editions and logged transparently inside our static revision history.
     </p>
     <h2>Editorial Desks &amp; Technical Scope</h2>
     <ul>

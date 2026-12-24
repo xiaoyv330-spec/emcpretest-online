@@ -2,7 +2,7 @@
 import { getCollection } from 'astro:content';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import SkinDepthCalculator from '../components/SkinDepthCalculator.astro';
-import { SITE_META } from '../data/site';
+import { SITE_META, getOrgNode, formatEmcDate } from '../data/site';
 
 const allNotes = (await getCollection('notes')).sort(
   (a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf()
@@ -10,22 +10,18 @@ const allNotes = (await getCollection('notes')).sort(
 
 const homeSchema = {
   '@context': 'https://schema.org',
-  '@type': 'WebSite',
-  name: SITE_META.brand,
-  url: SITE_META.origin,
-  description: SITE_META.tagline,
-  publisher: {
-    '@type': 'Organization',
-    name: SITE_META.brand,
-    url: SITE_META.origin,
-    email: SITE_META.email,
-    logo: {
-      '@type': 'ImageObject',
-      url: SITE_META.logoUrl,
-      width: 512,
-      height: 512,
+  '@graph': [
+    getOrgNode(),
+    {
+      '@type': 'WebSite',
+      '@id': `${SITE_META.origin}/#website`,
+      name: SITE_META.brand,
+      url: SITE_META.origin,
+      description: SITE_META.tagline,
+      inLanguage: 'en-US',
+      publisher: { '@id': SITE_META.orgId },
     },
-  },
+  ],
 };
 ---
 <BaseLayout
@@ -34,33 +30,37 @@ const homeSchema = {
   canonicalPath="/"
   jsonLd={homeSchema}
 >
-  <section class="emc-hero">
-    <span class="emc-badge">RF &amp; Automotive EMC Pre-Compliance</span>
-    <h1 class="emc-h1">Bench-Level EMC Pre-Testing &amp; Radiated Troubleshooting Notes</h1>
-    <p class="emc-lead">
-      Measured diagnostics covering CISPR 25 automotive receiver protection, FCC Part 15B radiated and conducted limits, near-field H/E probe mapping, and enclosure seam shielding physics.
-    </p>
-    <div class="emc-cta-row">
-      <a href="/calculator/" class="emc-cta-btn">Launch Skin Depth Calculator</a>
-      <a href="/about/" class="emc-cta-btn emc-cta-secondary">Bench Methodology</a>
+  <section class="emc-tool-hero" aria-labelledby="emc-home-h1">
+    <div class="emc-hero-intro">
+      <h1 id="emc-home-h1" class="emc-h1">RF &amp; Automotive EMC Pre-Test Bench Toolset</h1>
+      <p class="emc-lead">
+        Bench-level diagnostics for CISPR 25 automotive receiver noise, FCC Part 15B harmonic limits, near-field H/E probing, and shield seam cutoffs.
+      </p>
+      <p class="emc-hero-note">
+        Model shield skin depth and aperture limits interactively at right, or open a full troubleshooting bench note below before booking an accredited ALSE or 3 m chamber.
+      </p>
+    </div>
+    <div class="emc-hero-tool">
+      <SkinDepthCalculator compact={true} />
     </div>
   </section>
 
-  <section aria-labelledby="latest-notes-heading">
-    <h2 id="latest-notes-heading">Published Engineering Notes</h2>
-    <div class="emc-card-grid">
+  <section aria-labelledby="latest-notes-heading" class="emc-list-section">
+    <h2 id="latest-notes-heading" class="emc-section-heading">Published Bench Notes</h2>
+    <div class="emc-note-rows">
       {allNotes.map((note) => (
-        <article class="emc-note-card">
-          <div>
-            <span class="emc-badge">{note.data.standardRef}</span>
+        <article class="emc-note-row">
+          <div class="emc-row-main">
             <h3><a href={`/notes/${note.id}/`}>{note.data.title}</a></h3>
-            <p>{note.data.description}</p>
+            <span class="emc-badge">{note.data.standardRef}</span>
           </div>
-          <a href={`/notes/${note.id}/`} class="emc-cta-btn">Read Lab Note</a>
+          <div class="emc-row-meta">
+            <time class="emc-row-date" datetime={note.data.pubDate.toISOString()}>{formatEmcDate(note.data.pubDate)}</time>
+            <p class="emc-row-desc">{note.data.description}</p>
+            <a href={`/notes/${note.id}/`} class="emc-row-cta">Open Note &rarr;</a>
+          </div>
         </article>
       ))}
     </div>
   </section>
-
-  <SkinDepthCalculator />
 </BaseLayout>

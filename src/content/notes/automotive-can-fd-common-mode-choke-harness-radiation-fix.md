@@ -22,6 +22,8 @@ faqs:
     a: "Keep the split 60.4 ohm plus 4.7 nF network on the transceiver side or bus side per OEM topology because it shunts high-frequency common-mode skew where the choke impedance rolls off."
   - q: "Does a common-mode choke affect CAN FD bus-off wake-up or ringing?"
     a: "Excessive leakage inductance above 1.2 uH can ring with bus capacitance during dominant-to-recessive transitions, so select bifilar-wound chokes rated under 0.5 uH leakage inductance."
+  - q: "Where should ESD protection diodes sit relative to the CAN FD common-mode choke?"
+    a: "Place automotive CAN ESD diodes on the connector side of the common-mode choke so external transient energy shunts straight to chassis return before reaching the high-impedance choke windings."
 citations:
   - code: "SAE J1113-1"
     title: "SAE J1113-1 — Electromagnetic Compatibility Measurement Procedures for Vehicle Components"
@@ -40,7 +42,7 @@ Measured along a 1.7 m bench harness under <a href="https://www.sae.org/standard
 
 Even a 3 ns asymmetry between CANH rising and CANL falling edges injects tens of millivolts of common-mode potential onto the harness. That tiny imbalance produces enough cable current to fail radiated emissions unless attenuated right at the ECU connector.
 
-## Choke Inductance vs Self-Resonant Frequency Trade-Offs
+## How Do Choke Inductance and Self-Resonant Frequency Trade Off at VHF?
 
 Selecting a common-mode choke purely by 100 kHz inductance often backfires in the 76 MHz to 108 MHz FM band. Adding extra winding turns raises nominal inductance from 51 uH to 100 uH while increasing inter-turn parasitic capacitance.
 
@@ -97,7 +99,7 @@ Always verify differential mode insertion loss Sdd21 as well as common-mode atte
   </tbody>
 </table>
 </div>
-<p class="emc-scroll-hint" data-nosnippet>Swipe horizontally to view full measurement table &rarr;</p>
+<p class="emc-scroll-hint" data-nosnippet>Scroll laterally for full sweep columns.</p>
 
 ## Split Termination and ESD Diode Placement Order
 
@@ -127,7 +129,7 @@ Cheap unshielded CAN twisted pairs with loose twist pitch (fewer than 20 twists 
 
 Pair balanced PCB trace routing with symmetrical pull-up or biasing networks so neither CANH nor CANL sees extra parasitic pad capacitance. Even a 4 pF asymmetry at the connector pins injects measurable common-mode current straight onto the 1.7 m test bundle.
 
-## Preventing Choke Core Saturation From Bus DC Offset
+## How Do You Prevent Choke Core Saturation From Bus DC Offset?
 
 Common-mode chokes rely on opposing magnetic flux from balanced differential currents canceling inside the ferrite core. When a transceiver short-circuit fault or large ground-offset current flows unevenly through CANH and CANL, net common-mode DC current saturates high-permeability MnZn cores quickly.
 

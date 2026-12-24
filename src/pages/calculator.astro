@@ -1,11 +1,39 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import SkinDepthCalculator from '../components/SkinDepthCalculator.astro';
+import { SITE_META, getOrgNode } from '../data/site';
+
+const pageUrl = `${SITE_META.origin}/calculator/`;
+const description = 'Interactive RF engineering calculator for conductor skin depth, shield absorption loss, near-field crossover, and seam slot cutoff limits.';
+
+const schema = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    getOrgNode(),
+    {
+      '@type': 'WebApplication',
+      '@id': `${pageUrl}#app`,
+      name: 'Skin Depth & Near-Field EMC Calculator',
+      url: pageUrl,
+      applicationCategory: 'EngineeringApplication',
+      operatingSystem: 'Web Browser',
+      inLanguage: 'en-US',
+      description,
+      offers: {
+        '@type': 'Offer',
+        price: '0',
+        priceCurrency: 'USD',
+      },
+      publisher: { '@id': SITE_META.orgId },
+    },
+  ],
+};
 ---
 <BaseLayout
   title="Skin Depth & Near-Field EMC Calculator | EMC Pretest"
-  description="Interactive RF engineering tool for calculating conductor skin depth, absorption and reflection loss, and enclosure slot cutoff frequency."
+  description={description}
   canonicalPath="/calculator/"
+  jsonLd={schema}
 >
   <h1 class="emc-h1">Skin Depth &amp; Near-Field Attenuation Calculator</h1>
   <p class="emc-lead">

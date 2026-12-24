@@ -1,6 +1,6 @@
 ---
 import '../styles/emc-lab.css';
-import { SITE_META } from '../data/site';
+import { SITE_META, getOrgNode } from '../data/site';
 
 interface Props {
   title: string;
@@ -24,6 +24,22 @@ const {
 
 const canonicalUrl = new URL(canonicalPath, SITE_META.origin).toString();
 const fullOgImage = new URL(ogImage, SITE_META.origin).toString();
+const schemaPayload = jsonLd ?? {
+  '@context': 'https://schema.org',
+  '@graph': [
+    getOrgNode(),
+    {
+      '@type': 'WebPage',
+      '@id': `${canonicalUrl}#webpage`,
+      url: canonicalUrl,
+      name: title,
+      description,
+      inLanguage: 'en-US',
+      isPartOf: { '@id': `${SITE_META.origin}/#website` },
+      publisher: { '@id': SITE_META.orgId },
+    },
+  ],
+};
 ---
 <!DOCTYPE html>
 <html lang="en-US">
@@ -52,9 +68,7 @@ const fullOgImage = new URL(ogImage, SITE_META.origin).toString();
   <meta name="twitter:description" content={description} />
   <meta name="twitter:image" content={fullOgImage} />
   <link rel="alternate" type="application/rss+xml" title={SITE_META.brand} href="/rss.xml" />
-  {jsonLd && (
-    <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
-  )}
+  <script type="application/ld+json" set:html={JSON.stringify(schemaPayload)} />
 </head>
 <body class="emc-body">
   <header class="emc-topbar" data-nosnippet>
@@ -92,7 +106,7 @@ const fullOgImage = new URL(ogImage, SITE_META.origin).toString();
       <div>
         <strong>{SITE_META.brand}</strong>
         <p>{SITE_META.tagline}</p>
-        <p>Editorial desk: <a href={`mailto:${SITE_META.email}`}>{SITE_META.email}</a></p>
+        <p>Desk inbox: <a class="emc-foot-mail" href={`mailto:${SITE_META.email}`}>{SITE_META.email}</a></p>
       </div>
       <div>
         <strong>Lab Resources</strong>

@@ -20,10 +20,6 @@ faqs:
     a: "Above 100 MHz, solid copper or aluminum walls already exceed 100 skin depths, so virtually all leakage escapes through fastener gaps, display cutouts, and ventilation apertures rather than through bulk metal."
   - q: "What is the maximum safe fastener spacing for a 2.4 GHz Wi-Fi module shield?"
     a: "At 2.4 GHz, wavelength is 125 mm, so keeping continuous un-gasketed seam gaps below 6.2 mm (lambda over twenty) preserves at least 20 dB of aperture margin."
-  - q: "When does magnetic permeability matter more than electrical conductivity?"
-    a: "Below 1 MHz in near-field magnetic fields, skin depth in non-magnetic copper or aluminum becomes thick relative to thin foil, making high-permeability steel or nickel-iron alloys superior."
-  - q: "How does anodizing affect aluminum enclosure shielding?"
-    a: "Clear or black sulfuric anodizing forms an insulating aluminum oxide barrier above 10 Mohm, turning the entire lid perimeter into a single radiating slot unless masked or treated with trivalent chromate conversion."
 citations:
   - code: "IEC 61000-4-23"
     title: "IEC 61000-4-23:2000 — Test Methods for HEMP and Radiated Protective Devices"
@@ -107,7 +103,7 @@ Use our interactive <a href="/calculator/">Skin Depth &amp; Near-Field Attenuati
   </tbody>
 </table>
 </div>
-<p class="emc-scroll-hint" data-nosnippet>Swipe horizontally to view full measurement table &rarr;</p>
+<p class="emc-scroll-hint" data-nosnippet>Scroll laterally for full sweep columns.</p>
 
 ## Seam Slot Cutoff and Fastener Pitch Design
 
@@ -117,7 +113,7 @@ At 2.4 GHz, lambda over twenty equals 6.25 mm, which explains why a two-piece al
 
 Remember that conductive gaskets require consistent 25 percent to 35 percent compression deflection across every mating span. Over-thinning flanges or placing screws outside the gasket line bows the lid between fasteners and restores the radiating slot.
 
-## Board-Level Shield Can Ground Via Pitch
+## How Tight Must Board-Level Shield Can Ground Via Pitch Be?
 
 On multi-layer PCBs, the perimeter solder land of a board-level shield can forms an equivalent seam through the substrate dielectric. Because FR4 has a relative permittivity near 4.2, signal wavelength shrinks by roughly half inside the board.
 
@@ -143,7 +139,7 @@ Be cautious when mounting a 0.20 mm non-magnetic shield cover less than 2 mm abo
 
 Increasing inductor-to-cover clearance from 1.5 mm to 3.5 mm reduces eddy-current heating and cuts low-frequency magnetic coupling by roughly 6 dB. Alternatively, evaluate higher-permeability ferrous covers at sub-10 MHz frequencies where non-magnetic skin depth exceeds cover wall thickness.
 
-## Measuring Enclosure Attenuation With a Sniffer Loop
+## How Should Enclosure Attenuation Be Probed With a Sniffer Loop?
 
 Verify enclosure integrity directly on the bench using a 5 mm magnetic sniffer loop wired to a tracking generator or spectrum analyzer. First map peak amplitudes directly over the unshielded RF IC at a fixed 4 mm probe standoff height.
 

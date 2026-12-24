@@ -20,6 +20,12 @@ faqs:
     a: "A 50 percent duty-cycle square wave concentrates spectral energy in odd harmonics while 150 MHz also aligns more efficiently with 45 cm to 100 cm attached interface cables acting as quarter-wave antennas."
   - q: "How do I pick the right series damping resistor without violating SPI timing?"
     a: "Target a driver output plus series resistor sum matching the 50 ohm trace impedance, then verify setup and hold margins at the receiver pin using a 500 MHz active probe."
+  - q: "How much margin does a bench TEM cell scan need above the Class B limit?"
+    a: "Reserve at least a 4 dB to 6 dB pre-compliance buffer to account for uncalibrated cable dressing, antenna factor tolerances, and chamber turntable azimuth worst cases."
+  - q: "Can a split ground plane beneath a 50 MHz clock trace fail FCC Part 15B?"
+    a: "Yes; forcing return current around a slot enlarges the magnetic loop area sharply and raises 150 MHz common-mode voltage across attached shield braids."
+  - q: "When should spread-spectrum clock modulation be added versus PCB edge damping?"
+    a: "Use series termination and unbroken ground returns first to suppress real RF energy; add 0.5 percent to 1.5 percent spread-spectrum modulation only if residual narrowband peaks linger near limit lines."
 citations:
   - code: "47 CFR 15.109"
     title: "47 CFR 15.109 — Radiated Emission Limits (Class A and Class B)"
@@ -103,7 +109,7 @@ Slowing that transition from 0.7 ns to 2.6 ns drops the knee frequency to 135 MH
   </tbody>
 </table>
 </div>
-<p class="emc-scroll-hint" data-nosnippet>Swipe horizontally to view full measurement table &rarr;</p>
+<p class="emc-scroll-hint" data-nosnippet>Scroll laterally for full sweep columns.</p>
 
 ## Source Series Termination and Return Path Control
 
@@ -113,7 +119,7 @@ Subtract the GPIO driver internal output impedance, typically 15 ohm to 22 ohm f
 
 Equally important, audit Layer 2 beneath every clock segment for split power planes or unreferenced slot crossings. Whenever a clock switches layers between Layer 1 and Layer 4, place a ground return via within 1.5 mm of the signal via so return currents never detour across the board.
 
-## Separating Board Radiation from Cable Excitation
+## How Do We Separate PCB Board Radiation from Cable Excitation?
 
 During pre-scans, attach a ferrite clamp onto every external USB, Ethernet, and DC power cable, then compare spectra before and after clamping. If the 150 MHz spike drops by more than 8 dB with cable ferrites installed, common-mode ground bounce inside the PCB is driving the cables as dipole antennas.
 
@@ -121,13 +127,13 @@ Verify this diagnosis by probing the chassis connector ground shell against loca
 
 If ground bounce traces back to a noisy switching regulator adjacent to the clock IC, review our <a href="/notes/cispr-25-class-5-near-field-probe-buck-converter/">near-field buck converter troubleshooting steps</a> and verify enclosure seam continuity in <a href="/notes/skin-depth-shielding-enclosure-seam-aperture-attenuation-limits/">RF seam aperture limits</a>.
 
-## Quasi-Peak vs Peak Pre-Scan Margin Rules
+## When Should Pre-Scan Peak Sweeps Trigger Quasi-Peak Re-Measurement?
 
 Never assume a marginal 1 dB peak pass on a bench analyzer guarantees FCC certification. Continuous 50 MHz clocks produce nearly identical peak and quasi-peak amplitudes because pulse repetition frequency far exceeds the 120 kHz CISPR detector discharge time constant.
 
 When scanning in an open laboratory with ambient FM and VHF broadcast clutter, run a power-off baseline capture and mask ambient peaks rather than guessing. Confirm final margin using a calibrated biconical antenna positioned at 3 m over a conductive floor or inside a validated pre-compliance TEM cell.
 
-## Crystal Oscillator Placement and Local Guard Rings
+## How Do Crystal Placement and Guard Rings Curb Harmonic Leakage?
 
 Harmonic energy often escapes directly from the 25 MHz or 50 MHz crystal oscillator circuit before ever reaching external digital buses. Place the crystal body, load capacitors, and series damping resistor inside a tightly bounded copper island directly adjacent to the MCU clock pins.
 

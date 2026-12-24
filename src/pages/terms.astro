@@ -1,11 +1,31 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import { SITE_META } from '../data/site';
+import { SITE_META, getOrgNode } from '../data/site';
+
+const pageUrl = `${SITE_META.origin}/terms/`;
+const description = 'Engineering disclaimer, accredited chamber certification boundary, and editorial reference terms governing EMC Pretest Lab Notes content.';
+
+const schema = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    getOrgNode(),
+    {
+      '@type': 'WebPage',
+      '@id': `${pageUrl}#terms`,
+      url: pageUrl,
+      name: 'Terms of Reference | EMC Pretest Lab Notes',
+      description,
+      inLanguage: 'en-US',
+      publisher: { '@id': SITE_META.orgId },
+    },
+  ],
+};
 ---
 <BaseLayout
   title="Terms of Reference | EMC Pretest Lab Notes"
-  description="Engineering disclaimer and terms of reference for EMC Pretest Lab Notes."
+  description={description}
   canonicalPath="/terms/"
+  jsonLd={schema}
 >
   <h1 class="emc-h1">Terms of Reference</h1>
   <div class="emc-prose">

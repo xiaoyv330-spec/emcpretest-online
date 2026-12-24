@@ -20,10 +20,6 @@ faqs:
     a: "Powering an inductive AC supply on or off generates multi-hundred-volt switching transients at the LISN RF port that instantly destroy unprotected spectrum analyzer front-end mixers."
   - q: "What happens if I swap an X-capacitor value when common-mode noise is failing at 5 MHz?"
     a: "Line-to-neutral X-capacitors only shunt differential currents and leave common-mode chassis currents untouched, wasting board space without lowering the 5 MHz hump."
-  - q: "How thick should the LISN ground bond strap be?"
-    a: "Bond the LISN housing directly to the conductive reference ground plane using wide copper strap with a length-to-width ratio below 4:1 so chassis inductance stays under 15 nH at 30 MHz."
-  - q: "Does 47 CFR 15.107 require both Quasi-Peak and Average measurements?"
-    a: "Yes; Class B limits from 0.15 MHz to 30 MHz define separate Quasi-Peak and Average curves 10 dB apart, and failing either detector constitutes noncompliance."
 citations:
   - code: "47 CFR 15.107"
     title: "47 CFR 15.107 — Conducted Emission Limits (150 kHz to 30 MHz)"
@@ -107,7 +103,7 @@ Always connect a 10 dB attenuator plus an inline PIN-diode transient limiter at 
   </tbody>
 </table>
 </div>
-<p class="emc-scroll-hint" data-nosnippet>Swipe horizontally to view full measurement table &rarr;</p>
+<p class="emc-scroll-hint" data-nosnippet>Scroll laterally for full sweep columns.</p>
 
 ## Targeting Differential Noise Below 1 MHz
 
@@ -117,7 +113,7 @@ Doubling the primary X2 film capacitor from 0.1 uF to 0.33 uF immediately lowers
 
 Also check leakage inductance built into the common-mode choke itself. Many toroidal CM chokes purposefully wind split bobbins with 1.5 percent leakage inductance to act as an integrated differential inductor, eliminating a separate DM core below 100 W.
 
-## Suppressing Common-Mode Peaks Above 1.5 MHz
+## How Do You Suppress Common-Mode Peaks Above 1.5 MHz?
 
 Once frequency climbs past 1.5 MHz, capacitive displacement currents jumping across the primary MOSFET drain heatsink and transformer inter-winding capacitance dominate the LISN reading. Here, the 3.0 MHz CM trace reached 56.4 dBuV, failing the 56.0 dBuV limit while DM sat 18 dB quieter.
 
@@ -149,7 +145,7 @@ Never boost line-to-ground Y1 or Y2 capacitance indiscriminately just to force a
 
 For 240 VAC 50 Hz mains, keeping total Y-capacitance per line at or below 2.2 nF maintains safety leakage compliance while forcing designers to rely on higher CM choke inductance and transformer Faraday shielding instead of oversized Y-capacitors.
 
-## Correlating LISN Conducted Peaks to 30-100 MHz Radiation
+## How Do LISN Conducted Peaks Correlate to 30-100 MHz Radiation?
 
 High-frequency common-mode noise lingering at 20 MHz to 30 MHz on a LISN plot almost always predicts radiated emission failures between 30 MHz and 80 MHz in the 3 m chamber. Fixing the 15 MHz CM hump on the LISN bench eliminates the power-cord antenna excitation before radiated chamber testing begins.
 

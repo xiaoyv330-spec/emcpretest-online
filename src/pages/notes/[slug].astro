@@ -1,6 +1,8 @@
 ---
+import fs from 'node:fs';
+import path from 'node:path';
 import { getCollection, render } from 'astro:content';
-import NoteLayout from '../../layouts/NoteLayout.astro';
+import NoteLayout, { type ChartSummaryData } from '../../layouts/NoteLayout.astro';
 
 export async function getStaticPaths() {
   const allNotes = await getCollection('notes');
@@ -13,17 +15,70 @@ export async function getStaticPaths() {
 const { entry, allNotes } = Astro.props;
 const { Content } = await render(entry);
 
-const plainText = (entry.body ?? '')
-  .replace(/<[^>]+>/g, ' ')
-  .replace(/[#*_`>|[\]()]/g, ' ')
-  .replace(/\s+/g, ' ')
-  .trim();
-const wordCount = plainText ? plainText.split(' ').length : 950;
+function countWords(text: string): number {
+  const clean = text
+    .replace(/<p[^>]*data-nosnippet[^>]*>.*?<\/p>/gis, ' ')
+    .replace(/<[^>]+>/g, ' ')
+    .replace(/&[a-z0-9#]+;/gi, ' ')
+    .replace(/[#*_`>|[\]()]/g, ' ')
+    .replace(/\s+/g, ' ')
+    .trim();
+  return clean ? clean.split(' ').length : 0;
+}
+
+const extraSegments = [
+  entry.data.title,
+  'Quick Lab Summary',
+  entry.data.takeaway,
+  entry.data.figcaption,
+  'Technical FAQ',
+  ...entry.data.faqs.flatMap((f) => [f.q, f.a]),
+  'Authoritative Standards Cited',
+  ...entry.data.citations.map((c) => `${c.code} ${c.title} ${c.publisher}`),
+].join(' ');
+
+const wordCount = countWords(`${extraSegments} ${entry.body ?? ''}`);
 
 const relatedNotes = allNotes
   .filter((n) => entry.data.related.includes(n.id) && n.id !== entry.id)
+  .slice(0, 2)
   .map((n) => ({ slug: n.id, title: n.data.title, standardRef: n.data.standardRef }));
+
+let chartSummary: ChartSummaryData | null = null;
+try {
+  const chartJsonPath = path.join(process.cwd(), 'data', 'charts', `${entry.id}.json`);
+  if (fs.existsSync(chartJsonPath)) {
+    const raw = JSON.parse(fs.readFileSync(chartJsonPath, 'utf-8'));
+    const xs: (string | number)[] = Array.isArray(raw.x_values) ? raw.x_values : [];
+    const series: { name: string; values: number[] }[] = Array.isArray(raw.series) ? raw.series : [];
+    if (xs.length > 0 && series.length > 0) {
+      const n = xs.length;
+      const pickIdx = n <= 5
+        ? xs.map((_, i) => i)
+        : Array.from(new Set([0, Math.floor((n - 1) * 0.25), Math.floor((n - 1) * 0.5), Math.floor((n - 1) * 0.75), n - 1]));
+      chartSummary = {
+        title: raw.chart_title ?? entry.data.title,
+        xLabel: raw.x_label ?? 'Parameter',
+        yLabel: raw.y_label ?? 'Value',
+        thresholdLabel: raw.threshold?.label,
+        headers: [raw.x_label ?? 'Point', ...series.map((s) => s.name)],
+        rows: pickIdx.map((idx) => [
+          xs[idx],
+          ...series.map((s) => (s.values?.[idx] !== undefined ? s.values[idx] : '--')),
+        ]),
+      };
+    }
+  }
+} catch {
+  chartSummary = null;
+}
 ---
-<NoteLayout frontmatter={entry.data} slug={entry.id} wordCount={wordCount} relatedNotes={relatedNotes}>
+<NoteLayout
+  frontmatter={entry.data}
+  slug={entry.id}
+  wordCount={wordCount}
+  relatedNotes={relatedNotes}
+  chartSummary={chartSummary}
+>
   <Content />
 </NoteLayout>

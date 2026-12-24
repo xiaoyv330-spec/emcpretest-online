@@ -1,6 +1,15 @@
 ---
 import BaseLayout from './BaseLayout.astro';
-import { CONTRIBUTORS, SITE_META } from '../data/site';
+import { CONTRIBUTORS, SITE_META, getOrgNode, formatEmcDate } from '../data/site';
+
+export interface ChartSummaryData {
+  title: string;
+  xLabel: string;
+  yLabel: string;
+  thresholdLabel?: string;
+  headers: string[];
+  rows: (string | number)[][];
+}
 
 interface Props {
   frontmatter: {
@@ -24,9 +33,10 @@ interface Props {
   slug: string;
   wordCount: number;
   relatedNotes: { slug: string; title: string; standardRef: string }[];
+  chartSummary?: ChartSummaryData | null;
 }
 
-const { frontmatter, slug, wordCount, relatedNotes } = Astro.props;
+const { frontmatter, slug, wordCount, relatedNotes, chartSummary } = Astro.props;
 const contributor = CONTRIBUTORS[frontmatter.authorId] ?? CONTRIBUTORS['rf-bench-desk'];
 const canonicalPath = `/notes/${slug}/`;
 const pageUrl = new URL(canonicalPath, SITE_META.origin).toString();
@@ -34,23 +44,13 @@ const chartUrl = new URL(frontmatter.chartImage, SITE_META.origin).toString();
 const ogUrl = new URL(frontmatter.ogImage, SITE_META.origin).toString();
 const isoPub = frontmatter.pubDate.toISOString();
 const isoMod = frontmatter.updatedDate.toISOString();
+const formattedDate = formatEmcDate(frontmatter.updatedDate);
 const aboutUrl = `${SITE_META.origin}/about/`;
-
-const orgNode = {
-  '@type': 'Organization',
-  name: SITE_META.brand,
-  url: SITE_META.origin,
-  logo: {
-    '@type': 'ImageObject',
-    url: SITE_META.logoUrl,
-    width: 512,
-    height: 512,
-  },
-};
 
 const jsonLd = {
   '@context': 'https://schema.org',
   '@graph': [
+    getOrgNode(),
     {
       '@type': 'TechArticle',
       '@id': `${pageUrl}#article`,
@@ -67,7 +67,7 @@ const jsonLd = {
         name: contributor.name,
         url: aboutUrl,
       },
-      publisher: orgNode,
+      publisher: { '@id': SITE_META.orgId },
       citation: frontmatter.citations.map((c) => ({
         '@type': 'CreativeWork',
         name: c.title,
@@ -107,22 +107,22 @@ const jsonLd = {
   <article class="emc-doc-grid">
     <div class="emc-prose">
       <nav class="emc-crumb" aria-label="Breadcrumb" data-nosnippet>
-        <a href="/">Lab Notes</a>
+        <a href="/">Home</a>
         <span aria-hidden="true">/</span>
-        <span>{frontmatter.category}</span>
+        <span>{frontmatter.title}</span>
       </nav>
 
       <h1 class="emc-h1">{frontmatter.title}</h1>
 
-      <div class="emc-byline">
-        <span>By <strong>{contributor.name}</strong> ({contributor.role})</span>
-        <time datetime={isoMod}>Updated {isoMod.slice(0, 10)} UTC</time>
+      <div class="emc-byline" data-nosnippet>
+        <span>Logged by <strong>{contributor.name}</strong> &middot; {contributor.role}</span>
+        <time datetime={isoMod}>{formattedDate}</time>
         <span class="emc-badge">{frontmatter.standardRef}</span>
         <span class="emc-badge">{wordCount} words</span>
       </div>
 
-      <section class="emc-takeaway-box" aria-label="Key Engineering Takeaway">
-        <span class="emc-takeaway-label">Key Engineering Takeaway</span>
+      <section class="emc-takeaway-box" aria-label="Quick Lab Summary">
+        <span class="emc-takeaway-label">Quick Lab Summary</span>
         <p>{frontmatter.takeaway}</p>
       </section>
 
@@ -138,6 +138,33 @@ const jsonLd = {
         />
         <figcaption>{frontmatter.figcaption}</figcaption>
       </figure>
+
+      {chartSummary && chartSummary.rows.length > 0 && (
+        <details class="emc-chart-details" data-nosnippet>
+          <summary class="emc-chart-summary-toggle">Key Chart Values ({chartSummary.yLabel})</summary>
+          <div class="emc-data-wrap">
+            <table>
+              <caption>{chartSummary.title}{chartSummary.thresholdLabel ? ` — ${chartSummary.thresholdLabel}` : ''}</caption>
+              <thead>
+                <tr>
+                  {chartSummary.headers.map((h) => (
+                    <th scope="col">{h}</th>
+                  ))}
+                </tr>
+              </thead>
+              <tbody>
+                {chartSummary.rows.map((row) => (
+                  <tr>
+                    {row.map((cell) => (
+                      <td>{String(cell)}</td>
+                    ))}
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </details>
+      )}
 
       <slot />
 
@@ -155,7 +182,7 @@ const jsonLd = {
       <ul>
         {frontmatter.citations.map((c) => (
           <li>
-            <a href={c.url} rel="noopener noreferrer">{c.code} — {c.title}</a> ({c.publisher})
+            <a href={c.url} rel="noopener noreferrer">{c.code} &mdash; {c.title}</a> ({c.publisher})
           </li>
         ))}
       </ul>
@@ -163,22 +190,20 @@ const jsonLd = {
 
     <aside class="emc-aside" data-nosnippet>
       <div class="emc-aside-card">
-        <h2>Editorial Attribution</h2>
+        <h2>Desk Assignment</h2>
         <p><strong>{contributor.name}</strong><br />{contributor.role}</p>
-        <p>{contributor.scope}</p>
       </div>
 
       <div class="emc-aside-card">
-        <h2>Lab Utility</h2>
-        <p>Compute skin depth, wave-impedance transition, and slot cutoff frequency.</p>
-        <a href="/calculator/" class="emc-cta-btn">Open EMC Calculator</a>
+        <h2>Bench Tool</h2>
+        <a href="/calculator/" class="emc-cta-btn">Open Note &rarr; Skin Depth Calc</a>
       </div>
 
       {relatedNotes.length > 0 && (
         <div class="emc-aside-card">
-          <h2>Related Lab Notes</h2>
+          <h2>Related Notes</h2>
           <ul class="emc-aside-list">
-            {relatedNotes.map((rel) => (
+            {relatedNotes.slice(0, 2).map((rel) => (
               <li>
                 <a href={`/notes/${rel.slug}/`}>{rel.title}</a>
               </li>

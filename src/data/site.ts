@@ -31,6 +31,7 @@ export const SITE_META = {
   shortBrand: 'EMC Pretest',
   domain: 'emcpretest.online',
   origin: 'https://emcpretest.online',
+  orgId: 'https://emcpretest.online/#organization',
   email: 'desk@emcpretest.online',
   logoUrl: 'https://emcpretest.online/icon-512.png',
   tagline: 'Independent bench notes on RF pre-compliance, CISPR 25 harness emissions, FCC Part 15B limits, and near-field troubleshooting.',
@@ -43,3 +44,29 @@ export const SITE_META = {
     '/contact/': '2026-12-24T04:09:16Z',
   } as Record<string, string>,
 };
+
+export function getOrgNode() {
+  return {
+    '@type': 'Organization',
+    '@id': SITE_META.orgId,
+    name: SITE_META.brand,
+    url: SITE_META.origin,
+    email: SITE_META.email,
+    description: SITE_META.tagline,
+    logo: {
+      '@type': 'ImageObject',
+      url: SITE_META.logoUrl,
+      width: 512,
+      height: 512,
+    },
+  };
+}
+
+export function formatEmcDate(d: Date): string {
+  return new Intl.DateTimeFormat('en-GB', {
+    day: 'numeric',
+    month: 'short',
+    year: 'numeric',
+    timeZone: 'UTC',
+  }).format(d);
+}

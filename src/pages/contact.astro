@@ -1,16 +1,45 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import { SITE_META } from '../data/site';
+import { SITE_META, getOrgNode } from '../data/site';
+
+const pageUrl = `${SITE_META.origin}/contact/`;
+const description = 'Submit measurement errata, citation corrections, or probe setup inquiries to the EMC Pretest Lab Notes technical editorial desk.';
+
+const schema = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    getOrgNode(),
+    {
+      '@type': 'ContactPage',
+      '@id': `${pageUrl}#contact`,
+      url: pageUrl,
+      name: 'Contact Editorial Desk | EMC Pretest Lab Notes',
+      description,
+      inLanguage: 'en-US',
+      mainEntity: { '@id': SITE_META.orgId },
+      publisher: { '@id': SITE_META.orgId },
+    },
+  ],
+};
 ---
 <BaseLayout
   title="Contact Editorial Desk | EMC Pretest Lab Notes"
-  description="Contact the EMC Pretest Lab Notes editorial desk for errata, measurement queries, or standards corrections."
+  description={description}
   canonicalPath="/contact/"
+  jsonLd={schema}
 >
   <h1 class="emc-h1">Contact the Editorial Desk</h1>
   <div class="emc-prose">
     <p>
-      For technical errata, measurement setup questions, or standard citation updates, reach our editorial desk directly at <a href={`mailto:${SITE_META.email}`}>{SITE_META.email}</a>.
+      <strong>EMC Pretest Lab Notes</strong> operates purely as an independent engineering reference publication without commercial sales representatives, sponsored listings, or testing lab brokerage. Readers, compliance engineers, and university lab teams can contact our technical editorial desk directly at <a href={`mailto:${SITE_META.email}`}>{SITE_META.email}</a>.
+    </p>
+    <h2>Technical Errata &amp; Standards Edition Verification</h2>
+    <p>
+      If you identify a typographical unit error, a superseded clause citation in CISPR 25, 47 CFR Part 15, or IEC 61000-4-2, or an edge case in the browser-based Skin Depth &amp; Near-Field Calculator, include the article URL, section heading, and primary standard clause number in your message. Our editorial desk cross-checks every reported discrepancy directly against authoritative regulatory text and peer-reviewed electromagnetic references before issuing an updated note revision.
+    </p>
+    <h2>Response Cycle &amp; Non-Advisory Scope</h2>
+    <p>
+      Editorial inbox correspondence is reviewed within three to five business days for factual corrections, broken external citations, and calculator model questions. Substantive formula updates or probe calibration clarifications are logged transparently with updated UTC revision dates across affected bench notes. Please do not send proprietary customer schematics, PCB layout gerbers, commercial RFQ requests, or unreleased product test failures, as our team does not offer paid consulting, test-lab scheduling, or formal regulatory compliance sign-off reviews.
     </p>
   </div>
 

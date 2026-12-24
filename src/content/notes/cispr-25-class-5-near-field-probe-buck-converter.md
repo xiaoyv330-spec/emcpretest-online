@@ -15,7 +15,6 @@ figcaption: "5 mm H-field loop probe sweep measured 3 mm above a 2.2 MHz automot
 related:
   - "automotive-can-fd-common-mode-choke-harness-radiation-fix"
   - "skin-depth-shielding-enclosure-seam-aperture-attenuation-limits"
-  - "lisn-impedance-stabilization-conducted-emissions-150khz-30mhz"
 faqs:
   - q: "Why does a 2.2 MHz buck converter fail in the 76 to 108 MHz FM band?"
     a: "Fast MOSFET turn-on edges excite parasitic inductance in the hot input loop and switch node, generating damped ringing between 70 MHz and 150 MHz that couples into the wiring harness."
@@ -98,9 +97,9 @@ Configure the spectrum analyzer to a 120 kHz resolution bandwidth with a peak de
   </tbody>
 </table>
 </div>
-<p class="emc-scroll-hint" data-nosnippet>Swipe horizontally to view full measurement table &rarr;</p>
+<p class="emc-scroll-hint" data-nosnippet>Scroll laterally for full sweep columns.</p>
 
-## Separating Magnetic Loop Leakage from Electric Coupling
+## How Do We Separate Magnetic Loop Leakage from Electric Coupling?
 
 Switch-node copper pours radiate electric fields when placed on outer PCB layers with large surface areas. However, in low-voltage 12 V automotive systems, the discontinuous current loop carrying 3 A pulsed di/dt dominates near-field magnetic coupling above 50 MHz.
 
@@ -118,7 +117,7 @@ Third, insert a 2.2 ohm to 4.7 ohm resistor in series with the bootstrap capacit
 
 Fourth, size an RC snubber across SW and PGND only after measuring ringing frequency shift with a known 470 pF test capacitor. If ringing drops from 88 MHz to 62 MHz when adding 470 pF, total parasitic capacitance is roughly 460 pF and characteristic impedance matches a 1.5 ohm resistor.
 
-## Translating Bench Probes to Chamber Harness Correlation
+## How Do Bench Near-Field Scans Correlate to Chamber Runs?
 
 Near-field loop probes do not produce calibrated electric field strength in dBuV/m directly. Instead, pair the bench scan with a clamp-on RF current probe around the 1.7 m power harness positioned 50 mm above the ground plane per <a href="https://www.sae.org/standards/content/j551_2_202205/" rel="noopener noreferrer">SAE J551-2 vehicle disturbance methods</a>.
 

@@ -1,11 +1,31 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import { SITE_META } from '../data/site';
+import { SITE_META, getOrgNode } from '../data/site';
+
+const pageUrl = `${SITE_META.origin}/privacy-policy/`;
+const description = 'Static site privacy notice for EMC Pretest Lab Notes detailing local browser calculation execution, zero analytics cookies, and email use.';
+
+const schema = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    getOrgNode(),
+    {
+      '@type': 'WebPage',
+      '@id': `${pageUrl}#privacy`,
+      url: pageUrl,
+      name: 'Privacy Policy | EMC Pretest Lab Notes',
+      description,
+      inLanguage: 'en-US',
+      publisher: { '@id': SITE_META.orgId },
+    },
+  ],
+};
 ---
 <BaseLayout
   title="Privacy Policy | EMC Pretest Lab Notes"
-  description="Zero-cookie, zero-tracker privacy policy for EMC Pretest Lab Notes."
+  description={description}
   canonicalPath="/privacy-policy/"
+  jsonLd={schema}
 >
   <h1 class="emc-h1">Privacy Policy</h1>
   <div class="emc-prose">

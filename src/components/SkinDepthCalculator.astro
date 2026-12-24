@@ -1,8 +1,28 @@
-<section id="emc-calculator-root" class="emc-calc-panel" aria-label="Skin Depth and Near-Field Attenuation Calculator" data-nosnippet>
-  <h2 style="margin-top:0;">Skin Depth &amp; Near-Field Attenuation Calculator</h2>
-  <p>Compute conductor skin depth, frequency-adjusted permeability absorption, wave-impedance transition distance, and seam aperture cutoff frequency.</p>
+---
+interface Props {
+  compact?: boolean;
+}
+const { compact = false } = Astro.props;
+---
+<section
+  id="emc-calculator-root"
+  class={compact ? 'emc-calc-panel emc-calc-compact' : 'emc-calc-panel'}
+  aria-label="Skin Depth and Near-Field Attenuation Calculator"
+  data-nosnippet
+>
+  {compact ? (
+    <div class="emc-calc-head-row">
+      <strong class="emc-calc-kicker">Skin Depth &amp; Slot Quick-Check</strong>
+      <a href="/calculator/" class="emc-calc-expand-link">Full Calculator &rarr;</a>
+    </div>
+  ) : (
+    <>
+      <h2 style="margin-top:0;">Skin Depth &amp; Near-Field Attenuation Calculator</h2>
+      <p>Compute conductor skin depth, frequency-adjusted permeability absorption, wave-impedance transition distance, and seam aperture cutoff frequency.</p>
+    </>
+  )}
 
-  <div class="emc-calc-grid">
+  <div class={compact ? 'emc-calc-grid emc-calc-grid-compact' : 'emc-calc-grid'}>
     <div class="emc-field">
       <label for="emc-freq-mhz">Frequency (MHz)</label>
       <input id="emc-freq-mhz" type="number" min="0.01" max="40000" step="any" value="100" />
@@ -32,7 +52,7 @@
     </div>
   </div>
 
-  <div class="emc-kpi-grid" aria-live="polite">
+  <div class={compact ? 'emc-kpi-grid emc-kpi-grid-compact' : 'emc-kpi-grid'} aria-live="polite">
     <div class="emc-kpi-box">
       <span class="emc-kpi-label">Skin Depth (&delta;)</span>
       <span class="emc-kpi-val" id="emc-out-skin">--</span>
@@ -55,11 +75,11 @@
     </div>
     <div class="emc-kpi-box">
       <span class="emc-kpi-label">Field Regime</span>
-      <span class="emc-kpi-val" id="emc-out-regime" style="font-size:0.95rem;">--</span>
+      <span class="emc-kpi-val" id="emc-out-regime" style="font-size:0.92rem;">--</span>
     </div>
   </div>
 
-  <p style="margin:1rem 0 0.35rem;font-size:0.875rem;"><strong>Recommended Near-Field Probe:</strong> <span id="emc-out-probe">--</span></p>
-  <p style="margin:0;font-size:0.8rem;color:#475569;">*Values above 120 dB represent theoretical solid-sheet bulk attenuation only; actual board-level enclosures are governed by seams, apertures, and common-mode coupling (120 dB practical cap applied).</p>
+  <p style="margin:0.85rem 0 0.25rem;font-size:0.84rem;"><strong>Recommended Probe:</strong> <span id="emc-out-probe">--</span></p>
+  <p style="margin:0;font-size:0.78rem;color:#475569;">*Solid-sheet values capped at 120 dB; practical board shielding is limited by seams and apertures.</p>
   <script src="/js/emc-calc.js" defer></script>
 </section>

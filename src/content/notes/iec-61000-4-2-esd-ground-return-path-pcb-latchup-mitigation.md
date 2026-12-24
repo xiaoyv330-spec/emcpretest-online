@@ -20,6 +20,8 @@ faqs:
     a: "Datasheet clamping figures apply to 8/20 us surge pulses, whereas the 0.8 ns rise time of an IEC 61000-4-2 initial peak develops L times di/dt voltage spikes across every millimeter of stub and via inductance."
   - q: "Should TVS ground pads connect to chassis earth or digital PCB ground?"
     a: "Tie the TVS ground to the reference plane protecting the victim IC, or isolate I/O connector grounds at a unified perimeter zone so 30 A surge current bypasses sensitive analog and clock domains."
+  - q: "What series resistor value protects an MCU pin behind a low-clamping TVS diode?"
+    a: "Inserting a 22 ohm to 100 ohm pulse-rated thick-film resistor between the TVS pad and the silicon I/O pin forces residual sub-nanosecond peak current back into the TVS rather than into internal CMOS gate diodes."
 citations:
   - code: "IEC 61000-4-2"
     title: "IEC 61000-4-2:2008 — Electrostatic Discharge Immunity Test"
@@ -38,7 +40,7 @@ Multiplying 37.5 A/ns by just 2.5 nH of parasitic trace inductance generates an 
 
 Comparing performance alongside fast repetitive burst immunity in <a href="https://webstore.iec.ch/en/publication/4222" rel="noopener noreferrer">IEC 61000-4-4 electrical fast transient testing</a> reveals the same core rule: PCB inductance dominates first-nanosecond clamping effectiveness far more than silicon junction rating alone.
 
-## Eliminating Stub Inductance with Flow-Through Routing
+## How Does Flow-Through Routing Eliminate Stub Inductance?
 
 Never drop a TVS diode off to the side of an I/O trace on a T-junction stub. Even a 5 mm branch stub adds approximately 4 nH of series inductance in the clamping path while leaving the direct trace to the microcontroller completely unattenuated.
 
@@ -90,7 +92,7 @@ Adding two parallel vias adjacent to the ground pad cuts via inductance from 1.2
   </tbody>
 </table>
 </div>
-<p class="emc-scroll-hint" data-nosnippet>Swipe horizontally to view full measurement table &rarr;</p>
+<p class="emc-scroll-hint" data-nosnippet>Scroll laterally for full sweep columns.</p>
 
 ## Series Isolation Resistors Between TVS and IC Pins
 
@@ -122,7 +124,7 @@ External UART, I2C, and analog sensor ports routed off-board act as direct injec
 
 Verify voltage rating on any shunt ceramic capacitor placed at external ESD ports: standard 16 V 0402 X7R ceramics crack or short permanently under repeated 8 kV transients. Specify 50 V or 100 V C0G capacitors rated for pulse withstanding, or rely strictly on low-capacitance IEC 61000-4-2 rated TVS diodes.
 
-## Diagnosing Software Watchdog Recovery vs Hardware Latch-Up
+## How Do You Distinguish Watchdog Recovery From True Hardware Latch-Up?
 
 Not every ESD glitch indicates destructive CMOS latch-up. Connect a bench oscilloscope with an isolated differential probe across the 3.3 V MCU VDD rail and reset line while firing single 6 kV pulses onto the chassis.
 

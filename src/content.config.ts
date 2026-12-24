@@ -23,7 +23,7 @@ const notes = defineCollection({
         q: z.string(),
         a: z.string(),
       })
-    ).min(2).max(4),
+    ).min(2).max(5),
     citations: z.array(
       z.object({
         code: z.string(),
