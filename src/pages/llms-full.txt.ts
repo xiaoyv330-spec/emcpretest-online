@@ -1,10 +1,11 @@
 import { getCollection } from 'astro:content';
 import { SITE_META } from '../data/site';
+import { isPublishedNote, getNotePath } from '../lib/notes';
 
 export async function GET() {
-  const notes = (await getCollection('notes')).sort(
-    (a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf()
-  );
+  const notes = (await getCollection('notes'))
+    .filter((n) => isPublishedNote(n))
+    .sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf());
 
   const sections = notes.map((n) => {
     const cleanBody = (n.body ?? '')
@@ -13,7 +14,7 @@ export async function GET() {
       .trim();
     return [
       `## ${n.data.title}`,
-      `URL: ${SITE_META.origin}/notes/${n.id}/`,
+      `URL: ${SITE_META.origin}${getNotePath(n)}`,
       `Standard: ${n.data.standardRef}`,
       `Published: ${n.data.pubDate.toISOString()}`,
       `Key Takeaway: ${n.data.takeaway}`,

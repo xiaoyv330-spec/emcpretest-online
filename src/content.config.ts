@@ -13,6 +13,7 @@ const notes = defineCollection({
     category: z.string(),
     standardRef: z.string(),
     takeaway: z.string(),
+    customPath: z.string().optional(),
     chartImage: z.string(),
     ogImage: z.string(),
     chartAlt: z.string(),

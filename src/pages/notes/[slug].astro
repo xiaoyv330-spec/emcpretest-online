@@ -3,13 +3,16 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { getCollection, render } from 'astro:content';
 import NoteLayout, { type ChartSummaryData } from '../../layouts/NoteLayout.astro';
+import { isPublishedNote, getNotePath } from '../../lib/notes';
 
 export async function getStaticPaths() {
-  const allNotes = await getCollection('notes');
-  return allNotes.map((entry) => ({
-    params: { slug: entry.id },
-    props: { entry, allNotes },
-  }));
+  const allNotes = (await getCollection('notes')).filter((n) => isPublishedNote(n));
+  return allNotes
+    .filter((entry) => !entry.data.customPath)
+    .map((entry) => ({
+      params: { slug: entry.id },
+      props: { entry, allNotes },
+    }));
 }
 
 const { entry, allNotes } = Astro.props;
@@ -42,7 +45,7 @@ const wordCount = countWords(`${extraSegments} ${entry.body ?? ''}`);
 const relatedNotes = allNotes
   .filter((n) => entry.data.related.includes(n.id) && n.id !== entry.id)
   .slice(0, 2)
-  .map((n) => ({ slug: n.id, title: n.data.title, standardRef: n.data.standardRef }));
+  .map((n) => ({ slug: n.id, path: getNotePath(n), title: n.data.title, standardRef: n.data.standardRef }));
 
 let chartSummary: ChartSummaryData | null = null;
 try {

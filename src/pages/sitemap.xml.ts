@@ -1,10 +1,11 @@
 import { getCollection } from 'astro:content';
 import { SITE_META } from '../data/site';
+import { isPublishedNote, getNotePath } from '../lib/notes';
 
 export async function GET() {
-  const notes = (await getCollection('notes')).sort(
-    (a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf()
-  );
+  const notes = (await getCollection('notes'))
+    .filter((n) => isPublishedNote(n))
+    .sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf());
 
   const staticPaths = Object.entries(SITE_META.corePagesLastmod).map(([path, lastmod]) => ({
     path,
@@ -17,7 +18,7 @@ export async function GET() {
     ),
     ...notes.map(
       (n) =>
-        `  <url><loc>${SITE_META.origin}/notes/${n.id}/</loc><lastmod>${n.data.updatedDate.toISOString().replace('.000Z', 'Z')}</lastmod></url>`
+        `  <url><loc>${SITE_META.origin}${getNotePath(n)}</loc><lastmod>${n.data.updatedDate.toISOString().replace('.000Z', 'Z')}</lastmod></url>`
     ),
   ];
 

@@ -1,10 +1,11 @@
 import { getCollection } from 'astro:content';
 import { SITE_META } from '../data/site';
+import { isPublishedNote, getNotePath } from '../lib/notes';
 
 export async function GET() {
-  const notes = (await getCollection('notes')).sort(
-    (a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf()
-  );
+  const notes = (await getCollection('notes'))
+    .filter((n) => isPublishedNote(n))
+    .sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf());
 
   const lines = [
     `# ${SITE_META.brand}`,
@@ -20,7 +21,7 @@ export async function GET() {
     '## Technical Lab Notes',
     ...notes.map(
       (n) =>
-        `- [${n.data.title}](${SITE_META.origin}/notes/${n.id}/): ${n.data.standardRef} — ${n.data.description}`
+        `- [${n.data.title}](${SITE_META.origin}${getNotePath(n)}): ${n.data.standardRef} — ${n.data.description}`
     ),
     '',
   ];

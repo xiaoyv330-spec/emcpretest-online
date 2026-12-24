@@ -3,7 +3,10 @@
 from __future__ import annotations
 
 import argparse
+import io
 import json
+import os
+import urllib.request
 from pathlib import Path
 import numpy as np
 import matplotlib
@@ -30,10 +33,51 @@ def _load_font(size: int, bold: bool = False):
     return ImageFont.load_default()
 
 
+def _try_siliconflow_ai_photo(spec: dict, webp_path: Path, og_path: Path) -> bool:
+    sf_key = os.environ.get("SILICONFLOW_API_KEY", "").strip()
+    if not sf_key:
+        return False
+    subject = str(spec.get("chart_alt") or spec.get("article_title") or "RF near-field bench test").strip()
+    prompt = (
+        f"Darkened EMC anechoic chamber laboratory bench photography of {subject}, "
+        "near-field loop probe and braided coaxial interconnects, subtle amber and cyan instrument glow, "
+        "16:9 widescreen, no text, no numbers, no labels, no watermarks, no logos"
+    )
+    try:
+        req = urllib.request.Request(
+            "https://api.siliconflow.cn/v1/images/generations",
+            data=json.dumps({
+                "model": "Tongyi-MAI/Z-Image-Turbo",
+                "prompt": prompt,
+                "image_size": "1280x832",
+                "num_inference_steps": 22,
+            }).encode("utf-8"),
+            headers={"Authorization": f"Bearer {sf_key}", "Content-Type": "application/json"},
+            method="POST",
+        )
+        with urllib.request.urlopen(req, timeout=90) as resp:
+            img_url = json.loads(resp.read().decode("utf-8"))["images"][0]["url"]
+        with urllib.request.urlopen(img_url, timeout=60) as img_resp:
+            im = Image.open(io.BytesIO(img_resp.read())).convert("RGB")
+        w, h = im.size
+        target_h = int(w * 9 / 16)
+        safe_bottom = int(h * 0.90)
+        top = max(0, min((safe_bottom - target_h) // 2, safe_bottom - target_h))
+        im1280 = im.crop((0, top, w, top + target_h)).resize((1280, 720), Image.Resampling.LANCZOS)
+        im1280.save(webp_path, format="WEBP", quality=83, method=6)
+        im1280.resize((1200, 630), Image.Resampling.LANCZOS).save(og_path, format="JPEG", quality=85, optimize=True)
+        return True
+    except Exception as exc:
+        print(f"SiliconFlow AI image fallback to chart due to: {exc}")
+        return False
+
+
 def render_chart(spec: dict, slug: str) -> tuple[Path, Path]:
     OUT_DIR.mkdir(parents=True, exist_ok=True)
     webp_path = OUT_DIR / f"{slug}.webp"
     og_path = OUT_DIR / f"{slug}-og.jpg"
+    if _try_siliconflow_ai_photo(spec, webp_path, og_path):
+        return webp_path, og_path
     tmp_png = OUT_DIR / f"{slug}.tmp.png"
 
     plt.rcParams.update({

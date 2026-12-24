@@ -1,0 +1,35 @@
+name: Scheduled Release Rebuild (16:00 CST)
+
+on:
+  schedule:
+    # Daily at 08:00 UTC (16:00 Asia/Shanghai) so date-gated articles build cleanly on release date
+    - cron: "0 8 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  scheduled-rebuild:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: "npm"
+      - run: npm ci
+      - run: npm run build
+      - name: Deploy to Cloudflare Pages
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          CF_PAGES_DEPLOY_HOOK: ${{ secrets.CF_PAGES_DEPLOY_HOOK }}
+        run: |
+          if [ -n "$CLOUDFLARE_API_TOKEN" ] && [ -n "$CLOUDFLARE_ACCOUNT_ID" ]; then
+            npx --yes wrangler pages deploy dist --project-name=emcpretest-online --branch=main
+          elif [ -n "$CF_PAGES_DEPLOY_HOOK" ]; then
+            curl -fsS -X POST "$CF_PAGES_DEPLOY_HOOK"
+          else
+            echo "Neither CLOUDFLARE_API_TOKEN nor CF_PAGES_DEPLOY_HOOK set."
+          fi
