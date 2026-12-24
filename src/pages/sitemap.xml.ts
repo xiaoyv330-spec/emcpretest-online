@@ -6,14 +6,10 @@ export async function GET() {
     (a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf()
   );
 
-  const staticPaths = [
-    { path: '/', lastmod: '2026-12-24' },
-    { path: '/calculator/', lastmod: '2026-12-24' },
-    { path: '/about/', lastmod: '2026-12-24' },
-    { path: '/privacy-policy/', lastmod: '2026-12-24' },
-    { path: '/terms/', lastmod: '2026-12-24' },
-    { path: '/contact/', lastmod: '2026-12-24' },
-  ];
+  const staticPaths = Object.entries(SITE_META.corePagesLastmod).map(([path, lastmod]) => ({
+    path,
+    lastmod,
+  }));
 
   const urls = [
     ...staticPaths.map(
@@ -21,11 +17,7 @@ export async function GET() {
     ),
     ...notes.map(
       (n) =>
-        `  <url><loc>${SITE_META.origin}/notes/${n.id}/</loc><lastmod>${(
-          n.data.updatedDate ?? n.data.pubDate
-        )
-          .toISOString()
-          .slice(0, 10)}</lastmod></url>`
+        `  <url><loc>${SITE_META.origin}/notes/${n.id}/</loc><lastmod>${n.data.updatedDate.toISOString().replace('.000Z', 'Z')}</lastmod></url>`
     ),
   ];
 

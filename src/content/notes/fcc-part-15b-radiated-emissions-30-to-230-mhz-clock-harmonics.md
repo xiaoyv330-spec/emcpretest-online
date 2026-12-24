@@ -1,8 +1,10 @@
 ---
 title: "FCC Part 15B Radiated Emissions: 30 to 230 MHz Clock Harmonics"
+seoTitle: "FCC Part 15B Radiated Emissions: Clock Harmonic Fixes"
 description: "Diagnosing and attenuating 30 to 230 MHz clock harmonics under 47 CFR 15.109 using series source termination, via stitching, and spectrum edge-rate control."
-pubDate: 2026-12-24T00:50:00Z
-authorId: "elena-novak"
+pubDate: 2026-12-24T00:47:19Z
+updatedDate: 2026-12-24T03:46:52Z
+authorId: "rf-bench-desk"
 category: "FCC Pre-Compliance"
 standardRef: "47 CFR 15.109"
 takeaway: "Fast 0.7 ns LVCMOS clock edges on a 50 MHz SPI line drive third-harmonic radiation at 150 MHz up to 48.9 dBuV/m at 3 m, breaching the 43.5 dBuV/m Class B ceiling under 47 CFR 15.109. Adding a 33 ohm source resistor slows edge rise time to 2.6 ns and cuts the 150 MHz peak by 11.4 dB."

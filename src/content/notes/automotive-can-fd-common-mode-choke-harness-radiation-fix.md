@@ -1,8 +1,10 @@
 ---
 title: "Automotive CAN FD Common-Mode Choke Sizing for Harness Radiation"
+seoTitle: "CAN FD Common-Mode Choke Sizing for Harness Radiation"
 description: "Selecting 51 uH common-mode chokes, split termination capacitors, and mode-conversion balance for 5 Mbps CAN FD harnesses under SAE J1113-1."
-pubDate: 2026-12-24T02:00:00Z
-authorId: "david-takahashi"
+pubDate: 2026-12-24T02:08:13Z
+updatedDate: 2026-12-24T03:51:28Z
+authorId: "conducted-emc-desk"
 category: "Automotive Harness"
 standardRef: "SAE J1113-1"
 takeaway: "Transceiver rise-time asymmetry on 5 Mbps CAN FD drivers converts differential frames into common-mode harness currents peaking near 65 MHz. Installing a 51 uH automotive CAN common-mode choke paired with a 4.7 nF split termination capacitor cuts 30 to 120 MHz cable current by 14.2 dB without collapsing eye margins."

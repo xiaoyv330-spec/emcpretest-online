@@ -1,32 +1,28 @@
-export interface AuthorProfile {
+export interface ContributorDesk {
   id: string;
   name: string;
   role: string;
-  credentials: string;
-  bio: string;
+  scope: string;
 }
 
-export const AUTHORS: Record<string, AuthorProfile> = {
-  'marcus-holloway': {
-    id: 'marcus-holloway',
-    name: 'Marcus Holloway',
-    role: 'Principal EMC Test Engineer',
-    credentials: 'B.S.E.E., 14 years in automotive & ITE pre-compliance benches',
-    bio: 'Leads bench-level radiated and conducted emission diagnostics covering CISPR 25, FCC Part 15B, and DC-DC power stage debugging.',
+export const CONTRIBUTORS: Record<string, ContributorDesk> = {
+  'rf-bench-desk': {
+    id: 'rf-bench-desk',
+    name: 'EMC Pretest Editorial Desk',
+    role: 'RF & Automotive Bench Contributor',
+    scope: 'Covers CISPR 25 near-field diagnostics, buck converter switch-node damping, and pre-scan probe repeatability.',
   },
-  'elena-novak': {
-    id: 'elena-novak',
-    name: 'Elena Novak',
-    role: 'RF Pre-Compliance Specialist',
-    credentials: 'M.S. RF Systems, near-field probe & LISN fixture instrumentation',
-    bio: 'Focuses on near-field H/E spatial mapping, enclosure seam attenuation, and repeatable LISN conducted pre-scans.',
+  'conducted-emc-desk': {
+    id: 'conducted-emc-desk',
+    name: 'Conducted & ESD Systems Desk',
+    role: 'Pre-Compliance Contributor',
+    scope: 'Focuses on 47 CFR 15.107 LISN DM/CM separation, IEC 61000-4-2 ESD return routing, and CAN FD common-mode chokes.',
   },
-  'david-takahashi': {
-    id: 'david-takahashi',
-    name: 'David Takahashi',
-    role: 'Automotive Harness Consultant',
-    credentials: '11 years in vehicle wire-harness EMC & ESD return-path design',
-    bio: 'Specializes in CAN FD common-mode choke impedance selection, cable shield transfer impedance, and IEC 61000-4-2 latch-up mitigation.',
+  'shielding-physics-desk': {
+    id: 'shielding-physics-desk',
+    name: 'Enclosure & Shielding Desk',
+    role: 'EMC Packaging Contributor',
+    scope: 'Documents conductor skin-depth thresholds, slot aperture cutoffs, and board-level via fencing.',
   },
 };
 
@@ -36,5 +32,14 @@ export const SITE_META = {
   domain: 'emcpretest.online',
   origin: 'https://emcpretest.online',
   email: 'desk@emcpretest.online',
+  logoUrl: 'https://emcpretest.online/icon-512.png',
   tagline: 'Independent bench notes on RF pre-compliance, CISPR 25 harness emissions, FCC Part 15B limits, and near-field troubleshooting.',
+  corePagesLastmod: {
+    '/': '2026-12-24T04:01:18Z',
+    '/calculator/': '2026-12-24T04:03:42Z',
+    '/about/': '2026-12-24T04:05:11Z',
+    '/privacy-policy/': '2026-12-24T04:06:29Z',
+    '/terms/': '2026-12-24T04:07:54Z',
+    '/contact/': '2026-12-24T04:09:16Z',
+  } as Record<string, string>,
 };

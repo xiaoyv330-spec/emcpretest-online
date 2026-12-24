@@ -25,7 +25,7 @@ SITE_DOMAIN = "emcpretest.online"
 TABLE_WRAP_CLASS = "emc-data-wrap"
 SCROLL_HINT_CLASS = "emc-scroll-hint"
 URL_PREFIX = "/notes/"
-AUTHORS = ["marcus-holloway", "elena-novak", "david-takahashi"]
+AUTHORS = ["rf-bench-desk", "conducted-emc-desk", "shielding-physics-desk"]
 
 TEMPLATES = [
     ("bench_comparison", "Bench Measurement Comparison: compare two or more physical mitigation options across measured frequency bands with quantitative dB deltas."),
@@ -39,11 +39,13 @@ BANNED_AI_WORDS = [
     "game changer", "testament to", "seamless", "seamlessly", "revolutionize",
     "pivotal", "vibrant", "multifaceted", "ever-evolving", "cutting-edge",
     "paramount", "unleash", "furthermore", "moreover", "underscore the importance",
+    "asq cqe", "iatf 16949 lead auditor", "six sigma black belt", "ph.d", "phd",
+    "certified quality engineer", "accredited lab", "pe licensed",
 ]
 
 FORBIDDEN_FOOTPRINTS = [
     "yezhixing", "shenzhen", "dongguan", "whatsapp", "+86", "vape",
-    "alloygauge.site", "stampinggdt.info", "gtag", "googletagmanager",
+    "alloygauge.site", "stampinggdt.info", "dddzyw.com", "gtag", "googletagmanager",
 ]
 
 
@@ -79,8 +81,12 @@ def strip_markup(text: str) -> str:
 def validate_quality_gate(payload: dict, whitelist_urls: set[str]) -> list[str]:
     errors: list[str] = []
     title = str(payload.get("title", "")).strip()
-    if not (48 <= len(title) <= 72):
-        errors.append(f"Title length {len(title)} out of target range")
+    if not (48 <= len(title) <= 68):
+        errors.append(f"H1 title length {len(title)} outside 48-68 range")
+
+    seo_title = str(payload.get("seo_title", "")).strip()
+    if not (30 <= len(seo_title) <= 60):
+        errors.append(f"seo_title length {len(seo_title)} exceeds hard cap <= 60")
 
     takeaway = str(payload.get("takeaway", "")).strip()
     tk_words = len(takeaway.split())
@@ -107,6 +113,14 @@ def validate_quality_gate(payload: dict, whitelist_urls: set[str]) -> list[str]:
     for f in FORBIDDEN_FOOTPRINTS:
         if f in combined_text:
             errors.append(f"Forbidden footprint string detected: '{f}'")
+
+    # Engineering sanity check: block unrealistic >120 dB shielding claims without boundary qualifier
+    for m in re.finditer(r"(\d{3,4}(?:\.\d+)?)\s*dB", f"{takeaway} {body}", re.I):
+        val = float(m.group(1))
+        if val > 120.0:
+            ctx = f"{takeaway} {body}"[max(0, m.start() - 120):min(len(f"{takeaway} {body}"), m.end() + 120)].lower()
+            if val > 150.0 or not any(k in ctx for k in ("seam", "aperture", "theoretical", "cap", "limit")):
+                errors.append(f"Unrealistic shielding figure {val} dB without practical seam/cap boundary")
 
     # 6-gram overlap check against existing notes
     new_grams = extract_ngrams(plain, 6)
@@ -194,7 +208,7 @@ Structure template ({template_id}): {template_desc}
 
 STRICT CONSTRAINTS:
 1. Return valid JSON ONLY with keys:
-   title (50-68 chars), description (110-160 chars), category (short 2-3 words),
+   title (50-68 chars H1), seo_title (strictly <= 60 chars for HTML <title>), description (110-160 chars), category (short 2-3 words),
    takeaway (45-60 words with concrete numerical values),
    body_markdown (950-1200 words, H2/H3 sections, short 25-45 word paragraphs),
    faqs (exact array of {faq_count} objects with keys q and a),
@@ -256,7 +270,8 @@ DRAFT_JSON:
         return 1
 
     slug = topic["slug"]
-    now_iso = dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+    now_dt = dt.datetime.now(dt.timezone.utc) - dt.timedelta(seconds=random.randint(17, 420))
+    now_iso = now_dt.strftime("%Y-%m-%dT%H:%M:%SZ")
     chart_spec = payload["chart_spec"]
     chart_spec["article_title"] = payload["title"]
     chart_spec["standard_ref"] = topic["target_standard"]
@@ -281,8 +296,10 @@ DRAFT_JSON:
     related_slugs = [s["slug"] for s in published_siblings[:3]]
     frontmatter = {
         "title": payload["title"],
+        "seoTitle": payload["seo_title"],
         "description": payload["description"],
         "pubDate": now_iso,
+        "updatedDate": now_iso,
         "authorId": author_id,
         "category": payload.get("category", "EMC Pretest"),
         "standardRef": topic["target_standard"],

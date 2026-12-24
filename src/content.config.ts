@@ -4,10 +4,11 @@ import { glob } from 'astro/loaders';
 const notes = defineCollection({
   loader: glob({ pattern: '**/*.md', base: './src/content/notes' }),
   schema: z.object({
-    title: z.string().min(50).max(68),
+    title: z.string().min(48).max(68),
+    seoTitle: z.string().min(30).max(60),
     description: z.string().min(100).max(175),
     pubDate: z.coerce.date(),
-    updatedDate: z.coerce.date().optional(),
+    updatedDate: z.coerce.date(),
     authorId: z.string(),
     category: z.string(),
     standardRef: z.string(),

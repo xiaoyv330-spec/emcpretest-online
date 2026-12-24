@@ -1,11 +1,13 @@
 ---
 title: "Skin Depth and Seam Aperture Limits in RF Shielding Enclosures"
+seoTitle: "Skin Depth & Seam Aperture Limits in RF Shielding Cans"
 description: "Calculating conductor skin depth, absorption loss, and seam slot cutoff limits across 100 MHz to 6 GHz enclosures referencing IEC 61000-4-23."
-pubDate: 2026-12-24T01:25:00Z
-authorId: "elena-novak"
+pubDate: 2026-12-24T01:22:41Z
+updatedDate: 2026-12-24T03:58:12Z
+authorId: "shielding-physics-desk"
 category: "Shielding Physics"
 standardRef: "IEC 61000-4-23"
-takeaway: "At 1 GHz, copper skin depth shrinks to 2.09 um, meaning even 0.15 mm metal sheets exceed 600 dB of theoretical solid-wall absorption. Actual enclosure shielding collapses to 20.0 dB at 1 GHz whenever an un-gasketed 15 mm lid slot exceeds lambda over twenty, proving seams govern real-world attenuation."
+takeaway: "At 1 GHz, copper skin depth shrinks to 2.09 um, pushing theoretical solid-wall absorption far past the practical 120 dB board-level limit. Real enclosure attenuation collapses to 20.0 dB at 1 GHz whenever an un-gasketed 15 mm lid slot exceeds lambda over twenty, proving seams govern real-world performance."
 chartImage: "/charts/skin-depth-shielding-enclosure-seam-aperture-attenuation-limits.webp"
 ogImage: "/charts/skin-depth-shielding-enclosure-seam-aperture-attenuation-limits-og.jpg"
 chartAlt: "Slot aperture shielding ceiling curves from 100 MHz to 5.8 GHz for 5 mm, 15 mm, and 35 mm seam gaps"
@@ -36,7 +38,7 @@ citations:
 
 Engineers frequently select thick aluminum or copper-nickel shield cans expecting 80 dB of attenuation across the entire gigahertz spectrum. Under <a href="https://webstore.iec.ch/en/publication/4193" rel="noopener noreferrer">IEC 61000-4-23 radiated protective device test methods</a>, however, measured shielding effectiveness is dictated almost entirely by discontinuities rather than solid wall physics.
 
-At 1 GHz, the electromagnetic skin depth of annealed copper is just 2.09 um, and even low-conductivity stainless steel exhibits a skin depth near 13.5 um. Consequently, a 0.20 mm stamped shield wall delivers well over 100 dB of theoretical absorption loss.
+At 1 GHz, the electromagnetic skin depth of annealed copper is just 2.09 um, and even low-conductivity stainless steel exhibits a skin depth near 13.5 um. Consequently, a 0.20 mm solid wall surpasses the 120 dB practical bulk-metal ceiling by a wide margin.
 
 Once real-world enclosures incorporate cover seams, cooling vents, and PCB ground via transitions, slot-antenna leakage bypasses the bulk metal completely. Evaluating skin depth alongside aperture cutoff prevents costly late-stage mechanical redesigns.
 
@@ -74,7 +76,7 @@ Use our interactive <a href="/calculator/">Skin Depth &amp; Near-Field Attenuati
       <td>100 MHz</td>
       <td>6.61 um</td>
       <td>42.2 um</td>
-      <td>262.8 dB</td>
+      <td>&gt;120 dB (Theory; Seam-Limited)</td>
       <td>40.0 dB</td>
       <td>Seam slot leakage</td>
     </tr>
@@ -82,7 +84,7 @@ Use our interactive <a href="/calculator/">Skin Depth &amp; Near-Field Attenuati
       <td>1,000 MHz</td>
       <td>2.09 um</td>
       <td>13.3 um</td>
-      <td>831.0 dB</td>
+      <td>&gt;120 dB (Theory; Seam-Limited)</td>
       <td>20.0 dB</td>
       <td>Seam slot leakage</td>
     </tr>
@@ -90,7 +92,7 @@ Use our interactive <a href="/calculator/">Skin Depth &amp; Near-Field Attenuati
       <td>2,400 MHz</td>
       <td>1.35 um</td>
       <td>8.61 um</td>
-      <td>1,287 dB</td>
+      <td>&gt;120 dB (Theory; Seam-Limited)</td>
       <td>12.4 dB</td>
       <td>Seam slot resonance</td>
     </tr>
@@ -98,7 +100,7 @@ Use our interactive <a href="/calculator/">Skin Depth &amp; Near-Field Attenuati
       <td>5,800 MHz</td>
       <td>0.87 um</td>
       <td>5.54 um</td>
-      <td>2,000 dB</td>
+      <td>&gt;120 dB (Theory; Seam-Limited)</td>
       <td>4.7 dB</td>
       <td>Half-wave slot breakdown</td>
     </tr>

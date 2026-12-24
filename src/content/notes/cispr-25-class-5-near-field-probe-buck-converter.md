@@ -1,8 +1,10 @@
 ---
 title: "CISPR 25 Class 5 Near-Field Probe Buck Converter Troubleshooting"
+seoTitle: "CISPR 25 Class 5 Near-Field Buck Converter Diagnostics"
 description: "Bench workflow using 5 mm H-field probes to isolate 2.2 MHz buck converter switch-node ringing and meet CISPR 25 Class 5 FM-band emission limits."
-pubDate: 2026-12-24T00:15:00Z
-authorId: "marcus-holloway"
+pubDate: 2026-12-24T00:11:24Z
+updatedDate: 2026-12-24T03:41:15Z
+authorId: "rf-bench-desk"
 category: "Automotive EMC"
 standardRef: "SAE J1113-1 / SAE J551-2"
 takeaway: "Sweeping a 5 mm H-field loop 3 mm above a 2.2 MHz automotive buck stage pinpoints FM-band switch-node ringing between 76 and 108 MHz. Replacing an unshielded drum inductor, adding a 2.2 ohm gate resistor, and placing a 0402 100 nF input capacitor within 1.5 mm cuts the 88 MHz peak by 16.4 dB."

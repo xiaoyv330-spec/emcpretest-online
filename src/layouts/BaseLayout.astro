@@ -8,6 +8,7 @@ interface Props {
   canonicalPath: string;
   ogImage?: string;
   ogType?: string;
+  robots?: string;
   jsonLd?: Record<string, unknown> | Record<string, unknown>[];
 }
 
@@ -17,6 +18,7 @@ const {
   canonicalPath,
   ogImage = '/images/og-default.jpg',
   ogType = 'website',
+  robots,
   jsonLd,
 } = Astro.props;
 
@@ -30,6 +32,7 @@ const fullOgImage = new URL(ogImage, SITE_META.origin).toString();
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>{title}</title>
   <meta name="description" content={description} />
+  {robots && <meta name="robots" content={robots} />}
   <link rel="canonical" href={canonicalUrl} />
   <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
   <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
@@ -66,6 +69,15 @@ const fullOgImage = new URL(ogImage, SITE_META.origin).toString();
         <a href="/about/" class="emc-nav-link">About</a>
         <a href="/contact/" class="emc-nav-link">Contact</a>
       </nav>
+      <details class="emc-mob-nav">
+        <summary class="emc-mob-toggle" aria-label="Toggle navigation menu">Menu</summary>
+        <nav class="emc-mob-drawer" aria-label="Mobile navigation">
+          <a href="/">Notes</a>
+          <a href="/calculator/">Calculator</a>
+          <a href="/about/">About</a>
+          <a href="/contact/">Contact</a>
+        </nav>
+      </details>
     </div>
   </header>
 

@@ -3,7 +3,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import { SITE_META } from '../data/site';
 ---
 <BaseLayout
-  title={`Contact Editorial Desk | ${SITE_META.shortBrand}`}
+  title="Contact Editorial Desk | EMC Pretest Lab Notes"
   description="Contact the EMC Pretest Lab Notes editorial desk for errata, measurement queries, or standards corrections."
   canonicalPath="/contact/"
 >
@@ -16,11 +16,11 @@ import { SITE_META } from '../data/site';
 
   <form class="emc-calc-panel emc-form-box" action={`mailto:${SITE_META.email}`} method="post" enctype="text/plain" data-nosnippet>
     <div class="emc-field">
-      <label for="emc-contact-name">Engineer Name</label>
+      <label for="emc-contact-name">Name</label>
       <input id="emc-contact-name" name="name" type="text" required />
     </div>
     <div class="emc-field">
-      <label for="emc-contact-email">Work Email</label>
+      <label for="emc-contact-email">Email</label>
       <input id="emc-contact-email" name="email" type="email" required />
     </div>
     <div class="emc-field">

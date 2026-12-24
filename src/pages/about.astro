@@ -1,27 +1,27 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import { AUTHORS, SITE_META } from '../data/site';
+import { CONTRIBUTORS } from '../data/site';
 
-const authorsList = Object.values(AUTHORS);
+const deskList = Object.values(CONTRIBUTORS);
 ---
 <BaseLayout
-  title={`About & Editorial Methodology | ${SITE_META.shortBrand}`}
-  description="Editorial methodology, instrumentation bench scope, and contributor backgrounds for EMC Pretest Lab Notes."
+  title="About & Editorial Methodology | EMC Pretest Lab Notes"
+  description="Editorial methodology, instrumentation bench scope, and contributor desks for EMC Pretest Lab Notes."
   canonicalPath="/about/"
 >
   <h1 class="emc-h1">About EMC Pretest Lab Notes</h1>
   <div class="emc-prose">
     <p>
-      <strong>EMC Pretest Lab Notes</strong> publishes reproducible engineering documentation for pre-compliance electromagnetic compatibility diagnostics, near-field probe troubleshooting, and automotive component emission limits.
+      <strong>EMC Pretest Lab Notes</strong> is an independent technical publication documenting reproducible pre-compliance electromagnetic compatibility diagnostics, near-field probe workflows, and automotive emission triage.
     </p>
     <p>
-      Every published bench note links directly to official regulatory and standards bodies including eCFR Title 47 Part 15, IEC Webstore, EUR-Lex Directive 2014/30/EU, SAE International, and ETSI. Pre-scan measurements and formulas are intended for engineering triage prior to accredited third-party chamber certification.
+      Every published bench note cites official regulatory and standards publications including eCFR Title 47 Part 15, IEC Webstore standards, EUR-Lex Directive 2014/30/EU, SAE International, and ETSI. Pre-scan measurements and calculations support engineering debugging prior to accredited third-party chamber qualification.
     </p>
-    <h2>Editorial Contributors</h2>
+    <h2>Editorial Desks &amp; Technical Scope</h2>
     <ul>
-      {authorsList.map((a) => (
+      {deskList.map((d) => (
         <li>
-          <strong>{a.name}</strong> — {a.role}. {a.credentials}. {a.bio}
+          <strong>{d.name}</strong> &mdash; {d.role}. {d.scope}
         </li>
       ))}
     </ul>

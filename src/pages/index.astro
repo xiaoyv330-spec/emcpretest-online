@@ -19,11 +19,17 @@ const homeSchema = {
     name: SITE_META.brand,
     url: SITE_META.origin,
     email: SITE_META.email,
+    logo: {
+      '@type': 'ImageObject',
+      url: SITE_META.logoUrl,
+      width: 512,
+      height: 512,
+    },
   },
 };
 ---
 <BaseLayout
-  title={`${SITE_META.brand} | RF & Automotive EMC Pre-Compliance Engineering`}
+  title="EMC Pretest: RF & Automotive EMC Pre-Compliance Notes"
   description={SITE_META.tagline}
   canonicalPath="/"
   jsonLd={homeSchema}

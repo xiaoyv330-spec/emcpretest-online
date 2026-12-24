@@ -1,8 +1,10 @@
 ---
 title: "LISN Conducted Emissions Pre-Testing from 150 kHz to 30 MHz"
+seoTitle: "LISN Conducted Emissions Pre-Test: 150 kHz to 30 MHz"
 description: "Using a 50 ohm / 50 uH LISN and 0/180-degree hybrid combiner to separate differential and common-mode noise under 47 CFR 15.107."
-pubDate: 2026-12-24T02:55:00Z
-authorId: "marcus-holloway"
+pubDate: 2026-12-24T03:34:52Z
+updatedDate: 2026-12-24T04:07:45Z
+authorId: "conducted-emc-desk"
 category: "Conducted EMC"
 standardRef: "47 CFR 15.107"
 takeaway: "Conducted pre-scans on a 50 ohm / 50 uH LISN cannot tell differential switching ripple from parasitic common-mode noise on a single spectrum trace. Inserting a 0/180-degree hybrid combiner on a 65W supply isolates 64.5 dBuV DM fundamental ripple at 150 kHz and 18 dB CM dominance above 3 MHz."

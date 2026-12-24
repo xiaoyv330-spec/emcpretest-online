@@ -1,0 +1,18 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+<BaseLayout
+  title="Page Not Found (404) | EMC Pretest Lab Notes"
+  description="The requested EMC pre-compliance note or tool page could not be located."
+  canonicalPath="/404.html"
+  robots="noindex, follow"
+>
+  <h1 class="emc-h1">Page Not Found (404)</h1>
+  <p class="emc-lead">
+    The requested EMC lab note or resource URL could not be found on this server. Use the links below to return to the technical index or calculator.
+  </p>
+  <div class="emc-cta-row">
+    <a href="/" class="emc-cta-btn">Browse Lab Notes</a>
+    <a href="/calculator/" class="emc-cta-btn emc-cta-secondary">Open Skin Depth Calculator</a>
+  </div>
+</BaseLayout>

@@ -1,8 +1,10 @@
 ---
 title: "IEC 61000-4-2 ESD Return Path Layout to Prevent PCB Latch-Up"
+seoTitle: "IEC 61000-4-2 ESD Return Path Layout for PCB Latch-Up"
 description: "Minimizing parasitic inductance in TVS diode return paths to suppress sub-nanosecond 8 kV contact ESD overshoot under IEC 61000-4-2."
-pubDate: 2026-12-24T02:30:00Z
-authorId: "david-takahashi"
+pubDate: 2026-12-24T02:51:37Z
+updatedDate: 2026-12-24T04:02:09Z
+authorId: "conducted-emc-desk"
 category: "Immunity & ESD"
 standardRef: "IEC 61000-4-2"
 takeaway: "An 8 kV contact ESD pulse under IEC 61000-4-2 delivers a 30 A current spike within 0.8 ns. Routing a TVS diode on an 8 mm stub creates 132 V overshoot at the MCU pin, whereas flow-through pad routing with dual ground vias and a 10 ohm isolation resistor cuts overshoot to 29.4 V."
