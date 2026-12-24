@@ -1,0 +1,29 @@
+---
+import { getCollection, render } from 'astro:content';
+import NoteLayout from '../../layouts/NoteLayout.astro';
+
+export async function getStaticPaths() {
+  const allNotes = await getCollection('notes');
+  return allNotes.map((entry) => ({
+    params: { slug: entry.id },
+    props: { entry, allNotes },
+  }));
+}
+
+const { entry, allNotes } = Astro.props;
+const { Content } = await render(entry);
+
+const plainText = (entry.body ?? '')
+  .replace(/<[^>]+>/g, ' ')
+  .replace(/[#*_`>|[\]()]/g, ' ')
+  .replace(/\s+/g, ' ')
+  .trim();
+const wordCount = plainText ? plainText.split(' ').length : 950;
+
+const relatedNotes = allNotes
+  .filter((n) => entry.data.related.includes(n.id) && n.id !== entry.id)
+  .map((n) => ({ slug: n.id, title: n.data.title, standardRef: n.data.standardRef }));
+---
+<NoteLayout frontmatter={entry.data} slug={entry.id} wordCount={wordCount} relatedNotes={relatedNotes}>
+  <Content />
+</NoteLayout>

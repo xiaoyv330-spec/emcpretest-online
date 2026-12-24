@@ -1,0 +1,17 @@
+{
+  "chart_type": "line",
+  "chart_title": "DM vs CM Conducted Emissions Split on 50 uH LISN (150 kHz - 30 MHz)",
+  "article_title": "LISN Conducted Emissions Pre-Testing from 150 kHz to 30 MHz",
+  "standard_ref": "47 CFR 15.107",
+  "og_metric": "18 dB CM Dominance > 3 MHz",
+  "x_label": "Frequency (MHz)",
+  "y_label": "LISN Terminal Level (dBuV)",
+  "x_log": true,
+  "x_values": [0.15, 0.35, 0.70, 1.5, 3.0, 6.0, 12.0, 20.0, 30.0],
+  "threshold": {"value": 56.0, "label": "47 CFR 15.107 Class B QP Floor (0.5-5 MHz)"},
+  "series": [
+    {"name": "Differential Mode (DM) Component", "values": [64.5, 59.8, 52.1, 45.4, 38.0, 33.2, 29.5, 27.1, 25.4]},
+    {"name": "Common Mode (CM) Component", "values": [49.2, 51.0, 52.8, 54.6, 56.4, 53.8, 49.0, 44.5, 41.2]}
+  ],
+  "figcaption": "0/180-degree hybrid combiner separation of a 65W AC-DC converter on a 50 ohm/50 uH LISN, showing DM dominance below 700 kHz and 18 dB CM dominance from 3 MHz to 12 MHz."
+}

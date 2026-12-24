@@ -1,0 +1,14 @@
+User-agent: *
+Allow: /
+
+# Search & AI retrieval crawlers welcome
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
+Sitemap: https://emcpretest.online/sitemap.xml

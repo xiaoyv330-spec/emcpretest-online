@@ -1,0 +1,27 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import SkinDepthCalculator from '../components/SkinDepthCalculator.astro';
+import { SITE_META } from '../data/site';
+---
+<BaseLayout
+  title={`Skin Depth & Near-Field Attenuation Calculator | ${SITE_META.shortBrand}`}
+  description="Interactive RF engineering tool for calculating conductor skin depth, Schelkunoff absorption and reflection loss, and enclosure slot cutoff frequency."
+  canonicalPath="/calculator/"
+>
+  <h1 class="emc-h1">Skin Depth &amp; Near-Field Attenuation Calculator</h1>
+  <p class="emc-lead">
+    Evaluate conductor thickness relative to skin depth, near-field magnetic wave-impedance crossover distance, and seam slot radiation limits from 10 kHz to 40 GHz.
+  </p>
+
+  <SkinDepthCalculator />
+
+  <section class="emc-prose">
+    <h2>Reference Equations Used in Bench Pre-Checks</h2>
+    <p>
+      Skin depth scales inversely with the square root of frequency, permeability, and electrical conductivity. Once enclosure wall thickness drops below three skin depths, absorption attenuation degrades rapidly and low-frequency magnetic flux couples through the shield.
+    </p>
+    <p>
+      Seam slots act as half-wave slot antennas when longest uninterrupted gap length approaches half a wavelength. Keeping fastener spacing or conductive gasket contact intervals below lambda over twenty preserves at least 26 dB of slot margin.
+    </p>
+  </section>
+</BaseLayout>

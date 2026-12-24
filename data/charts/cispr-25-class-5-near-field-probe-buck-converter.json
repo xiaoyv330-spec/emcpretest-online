@@ -1,0 +1,17 @@
+{
+  "chart_type": "line",
+  "chart_title": "Buck Converter Near-Field H-Probe Sweep vs CISPR 25 Class 5 Envelope",
+  "article_title": "CISPR 25 Class 5 Near-Field Probe Buck Converter Troubleshooting",
+  "standard_ref": "SAE J1113-1 / SAE J551-2",
+  "og_metric": "16.4 dB Drop @ 88 MHz",
+  "x_label": "Frequency (MHz)",
+  "y_label": "Measured Peak (dBuV)",
+  "x_log": true,
+  "x_values": [0.5, 1.0, 2.2, 5.0, 10.0, 25.0, 50.0, 88.0, 108.0, 150.0, 210.0],
+  "threshold": {"value": 34.0, "label": "Bench Pre-Scan Action Line (34 dBuV)"},
+  "series": [
+    {"name": "Baseline (Unshielded Inductor + 12 mm SW Loop)", "values": [58.2, 54.0, 61.5, 48.0, 44.5, 42.0, 46.8, 49.6, 45.1, 39.0, 35.4]},
+    {"name": "Rev B (Shielded Drum + 2.2 ohm Gate + Boot Snubber)", "values": [49.0, 44.5, 47.2, 36.4, 31.8, 29.5, 31.0, 33.2, 29.8, 26.4, 24.1]}
+  ],
+  "figcaption": "5 mm H-field loop probe sweep measured 3 mm above a 2.2 MHz automotive buck regulator, comparing baseline 49.6 dBuV FM-band peak at 88 MHz against Rev B reduction to 33.2 dBuV."
+}

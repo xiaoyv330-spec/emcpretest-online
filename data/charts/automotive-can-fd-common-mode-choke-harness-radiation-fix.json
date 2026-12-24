@@ -1,0 +1,17 @@
+{
+  "chart_type": "line",
+  "chart_title": "5 Mbps CAN FD Harness Common-Mode Current Attenuation by Choke",
+  "article_title": "Automotive CAN FD Common-Mode Choke Sizing for Harness Radiation",
+  "standard_ref": "SAE J1113-1",
+  "og_metric": "14.2 dB CM Drop @ 65 MHz",
+  "x_label": "Frequency (MHz)",
+  "y_label": "Harness CM Current (dBuA)",
+  "x_log": true,
+  "x_values": [1, 5, 15, 30, 65, 100, 180, 300],
+  "threshold": {"value": 18.0, "label": "3 m Class 5 Equivalent CM Current Target (18 dBuA)"},
+  "series": [
+    {"name": "No Choke + 4.7 nF Split Cap Only", "values": [38.0, 35.4, 31.8, 29.2, 31.5, 27.6, 22.0, 16.5]},
+    {"name": "51 uH Automotive CAN Choke + Split Cap", "values": [24.2, 20.1, 16.4, 15.1, 17.3, 14.8, 13.5, 11.2]}
+  ],
+  "figcaption": "RF current probe measurements along a 1.7 m unshielded twisted CAN FD harness at 5 Mbps, showing 51 uH choke attenuation cutting the 65 MHz CM resonance peak by 14.2 dB."
+}

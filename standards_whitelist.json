@@ -1,0 +1,84 @@
+{
+  "site": "emcpretest.online",
+  "verified_date": "2026-12-24",
+  "standards": [
+    {
+      "code": "47 CFR Part 15",
+      "title": "FCC 47 CFR Part 15 — Radio Frequency Devices",
+      "publisher": "U.S. eCFR / FCC",
+      "url": "https://www.ecfr.gov/current/title-47/chapter-I/subchapter-A/part-15"
+    },
+    {
+      "code": "47 CFR 15.109",
+      "title": "47 CFR 15.109 — Radiated Emission Limits (Class A and Class B)",
+      "publisher": "U.S. eCFR / FCC",
+      "url": "https://www.ecfr.gov/current/title-47/chapter-I/subchapter-A/part-15/subpart-B/section-15.109"
+    },
+    {
+      "code": "47 CFR 15.107",
+      "title": "47 CFR 15.107 — Conducted Emission Limits (150 kHz to 30 MHz)",
+      "publisher": "U.S. eCFR / FCC",
+      "url": "https://www.ecfr.gov/current/title-47/chapter-I/subchapter-A/part-15/subpart-B/section-15.107"
+    },
+    {
+      "code": "Directive 2014/30/EU",
+      "title": "EU Electromagnetic Compatibility (EMC) Directive 2014/30/EU",
+      "publisher": "EUR-Lex",
+      "url": "https://eur-lex.europa.eu/eli/dir/2014/30/oj"
+    },
+    {
+      "code": "EC EMC Guidance",
+      "title": "European Commission Electromagnetic Compatibility Directive Portal",
+      "publisher": "European Commission",
+      "url": "https://single-market-economy.ec.europa.eu/sectors/electrical-and-electronic-engineering-industries-eei/electromagnetic-compatibility-emc-directive_en"
+    },
+    {
+      "code": "IEC 61000-4-2",
+      "title": "IEC 61000-4-2:2008 — Electrostatic Discharge Immunity Test",
+      "publisher": "IEC",
+      "url": "https://webstore.iec.ch/en/publication/4189"
+    },
+    {
+      "code": "IEC 61000-4-4",
+      "title": "IEC 61000-4-4:2012 — Electrical Fast Transient/Burst Immunity Test",
+      "publisher": "IEC",
+      "url": "https://webstore.iec.ch/en/publication/4222"
+    },
+    {
+      "code": "IEC 61000-4-7",
+      "title": "IEC 61000-4-7:2002+AMD1:2008 — Harmonics and Interharmonics Instrumentation",
+      "publisher": "IEC",
+      "url": "https://webstore.iec.ch/en/publication/4228"
+    },
+    {
+      "code": "IEC 61000-4-18",
+      "title": "IEC 61000-4-18:2006/AMD1:2010 — Damped Oscillatory Wave Immunity Test",
+      "publisher": "IEC",
+      "url": "https://webstore.iec.ch/en/publication/4185"
+    },
+    {
+      "code": "IEC 61000-4-23",
+      "title": "IEC 61000-4-23:2000 — Test Methods for HEMP and Radiated Protective Devices",
+      "publisher": "IEC",
+      "url": "https://webstore.iec.ch/en/publication/4193"
+    },
+    {
+      "code": "SAE J1113-1",
+      "title": "SAE J1113-1 — Electromagnetic Compatibility Measurement Procedures for Vehicle Components",
+      "publisher": "SAE International",
+      "url": "https://www.sae.org/standards/content/j1113_1_201809/"
+    },
+    {
+      "code": "SAE J551-2",
+      "title": "SAE J551-2 — Test Limits and Methods of Measurement of Radio Disturbance",
+      "publisher": "SAE International",
+      "url": "https://www.sae.org/standards/content/j551_2_202205/"
+    },
+    {
+      "code": "ETSI EMC Standards",
+      "title": "ETSI Harmonized Standards — Radio Equipment and EMC Testing",
+      "publisher": "ETSI",
+      "url": "https://www.etsi.org/standards"
+    }
+  ]
+}

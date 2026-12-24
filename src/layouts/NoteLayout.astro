@@ -1,0 +1,180 @@
+---
+import BaseLayout from './BaseLayout.astro';
+import { AUTHORS, SITE_META } from '../data/site';
+
+interface Props {
+  frontmatter: {
+    title: string;
+    description: string;
+    pubDate: Date;
+    updatedDate?: Date;
+    authorId: string;
+    category: string;
+    standardRef: string;
+    takeaway: string;
+    chartImage: string;
+    ogImage: string;
+    chartAlt: string;
+    figcaption: string;
+    related: string[];
+    faqs: { q: string; a: string }[];
+    citations: { code: string; title: string; publisher: string; url: string }[];
+  };
+  slug: string;
+  wordCount: number;
+  relatedNotes: { slug: string; title: string; standardRef: string }[];
+}
+
+const { frontmatter, slug, wordCount, relatedNotes } = Astro.props;
+const author = AUTHORS[frontmatter.authorId] ?? AUTHORS['marcus-holloway'];
+const canonicalPath = `/notes/${slug}/`;
+const pageUrl = new URL(canonicalPath, SITE_META.origin).toString();
+const chartUrl = new URL(frontmatter.chartImage, SITE_META.origin).toString();
+const ogUrl = new URL(frontmatter.ogImage, SITE_META.origin).toString();
+const isoDate = frontmatter.pubDate.toISOString();
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'TechArticle',
+      '@id': `${pageUrl}#article`,
+      headline: frontmatter.title,
+      description: frontmatter.description,
+      datePublished: isoDate,
+      dateModified: (frontmatter.updatedDate ?? frontmatter.pubDate).toISOString(),
+      wordCount,
+      inLanguage: 'en-US',
+      mainEntityOfPage: pageUrl,
+      image: [chartUrl, ogUrl],
+      author: {
+        '@type': 'Person',
+        name: author.name,
+        jobTitle: author.role,
+      },
+      publisher: {
+        '@type': 'Organization',
+        name: SITE_META.brand,
+        url: SITE_META.origin,
+      },
+      citation: frontmatter.citations.map((c) => ({
+        '@type': 'CreativeWork',
+        name: c.title,
+        publisher: c.publisher,
+        url: c.url,
+      })),
+    },
+    {
+      '@type': 'BreadcrumbList',
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: 'Home', item: SITE_META.origin },
+        { '@type': 'ListItem', position: 2, name: frontmatter.title, item: pageUrl },
+      ],
+    },
+    {
+      '@type': 'FAQPage',
+      mainEntity: frontmatter.faqs.map((item) => ({
+        '@type': 'Question',
+        name: item.q,
+        acceptedAnswer: {
+          '@type': 'Answer',
+          text: item.a,
+        },
+      })),
+    },
+  ],
+};
+---
+<BaseLayout
+  title={`${frontmatter.title} | ${SITE_META.shortBrand}`}
+  description={frontmatter.description}
+  canonicalPath={canonicalPath}
+  ogImage={frontmatter.ogImage}
+  ogType="article"
+  jsonLd={jsonLd}
+>
+  <article class="emc-doc-grid">
+    <div class="emc-prose">
+      <nav class="emc-crumb" aria-label="Breadcrumb" data-nosnippet>
+        <a href="/">Lab Notes</a>
+        <span aria-hidden="true">/</span>
+        <span>{frontmatter.category}</span>
+      </nav>
+
+      <h1 class="emc-h1">{frontmatter.title}</h1>
+
+      <div class="emc-byline">
+        <span>By <strong>{author.name}</strong> ({author.role})</span>
+        <time datetime={isoDate}>{isoDate.slice(0, 10)} UTC</time>
+        <span class="emc-badge">{frontmatter.standardRef}</span>
+        <span class="emc-badge">{wordCount} words</span>
+      </div>
+
+      <section class="emc-takeaway-box" aria-label="Key Engineering Takeaway">
+        <span class="emc-takeaway-label">Key Engineering Takeaway</span>
+        <p>{frontmatter.takeaway}</p>
+      </section>
+
+      <figure class="emc-fig">
+        <img
+          src={frontmatter.chartImage}
+          alt={frontmatter.chartAlt}
+          width="1200"
+          height="675"
+          loading="eager"
+          fetchpriority="high"
+          decoding="sync"
+        />
+        <figcaption>{frontmatter.figcaption}</figcaption>
+      </figure>
+
+      <slot />
+
+      <h2>Technical FAQ</h2>
+      <div class="emc-faq-list">
+        {frontmatter.faqs.map((faq) => (
+          <div class="emc-faq-item">
+            <h3>{faq.q}</h3>
+            <p>{faq.a}</p>
+          </div>
+        ))}
+      </div>
+
+      <h2>Authoritative Standards Cited</h2>
+      <ul>
+        {frontmatter.citations.map((c) => (
+          <li>
+            <a href={c.url} rel="noopener noreferrer">{c.code} — {c.title}</a> ({c.publisher})
+          </li>
+        ))}
+      </ul>
+    </div>
+
+    <aside class="emc-aside" data-nosnippet>
+      <div class="emc-aside-card">
+        <h2>Bench Contributor</h2>
+        <p><strong>{author.name}</strong><br />{author.role}</p>
+        <p>{author.credentials}</p>
+      </div>
+
+      <div class="emc-aside-card">
+        <h2>Lab Utility</h2>
+        <p>Compute skin depth, wave-impedance transition, and slot cutoff frequency.</p>
+        <a href="/calculator/" class="emc-cta-btn">Open EMC Calculator</a>
+      </div>
+
+      {relatedNotes.length > 0 && (
+        <div class="emc-aside-card">
+          <h2>Related Lab Notes</h2>
+          <ul class="emc-aside-list">
+            {relatedNotes.map((rel) => (
+              <li>
+                <a href={`/notes/${rel.slug}/`}>{rel.title}</a>
+              </li>
+            ))}
+          </ul>
+        </div>
+      )}
+    </aside>
+  </article>
+</BaseLayout>

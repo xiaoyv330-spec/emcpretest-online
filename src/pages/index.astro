@@ -1,0 +1,60 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import SkinDepthCalculator from '../components/SkinDepthCalculator.astro';
+import { SITE_META } from '../data/site';
+
+const allNotes = (await getCollection('notes')).sort(
+  (a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf()
+);
+
+const homeSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'WebSite',
+  name: SITE_META.brand,
+  url: SITE_META.origin,
+  description: SITE_META.tagline,
+  publisher: {
+    '@type': 'Organization',
+    name: SITE_META.brand,
+    url: SITE_META.origin,
+    email: SITE_META.email,
+  },
+};
+---
+<BaseLayout
+  title={`${SITE_META.brand} | RF & Automotive EMC Pre-Compliance Engineering`}
+  description={SITE_META.tagline}
+  canonicalPath="/"
+  jsonLd={homeSchema}
+>
+  <section class="emc-hero">
+    <span class="emc-badge">RF &amp; Automotive EMC Pre-Compliance</span>
+    <h1 class="emc-h1">Bench-Level EMC Pre-Testing &amp; Radiated Troubleshooting Notes</h1>
+    <p class="emc-lead">
+      Measured diagnostics covering CISPR 25 automotive receiver protection, FCC Part 15B radiated and conducted limits, near-field H/E probe mapping, and enclosure seam shielding physics.
+    </p>
+    <div class="emc-cta-row">
+      <a href="/calculator/" class="emc-cta-btn">Launch Skin Depth Calculator</a>
+      <a href="/about/" class="emc-cta-btn emc-cta-secondary">Bench Methodology</a>
+    </div>
+  </section>
+
+  <section aria-labelledby="latest-notes-heading">
+    <h2 id="latest-notes-heading">Published Engineering Notes</h2>
+    <div class="emc-card-grid">
+      {allNotes.map((note) => (
+        <article class="emc-note-card">
+          <div>
+            <span class="emc-badge">{note.data.standardRef}</span>
+            <h3><a href={`/notes/${note.id}/`}>{note.data.title}</a></h3>
+            <p>{note.data.description}</p>
+          </div>
+          <a href={`/notes/${note.id}/`} class="emc-cta-btn">Read Lab Note</a>
+        </article>
+      ))}
+    </div>
+  </section>
+
+  <SkinDepthCalculator />
+</BaseLayout>

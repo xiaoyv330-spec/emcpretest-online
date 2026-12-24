@@ -1,0 +1,17 @@
+{
+  "chart_type": "line",
+  "chart_title": "FCC Part 15B Class B 3 m Pre-Scan: 50 MHz Clock Harmonics",
+  "article_title": "FCC Part 15B Radiated Emissions: 30 to 230 MHz Clock Harmonics",
+  "standard_ref": "47 CFR 15.109",
+  "og_metric": "43.5 dBuV/m Limit @ 3 m",
+  "x_label": "Frequency (MHz)",
+  "y_label": "3 m Quasi-Peak (dBuV/m)",
+  "x_log": false,
+  "x_values": [50, 100, 150, 200, 250, 300],
+  "threshold": {"value": 43.5, "label": "47 CFR 15.109 Class B Limit (88-216 MHz)"},
+  "series": [
+    {"name": "0 ohm Source Series (tr = 0.7 ns)", "values": [41.8, 46.4, 48.9, 45.2, 42.1, 39.5]},
+    {"name": "33 ohm Series + Solid Reference (tr = 2.6 ns)", "values": [34.2, 36.8, 37.5, 34.0, 31.2, 28.9]}
+  ],
+  "figcaption": "3 m pre-compliance harmonic envelope of a 50 MHz SPI clock showing 48.9 dBuV/m exceedance at 150 MHz under 0 ohm drive versus 37.5 dBuV/m compliance with 33 ohm source termination."
+}

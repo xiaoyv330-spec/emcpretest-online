@@ -1,0 +1,20 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { SITE_META } from '../data/site';
+---
+<BaseLayout
+  title={`Terms of Reference | ${SITE_META.shortBrand}`}
+  description="Engineering disclaimer and terms of reference for EMC Pretest Lab Notes."
+  canonicalPath="/terms/"
+>
+  <h1 class="emc-h1">Terms of Reference</h1>
+  <div class="emc-prose">
+    <p>
+      Technical articles, measurement tables, and calculator outputs published on {SITE_META.domain} are provided strictly for pre-compliance engineering diagnostics and educational reference.
+    </p>
+    <h2>Certification Responsibility</h2>
+    <p>
+      Pre-scan bench results do not substitute for formal compliance testing conducted at an accredited 3 m / 10 m semi-anechoic chamber or ALSE facility under 47 CFR Part 15, CISPR 25, or EU EMC Directive 2014/30/EU. Always consult official standard editions prior to regulatory filing.
+    </p>
+  </div>
+</BaseLayout>

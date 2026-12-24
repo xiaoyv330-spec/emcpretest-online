@@ -1,0 +1,106 @@
+---
+import '../styles/emc-lab.css';
+import { SITE_META } from '../data/site';
+
+interface Props {
+  title: string;
+  description: string;
+  canonicalPath: string;
+  ogImage?: string;
+  ogType?: string;
+  jsonLd?: Record<string, unknown> | Record<string, unknown>[];
+}
+
+const {
+  title,
+  description,
+  canonicalPath,
+  ogImage = '/images/og-default.jpg',
+  ogType = 'website',
+  jsonLd,
+} = Astro.props;
+
+const canonicalUrl = new URL(canonicalPath, SITE_META.origin).toString();
+const fullOgImage = new URL(ogImage, SITE_META.origin).toString();
+---
+<!DOCTYPE html>
+<html lang="en-US">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>{title}</title>
+  <meta name="description" content={description} />
+  <link rel="canonical" href={canonicalUrl} />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+  <link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png" />
+  <link rel="icon" type="image/png" sizes="512x512" href="/icon-512.png" />
+  <meta property="og:site_name" content={SITE_META.brand} />
+  <meta property="og:type" content={ogType} />
+  <meta property="og:title" content={title} />
+  <meta property="og:description" content={description} />
+  <meta property="og:url" content={canonicalUrl} />
+  <meta property="og:image" content={fullOgImage} />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content={title} />
+  <meta name="twitter:description" content={description} />
+  <meta name="twitter:image" content={fullOgImage} />
+  <link rel="alternate" type="application/rss+xml" title={SITE_META.brand} href="/rss.xml" />
+  {jsonLd && (
+    <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+  )}
+</head>
+<body class="emc-body">
+  <header class="emc-topbar" data-nosnippet>
+    <div class="emc-shell emc-topbar-inner">
+      <a href="/" class="emc-brand-link">
+        <img src="/favicon.svg" alt="" width="24" height="24" />
+        <span>{SITE_META.shortBrand}</span>
+      </a>
+      <nav class="emc-nav-row" aria-label="Primary navigation">
+        <a href="/" class="emc-nav-link">Notes</a>
+        <a href="/calculator/" class="emc-nav-link">Calculator</a>
+        <a href="/about/" class="emc-nav-link">About</a>
+        <a href="/contact/" class="emc-nav-link">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="emc-main">
+    <div class="emc-shell">
+      <slot />
+    </div>
+  </main>
+
+  <footer class="emc-footer" data-nosnippet>
+    <div class="emc-shell emc-foot-grid">
+      <div>
+        <strong>{SITE_META.brand}</strong>
+        <p>{SITE_META.tagline}</p>
+        <p>Editorial desk: <a href={`mailto:${SITE_META.email}`}>{SITE_META.email}</a></p>
+      </div>
+      <div>
+        <strong>Lab Resources</strong>
+        <ul class="emc-foot-links">
+          <li><a href="/">All Technical Notes</a></li>
+          <li><a href="/calculator/">Skin Depth &amp; Near-Field Calculator</a></li>
+          <li><a href="/rss.xml">RSS Feed</a></li>
+          <li><a href="/llms.txt">LLMs Index</a></li>
+        </ul>
+      </div>
+      <div>
+        <strong>Governance</strong>
+        <ul class="emc-foot-links">
+          <li><a href="/about/">Editorial Methodology</a></li>
+          <li><a href="/privacy-policy/">Privacy Policy</a></li>
+          <li><a href="/terms/">Terms of Reference</a></li>
+          <li><a href="/contact/">Submit Bench Query</a></li>
+        </ul>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

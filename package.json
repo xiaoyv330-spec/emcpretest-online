@@ -1,0 +1,16 @@
+{
+  "name": "emcpretest-online",
+  "type": "module",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "dev": "astro dev --port 4331",
+    "start": "astro dev --port 4331",
+    "build": "astro build",
+    "preview": "astro preview --port 4331"
+  },
+  "dependencies": {
+    "@astrojs/rss": "^4.0.0",
+    "astro": "^5.1.0"
+  }
+}

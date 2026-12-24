@@ -1,0 +1,24 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { SITE_META } from '../data/site';
+---
+<BaseLayout
+  title={`Privacy Policy | ${SITE_META.shortBrand}`}
+  description="Zero-cookie, zero-tracker privacy policy for EMC Pretest Lab Notes."
+  canonicalPath="/privacy-policy/"
+>
+  <h1 class="emc-h1">Privacy Policy</h1>
+  <div class="emc-prose">
+    <p>
+      {SITE_META.brand} operates as a static engineering documentation publication hosted on Cloudflare Pages. We do not deploy advertising trackers, behavioral profiling scripts, or third-party analytics cookies.
+    </p>
+    <h2>Local Browser Processing</h2>
+    <p>
+      All interactive calculations in our Skin Depth &amp; Near-Field Attenuation Calculator execute locally inside your browser using static JavaScript. No input parameters or design measurements are transmitted to external servers.
+    </p>
+    <h2>Direct Correspondence</h2>
+    <p>
+      If you email our editorial desk at <a href={`mailto:${SITE_META.email}`}>{SITE_META.email}</a>, your message is used solely to review technical corrections or respond to engineering inquiries.
+    </p>
+  </div>
+</BaseLayout>

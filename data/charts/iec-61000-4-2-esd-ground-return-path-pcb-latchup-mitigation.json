@@ -1,0 +1,16 @@
+{
+  "chart_type": "bar",
+  "chart_title": "Peak Clamping Overshoot at +/-8 kV Contact ESD by TVS Trace Geometry",
+  "article_title": "IEC 61000-4-2 ESD Return Path Layout to Prevent PCB Latch-Up",
+  "standard_ref": "IEC 61000-4-2",
+  "og_metric": "48 V vs 132 V Clamp Overshoot",
+  "x_label": "TVS Layout Configuration",
+  "y_label": "Measured Peak Voltage at MCU Pin (V)",
+  "x_values": ["Stub 8 mm + 1 Via", "Stub 3 mm + 1 Via", "Flow-Thru + Dual Via", "Flow-Thru + 10 ohm Isolation"],
+  "threshold": {"value": 60.0, "label": "Typical 3.3V I/O Latch-Up Threshold (60 V peak)"},
+  "series": [
+    {"name": "First-Peak Overshoot (0.8 ns edge)", "values": [132.0, 86.5, 52.0, 29.4]},
+    {"name": "Clamping Plateau (t = 30 ns)", "values": [24.0, 21.5, 18.2, 12.6]}
+  ],
+  "figcaption": "8 kV IEC 61000-4-2 contact discharge voltage measured across a 3.3 V transceiver pin, comparing 132 V overshoot on an 8 mm stub trace against 29.4 V with flow-through routing and 10 ohm series damping."
+}

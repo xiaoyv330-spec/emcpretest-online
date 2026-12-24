@@ -1,0 +1,32 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { SITE_META } from '../data/site';
+---
+<BaseLayout
+  title={`Contact Editorial Desk | ${SITE_META.shortBrand}`}
+  description="Contact the EMC Pretest Lab Notes editorial desk for errata, measurement queries, or standards corrections."
+  canonicalPath="/contact/"
+>
+  <h1 class="emc-h1">Contact the Editorial Desk</h1>
+  <div class="emc-prose">
+    <p>
+      For technical errata, measurement setup questions, or standard citation updates, reach our editorial desk directly at <a href={`mailto:${SITE_META.email}`}>{SITE_META.email}</a>.
+    </p>
+  </div>
+
+  <form class="emc-calc-panel emc-form-box" action={`mailto:${SITE_META.email}`} method="post" enctype="text/plain" data-nosnippet>
+    <div class="emc-field">
+      <label for="emc-contact-name">Engineer Name</label>
+      <input id="emc-contact-name" name="name" type="text" required />
+    </div>
+    <div class="emc-field">
+      <label for="emc-contact-email">Work Email</label>
+      <input id="emc-contact-email" name="email" type="email" required />
+    </div>
+    <div class="emc-field">
+      <label for="emc-contact-msg">Technical Inquiry or Errata Note</label>
+      <textarea id="emc-contact-msg" name="message" required></textarea>
+    </div>
+    <button type="submit" class="emc-cta-btn">Open Mail Client</button>
+  </form>
+</BaseLayout>
