@@ -52,5 +52,16 @@ const schema = {
     <p>
       Engineers, educators, and documentation teams may cite or link to individual bench notes and calculator equations for internal design reviews or academic coursework provided proper source attribution is retained and no automated scraping undermines site availability. Regulatory standards remain the intellectual property of their respective publishing bodies (FCC/eCFR, IEC, SAE International, and the European Union). Technical errata or superseded edition notices may be submitted through our <a href="/contact/">Editorial Contact</a> page or by emailing <a href={`mailto:${SITE_META.email}`}>{SITE_META.email}</a>, alongside reviewing our <a href="/privacy-policy/">Privacy Policy</a>.
     </p>
+    <h2>6. Engineering Scope Boundaries &amp; Superseded Standards Notice</h2>
+    <p>
+      National and regional electromagnetic compatibility standards undergo periodic amendments, corrigenda, and transition deadlines for newly manufactured products. While {SITE_META.brand} tracks active regulatory baselines across public FCC Part 15, EU EMC Directive 2014/30/EU, CISPR 25, and IEC 61000-4 series publications, legal conformity assessments must always consult the official gazetted standard edition applicable in your target market at the date of conformity assessment.
+    </p>
+    <p>
+      Comparative near-field attenuation plots and analytical Schelkunoff sweeps presented across our monographs assume uniform sheet conductivity, clean mating contact flanges, and consistent ambient temperature. Environmental vibration, galvanic salt corrosion, matte-tin contact fretting, or bent flange gaps can alter real fixture readings significantly over time. Always validate production assemblies using calibrated instrumentation and consult our <a href="/">lab notes index</a> and <a href="/about/">Editorial Methodology</a> for full modeling scope.
+    </p>
+    <h2>7. Separation of Reference Theory From Production Fixture Uncertainty</h2>
+    <p>
+      Pre-compliance probe amplitudes depend heavily on probe loop geometry, cable routing repeatability, ground-strap length, and chamber ambient noise floors. Even two identical shielded PCBs measured on separate spectrum analyzers with different RBW pre-selectors or uncalibrated coaxial assemblies can diverge by several decibels across VHF and UHF harmonics. Engineers should use our equations, curves, and troubleshooting protocols strictly to rank relative design improvements—such as tightening via spacing, adding common-mode choke impedance, or shortening seam slots—while keeping formal compliance judgment anchored to accredited chamber testing under active standards.
+    </p>
   </div>
 </BaseLayout>

@@ -56,5 +56,19 @@ const schema = {
     <p>
       Because we maintain no user accounts, login forms, newsletters, or subscription databases, no account deletion workflows are required. Any future infrastructure adjustment affecting static delivery or editorial correspondence will be reflected transparently on this page with an updated effective date. For questions about this policy or to request removal of a previous editorial email thread, contact <a href={`mailto:${SITE_META.email}`}>{SITE_META.email}</a> or visit our <a href="/contact/">Contact Editorial Desk</a> page alongside our <a href="/about/">Editorial Methodology</a> and <a href="/terms/">Terms of Reference</a>.
     </p>
+    <h2>7. Static Delivery Architecture &amp; Data Minimization Guarantees</h2>
+    <p>
+      Unlike dynamic publishing platforms that load third-party comment widgets, A/B testing scripts, CDN heatmap listeners, or OAuth identity trackers, every HTML page on <code>{SITE_META.domain}</code> is pre-rendered into static markup prior to deployment. HTTP security response headers—including strict framing controls (<code>X-Frame-Options</code>), MIME-sniffing prevention (<code>nosniff</code>), restrictive Permissions-Policy directives, and Referrer-Policy hygiene—ensure browsers execute zero unnecessary third-party subresources.
+    </p>
+    <p>
+      We also omit browser localStorage persistence, IndexedDB telemetry queues, and Canvas fingerprinting helpers across both article views and the <a href="/calculator/">Skin Depth &amp; Near-Field Attenuation Calculator</a>. If you reload or close your tab, all temporary engineering inputs vanish automatically from browser volatile memory. Readers wishing to verify this behavior may inspect static HTTP traffic directly via browser developer network tabs or consult our <a href="/">main documentation index</a>.
+    </p>
+    <h2>8. International Reader Protections &amp; Requesting Correspondence Purge</h2>
+    <p>
+      Whether you access our electromagnetic compatibility monographs from North America, Europe, or Asia-Pacific design centers, the exact same zero-cookie privacy architecture applies to every visitor without cookie consent popups or behavioral tracking opt-out loopholes. Because zero personal profiles or tracking tokens are created when viewing static pages or downloading machine-readable <code>/llms.txt</code> summaries, there is no tracking database stored about your browsing history.
+    </p>
+    <p>
+      If you previously contacted our editorial desk with a standards citation question or errata check and wish for that archived email thread to be removed from our correspondence folder, simply send a brief plain-text purge request from the original address to <a href={`mailto:${SITE_META.email}`}>{SITE_META.email}</a>, and we will confirm deletion once processed.
+    </p>
   </div>
 </BaseLayout>

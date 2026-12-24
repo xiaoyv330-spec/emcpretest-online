@@ -51,6 +51,20 @@ const schema = {
     <p>
       Because {SITE_META.brand} is an open editorial resource and not a contract testing facility or regulatory consultancy, please never attach proprietary schematics, PCB Gerber files, unreleased product emission plots, customer RFQ documents, or confidential compliance filings. We do not accept paid consulting engagements, sponsored product reviews, or commercial chamber bookings. For details on how correspondence is handled, consult our <a href="/privacy-policy/">Privacy Policy</a> and <a href="/terms/">Terms of Reference</a>.
     </p>
+    <h2>4. Citation Verification Checklist Before Sending Corrections</h2>
+    <p>
+      Our editorial desk validates every correction against primary regulatory documents before updating technical tables or equations. When citing regulatory limits or frequency bands, please verify that your note specifies the exact published document edition—such as FCC 47 CFR Part 15 Subpart B (§15.107 / §15.109), EU EMC Directive 2014/30/EU harmonized annexes, CISPR 25 Class 5 receiver bandwidth steps, or IEC 61000-4-2 contact/air discharge waveform tables—alongside the exact SI units in question (dB&mu;V/m, MHz, mm, or m&Omega;).
+    </p>
+    <p>
+      For anomalies related to our interactive <a href="/calculator/">Skin Depth &amp; Near-Field Attenuation Calculator</a>, include the exact slider or numerical input values used (material selection, frequency in megahertz, sheet thickness in millimeters, and slot seam length in millimeters) so our editorial desk can reproduce the calculation deterministically. Once verified, confirmed corrections are applied in version control with a corresponding UTC revision timestamp. Explore published lab notes on the <a href="/">EMC Pretest Notes index</a> or review contributor desks on the <a href="/about/">About page</a>.
+    </p>
+    <h2>5. Structured Editorial Classification of Engineering Inquiries</h2>
+    <p>
+      To avoid routing ambiguity and ensure readers understand which technical notes apply to a given troubleshooting symptom, our contributors classify feedback under three core engineering workflows: near-field magnetic H-loop localization versus electric-field spur checks across switched-mode converters, differential-versus-common-mode LISN separation between 150 kHz and 30 MHz, and multi-compartment box resonance plus castellation cutoff bounds up to 18 GHz.
+    </p>
+    <p>
+      We do not operate commercial customer support queues, accredited lab scheduling desks, or paid pre-scan hotline services. Any inquiry asking for commercial EMC shield fabrication quotes, proprietary layout reviews under non-disclosure agreements, or formal compliance certification sign-off falls outside our editorial publication charter. By focusing exclusively on open physics documentation and transparent standard references, EMC Pretest Lab Notes keeps every article verifiable, neutral, and completely free from supplier influence.
+    </p>
   </div>
 
   <form class="emc-calc-panel emc-form-box" action={`mailto:${SITE_META.email}`} method="post" enctype="text/plain" data-nosnippet>

@@ -3,6 +3,444 @@
   "note": "Read-only cross-6-site topic deduplication registry. Zero outbound links.",
   "entries": [
     {
+      "track": "track_wp_pcb_emc",
+      "slug": "pcb-ground-stitching-via-spacing-emc-guide",
+      "title": "Pcb Ground Stitching Via Spacing Emc Guide",
+      "status": "published",
+      "tokens": [
+        "emc",
+        "ground",
+        "pcb",
+        "spacing",
+        "stitching",
+        "via"
+      ]
+    },
+    {
+      "track": "track_wp_pcb_emc",
+      "slug": "near-field-emi-probe-correction-factors-magnetic-loop-electric-spurs",
+      "title": "Near Field Emi Probe Correction Factors Magnetic Loop Electric Spurs",
+      "status": "published",
+      "tokens": [
+        "correction",
+        "electric",
+        "factors",
+        "field",
+        "loop",
+        "magnetic",
+        "probe",
+        "spurs"
+      ]
+    },
+    {
+      "track": "track_wp_pcb_emc",
+      "slug": "emi-shield-can-plating-tin-vs-nickel-corrosion-rf",
+      "title": "Emi Shield Can Plating Tin Vs Nickel Corrosion Rf",
+      "status": "published",
+      "tokens": [
+        "can",
+        "corrosion",
+        "nickel",
+        "plating",
+        "tin"
+      ]
+    },
+    {
+      "track": "track_wp_pcb_emc",
+      "slug": "board-level-shield-grounding-via-stitching-spacing-guide",
+      "title": "Board Level Shield Grounding Via Stitching Spacing Guide",
+      "status": "published",
+      "tokens": [
+        "board",
+        "grounding",
+        "spacing",
+        "stitching",
+        "via"
+      ]
+    },
+    {
+      "track": "track_wp_pcb_emc",
+      "slug": "slot-antenna-leakage-board-edge-smt-spring-contacts",
+      "title": "Slot Antenna Leakage Board Edge Smt Spring Contacts",
+      "status": "published",
+      "tokens": [
+        "antenna",
+        "board",
+        "contacts",
+        "edge",
+        "leakage",
+        "slot",
+        "smt",
+        "spring"
+      ]
+    },
+    {
+      "track": "track_wp_pcb_emc",
+      "slug": "preventing-ground-loop-coupling-multi-compartment-cavities",
+      "title": "Preventing Ground Loop Coupling Multi Compartment Cavities",
+      "status": "published",
+      "tokens": [
+        "cavities",
+        "compartment",
+        "coupling",
+        "ground",
+        "loop",
+        "multi",
+        "preventing"
+      ]
+    },
+    {
+      "track": "track_wp_pcb_emc",
+      "slug": "two-piece-snap-fit-shield-frames-vs-single-piece-cans",
+      "title": "Two Piece Snap Fit Shield Frames Vs Single Piece Cans",
+      "status": "published",
+      "tokens": [
+        "cans",
+        "fit",
+        "frames",
+        "piece",
+        "single",
+        "snap",
+        "two"
+      ]
+    },
+    {
+      "track": "track_wp_pcb_emc",
+      "slug": "aperture-cutoff-wavelength-lambda-20-shield-ground-vias",
+      "title": "Aperture Cutoff Wavelength Lambda 20 Shield Ground Vias",
+      "status": "published",
+      "tokens": [
+        "aperture",
+        "cutoff",
+        "ground",
+        "lambda",
+        "vias",
+        "wavelength"
+      ]
+    },
+    {
+      "track": "track_wp_pcb_emc",
+      "slug": "near-field-probe-diagnostics-cispr25-fcc-part15",
+      "title": "Near Field Probe Diagnostics Cispr25 Fcc Part15",
+      "status": "published",
+      "tokens": [
+        "cispr25",
+        "diagnostics",
+        "fcc",
+        "field",
+        "part15",
+        "probe"
+      ]
+    },
+    {
+      "track": "track_wp_pcb_emc",
+      "slug": "c7521-nickel-silver-vs-spte-tinplate-attenuation",
+      "title": "C7521 Nickel Silver Vs Spte Tinplate Attenuation",
+      "status": "published",
+      "tokens": [
+        "attenuation",
+        "c7521",
+        "nickel",
+        "silver",
+        "spte",
+        "tinplate"
+      ]
+    },
+    {
+      "track": "track_wp_ems_dfm",
+      "slug": "soft-tooling-vs-progressive-die-breakeven",
+      "title": "Soft Tooling Vs Progressive Die Breakeven",
+      "status": "published",
+      "tokens": [
+        "breakeven",
+        "die",
+        "progressive",
+        "soft",
+        "tooling"
+      ]
+    },
+    {
+      "track": "track_wp_ems_dfm",
+      "slug": "minimum-bend-relief-c7521-thin-shielding-strips",
+      "title": "Minimum Bend Relief C7521 Thin Shielding Strips",
+      "status": "published",
+      "tokens": [
+        "bend",
+        "c7521",
+        "minimum",
+        "relief",
+        "strips",
+        "thin"
+      ]
+    },
+    {
+      "track": "track_wp_ems_dfm",
+      "slug": "progressive-die-strip-layout-material-utilization-emi-cans",
+      "title": "Progressive Die Strip Layout Material Utilization Emi Cans",
+      "status": "published",
+      "tokens": [
+        "cans",
+        "die",
+        "layout",
+        "material",
+        "progressive",
+        "strip",
+        "utilization"
+      ]
+    },
+    {
+      "track": "track_wp_ems_dfm",
+      "slug": "raw-material-coil-traceability-hardness-plating-audit",
+      "title": "Raw Material Coil Traceability Hardness Plating Audit",
+      "status": "published",
+      "tokens": [
+        "audit",
+        "coil",
+        "hardness",
+        "material",
+        "plating",
+        "raw",
+        "traceability"
+      ]
+    },
+    {
+      "track": "track_wp_ems_dfm",
+      "slug": "deep-drawn-seamless-cans-vs-folded-ev-controllers",
+      "title": "Deep Drawn Seamless Cans Vs Folded Ev Controllers",
+      "status": "published",
+      "tokens": [
+        "cans",
+        "controllers",
+        "deep",
+        "drawn",
+        "folded",
+        "seamless"
+      ]
+    },
+    {
+      "track": "track_wp_ems_dfm",
+      "slug": "two-stage-die-amortization-vs-multislide-stamping",
+      "title": "Two Stage Die Amortization Vs Multislide Stamping",
+      "status": "published",
+      "tokens": [
+        "amortization",
+        "die",
+        "multislide",
+        "stage",
+        "stamping",
+        "two"
+      ]
+    },
+    {
+      "track": "track_wp_ems_dfm",
+      "slug": "tooling-breakeven-fiber-laser-vs-hard-progressive-die",
+      "title": "Tooling Breakeven Fiber Laser Vs Hard Progressive Die",
+      "status": "published",
+      "tokens": [
+        "breakeven",
+        "die",
+        "fiber",
+        "hard",
+        "laser",
+        "progressive",
+        "tooling"
+      ]
+    },
+    {
+      "track": "track_wp_ems_dfm",
+      "slug": "springback-compensation-coil-grain-direction-90deg-walls",
+      "title": "Springback Compensation Coil Grain Direction 90Deg Walls",
+      "status": "published",
+      "tokens": [
+        "90deg",
+        "coil",
+        "compensation",
+        "direction",
+        "grain",
+        "springback",
+        "walls"
+      ]
+    },
+    {
+      "track": "track_wp_ems_dfm",
+      "slug": "bend-radius-corner-relief-c7521-sus301-stamping",
+      "title": "Bend Radius Corner Relief C7521 Sus301 Stamping",
+      "status": "published",
+      "tokens": [
+        "bend",
+        "c7521",
+        "corner",
+        "radius",
+        "relief",
+        "stamping",
+        "sus301"
+      ]
+    },
+    {
+      "track": "track_wp_reflow_yield",
+      "slug": "stencil-aperture-design-perimeter-ground-pads",
+      "title": "Stencil Aperture Design Perimeter Ground Pads",
+      "status": "published",
+      "tokens": [
+        "aperture",
+        "design",
+        "ground",
+        "pads",
+        "perimeter",
+        "stencil"
+      ]
+    },
+    {
+      "track": "track_wp_reflow_yield",
+      "slug": "eia-481-d-e-carrier-tape-pocket-clearance-camber-jams-32-56mm-feeders",
+      "title": "Eia 481 D E Carrier Tape Pocket Clearance Camber Jams 32 56Mm Feeders",
+      "status": "published",
+      "tokens": [
+        "481",
+        "56mm",
+        "camber",
+        "carrier",
+        "clearance",
+        "eia",
+        "feeders",
+        "jams",
+        "pocket",
+        "tape"
+      ]
+    },
+    {
+      "track": "track_wp_reflow_yield",
+      "slug": "smt-emi-shield-coplanarity-thresholds-ipc-a-610",
+      "title": "Smt Emi Shield Coplanarity Thresholds Ipc A 610",
+      "status": "published",
+      "tokens": [
+        "610",
+        "coplanarity",
+        "ipc",
+        "smt",
+        "thresholds"
+      ]
+    },
+    {
+      "track": "track_wp_reflow_yield",
+      "slug": "nitrogen-vs-air-reflow-wetting-c7521-shield-feet",
+      "title": "Nitrogen Vs Air Reflow Wetting C7521 Shield Feet",
+      "status": "published",
+      "tokens": [
+        "air",
+        "c7521",
+        "feet",
+        "nitrogen",
+        "reflow",
+        "wetting"
+      ]
+    },
+    {
+      "track": "track_wp_reflow_yield",
+      "slug": "xray-voiding-criteria-ipc-a-610-shield-frame-perimeter",
+      "title": "Xray Voiding Criteria Ipc A 610 Shield Frame Perimeter",
+      "status": "published",
+      "tokens": [
+        "610",
+        "criteria",
+        "frame",
+        "ipc",
+        "perimeter",
+        "voiding",
+        "xray"
+      ]
+    },
+    {
+      "track": "track_wp_reflow_yield",
+      "slug": "stencil-aperture-step-down-perimeter-shield-legs",
+      "title": "Stencil Aperture Step Down Perimeter Shield Legs",
+      "status": "published",
+      "tokens": [
+        "aperture",
+        "down",
+        "legs",
+        "perimeter",
+        "stencil",
+        "step"
+      ]
+    },
+    {
+      "track": "track_wp_reflow_yield",
+      "slug": "kapton-pickup-pads-vs-flat-roofs-nozzle-sizing",
+      "title": "Kapton Pickup Pads Vs Flat Roofs Nozzle Sizing",
+      "status": "published",
+      "tokens": [
+        "flat",
+        "kapton",
+        "nozzle",
+        "pads",
+        "pickup",
+        "roofs",
+        "sizing"
+      ]
+    },
+    {
+      "track": "track_wp_reflow_yield",
+      "slug": "lead-free-thermal-mass-delta-sac305-soak-zones",
+      "title": "Lead Free Thermal Mass Delta Sac305 Soak Zones",
+      "status": "published",
+      "tokens": [
+        "delta",
+        "free",
+        "lead",
+        "mass",
+        "sac305",
+        "soak",
+        "thermal",
+        "zones"
+      ]
+    },
+    {
+      "track": "track_wp_reflow_yield",
+      "slug": "25d-optical-cmm-flatness-inspection-protocol",
+      "title": "25D Optical Cmm Flatness Inspection Protocol",
+      "status": "published",
+      "tokens": [
+        "25d",
+        "cmm",
+        "flatness",
+        "inspection",
+        "optical",
+        "protocol"
+      ]
+    },
+    {
+      "track": "track_wp_reflow_yield",
+      "slug": "eia-481-carrier-tape-pocket-clearance-peel-strength",
+      "title": "Eia 481 Carrier Tape Pocket Clearance Peel Strength",
+      "status": "published",
+      "tokens": [
+        "481",
+        "carrier",
+        "clearance",
+        "eia",
+        "peel",
+        "pocket",
+        "strength",
+        "tape"
+      ]
+    },
+    {
+      "track": "track_wp_reflow_yield",
+      "slug": "coplanarity-008mm-breaks-lead-free-reflow-yield",
+      "title": "Coplanarity 008Mm Breaks Lead Free Reflow Yield",
+      "status": "published",
+      "tokens": [
+        "008mm",
+        "breaks",
+        "coplanarity",
+        "free",
+        "lead",
+        "reflow",
+        "yield"
+      ]
+    },
+    {
       "track": "track_static_emc_pretest",
       "slug": "cispr-25-class-5-near-field-probe-buck-converter",
       "title": "CISPR 25 Class 5 Near-Field Probe Buck Converter Troubleshooting",
