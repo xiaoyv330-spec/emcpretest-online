@@ -32,18 +32,34 @@ const schema = {
   <h1 class="emc-h1">About EMC Pretest Lab Notes</h1>
   <div class="emc-prose">
     <p>
-      <strong>EMC Pretest Lab Notes</strong> is an independent, non-commercial technical publication documenting reproducible pre-compliance electromagnetic compatibility diagnostics, near-field probe workflows, conducted LISN separation methods, and enclosure shielding verification. Our engineering articles exist strictly as open technical references for hardware designers preparing boards and harnesses before scheduling formal accredited test chamber time.
+      <strong>EMC Pretest Lab Notes</strong> is an independent, non-commercial technical publication documenting reproducible pre-compliance electromagnetic compatibility diagnostics, near-field probe workflows, conducted LISN separation methods, and enclosure shielding verification. Our engineering articles exist strictly as open technical references for hardware designers, firmware engineers, and PCB layout specialists preparing prototypes before booking formal accredited chamber testing.
     </p>
-    <h2>Cross-Verification &amp; Standards Governance</h2>
+    <h2>Why Pre-Compliance Reference Documentation Matters</h2>
     <p>
-      Every formula, threshold limit, and bench diagnostic trace published across this repository undergoes multi-step desk cross-verification prior to release. Test limit lines, detector bandwidth rules, and measurement distances are checked verbatim against official open and regulatory primary documents, including eCFR Title 47 Part 15 subparts, EUR-Lex Directive 2014/30/EU, published IEC standards abstracts, and SAE automotive bench practices.
+      Formal qualification inside a 3 m or 10 m semi-anechoic chamber or an automotive Absorber-Lined Shielded Enclosure costs thousands of dollars per booking day and often delays hardware release schedules when late clock-harmonic or switching-regulator emissions require board respins. Documenting structured bench pre-scans allows engineering teams to catch differential versus common-mode dominance, stub inductance during IEC 61000-4-2 ESD strikes, and unbonded shield seam slots early at EVT and DVT milestones.
+    </p>
+    <h2>Cross-Verification &amp; Primary Standards Alignment</h2>
+    <p>
+      Every formula, threshold limit, detector bandwidth reference, and troubleshooting table published across this site undergoes structured editorial desk verification prior to release. Test limit lines, quasi-peak versus average detector offsets, and measurement geometries are checked verbatim against primary public and regulatory publications rather than secondhand vendor blogs.
+    </p>
+    <ul>
+      <li><strong>FCC Part 15 Subpart B:</strong> Conducted emission ceilings (47 CFR 15.107) and radiated Class A/B thresholds (47 CFR 15.109) verified against current eCFR statutory text.</li>
+      <li><strong>European Union EMC Framework:</strong> Harmonized compliance obligations cross-referenced against EU EMC Directive 2014/30/EU via EUR-Lex and European Commission engineering portals.</li>
+      <li><strong>Automotive &amp; Immunity Standards:</strong> Bench correlation methods and surge/immunity setups anchored to official SAE J1113-1, SAE J551-2, and published IEC 61000-4-2 / IEC 61000-4-4 / IEC 61000-4-23 standards references.</li>
+    </ul>
+    <h2>Quantitative Verification &amp; Physical Boundary Rules</h2>
+    <p>
+      When hardware mitigations are compared in tabular form—such as buck converter bootstrap damping, CAN FD common-mode choke selection above self-resonance, or via-fenced shield seams—tabulated values explicitly document probe diameter, constant z-axis standoff, resolution bandwidth, and detector type so practicing engineers can judge relative attenuation trends accurately without mistaking near-field bench deltas for absolute far-field compliance guarantees.
     </p>
     <p>
-      When hardware debugging fixes are compared—such as buck regulator gate damping, common-mode choke insertion, or via-fenced shield cans—tabulated data records exact pre-scan probe geometry, standoff height, and instrumentation detector modes so engineers can distinguish relative attenuation trends from absolute far-field compliance readings. Solid-sheet shielding calculations are bounded realistically against aperture leakage and 120 dB practical enclosure limits rather than unphysical idealized numbers.
+      Across our interactive <a href="/calculator/">Skin Depth &amp; Near-Field Attenuation Calculator</a> and shielding monographs, ferromagnetic relative permeability is modeled with smooth high-frequency roll-off toward unity rather than static low-frequency constants. Solid-metal bulk absorption outputs are capped at a practical 120 dB board-level boundary, and every calculation notes that real-world enclosure isolation above 100 MHz is governed by fastener spacing, display cutouts, and cable common-mode exit paths rather than sheet thickness alone.
     </p>
-    <h2>Editorial Independence &amp; Conflict Policy</h2>
+    <h2>Editorial Independence &amp; Conflict Firewall</h2>
     <p>
-      EMC Pretest Lab Notes accepts zero hardware vendor sponsorships, component placement fees, affiliate commissions, or paid testing advertisements. Reference tool values, ferrite choke comparisons, and probe geometries represent generic electromagnetic physics benchmarks rather than commercial product endorsements. Corrections reported by practicing engineers are audited directly against cited standards editions and logged transparently inside our static revision history.
+      EMC Pretest Lab Notes accepts zero hardware vendor sponsorships, ferrite core placement fees, affiliate links, test-house referral commissions, or paid display advertising. Example filter topologies, choke inductance values, and TVS routing geometries represent generic electromagnetic physics benchmarks rather than endorsements of any specific semiconductor or shielding supplier.
+    </p>
+    <p>
+      We deliberately avoid unverified academic claims, commercial corporate shell attributions, or fictional accredited laboratory titles. Readers who spot typographical discrepancies, superseded standard clauses, or edge-case calculation anomalies can submit corrections to our editorial inbox, which triggers an audit against primary standards and a dated revision log entry.
     </p>
     <h2>Editorial Desks &amp; Technical Scope</h2>
     <ul>
@@ -53,5 +69,8 @@ const schema = {
         </li>
       ))}
     </ul>
+    <p>
+      Related governance pages: review our <a href="/privacy-policy/">zero-cookie privacy notice</a>, read our <a href="/terms/">pre-compliance terms of reference</a>, or <a href="/contact/">contact the editorial desk</a> for standards errata.
+    </p>
   </div>
 </BaseLayout>

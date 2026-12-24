@@ -1,0 +1,3427 @@
+{
+  "version": "2026-12-24",
+  "note": "Read-only cross-6-site topic deduplication registry. Zero outbound links.",
+  "entries": [
+    {
+      "track": "track_static_emc_pretest",
+      "slug": "cispr-25-class-5-near-field-probe-buck-converter",
+      "title": "CISPR 25 Class 5 Near-Field Probe Buck Converter Troubleshooting",
+      "status": "published",
+      "standard": "SAE J1113-1 / SAE J551-2",
+      "tokens": [
+        "buck",
+        "cispr",
+        "converter",
+        "field",
+        "j1113",
+        "j551",
+        "probe",
+        "sae",
+        "troubleshooting"
+      ]
+    },
+    {
+      "track": "track_static_emc_pretest",
+      "slug": "fcc-part-15b-radiated-emissions-30-to-230-mhz-clock-harmonics",
+      "title": "FCC Part 15B Radiated Emissions: 30 to 230 MHz Clock Harmonics",
+      "status": "published",
+      "standard": "47 CFR 15.109",
+      "tokens": [
+        "109",
+        "15b",
+        "230",
+        "cfr",
+        "clock",
+        "emissions",
+        "fcc",
+        "harmonics",
+        "mhz",
+        "radiated"
+      ]
+    },
+    {
+      "track": "track_static_emc_pretest",
+      "slug": "skin-depth-shielding-enclosure-seam-aperture-attenuation-limits",
+      "title": "Skin Depth and Seam Aperture Limits in RF Shielding Enclosures",
+      "status": "published",
+      "standard": "IEC 61000-4-23",
+      "tokens": [
+        "61000",
+        "aperture",
+        "depth",
+        "enclosures",
+        "iec",
+        "limits",
+        "seam",
+        "skin"
+      ]
+    },
+    {
+      "track": "track_static_emc_pretest",
+      "slug": "automotive-can-fd-common-mode-choke-harness-radiation-fix",
+      "title": "Automotive CAN FD Common-Mode Choke Sizing for Harness Radiation",
+      "status": "published",
+      "standard": "SAE J1113-1",
+      "tokens": [
+        "automotive",
+        "can",
+        "choke",
+        "common",
+        "harness",
+        "j1113",
+        "mode",
+        "radiation",
+        "sae",
+        "sizing"
+      ]
+    },
+    {
+      "track": "track_static_emc_pretest",
+      "slug": "iec-61000-4-2-esd-ground-return-path-pcb-latchup-mitigation",
+      "title": "IEC 61000-4-2 ESD Return Path Layout to Prevent PCB Latch-Up",
+      "status": "published",
+      "standard": "IEC 61000-4-2",
+      "tokens": [
+        "61000",
+        "esd",
+        "iec",
+        "latch",
+        "layout",
+        "path",
+        "pcb",
+        "prevent",
+        "return"
+      ]
+    },
+    {
+      "track": "track_static_emc_pretest",
+      "slug": "lisn-impedance-stabilization-conducted-emissions-150khz-30mhz",
+      "title": "LISN Conducted Emissions Pre-Testing from 150 kHz to 30 MHz",
+      "status": "published",
+      "standard": "47 CFR 15.107",
+      "tokens": [
+        "107",
+        "150",
+        "cfr",
+        "conducted",
+        "emissions",
+        "khz",
+        "lisn",
+        "mhz",
+        "pre",
+        "testing"
+      ]
+    },
+    {
+      "track": "track_static_emc_pretest",
+      "slug": "iec-61000-4-4-eft-burst-coupling-clamp-plc-io-ports",
+      "title": "IEC 61000-4-4 EFT Burst Coupling Clamp Checks on I/O Lines",
+      "status": "pending",
+      "standard": "IEC 61000-4-4",
+      "tokens": [
+        "61000",
+        "burst",
+        "checks",
+        "clamp",
+        "coupling",
+        "eft",
+        "iec",
+        "lines"
+      ]
+    },
+    {
+      "track": "track_static_emc_pretest",
+      "slug": "h-field-vs-e-field-near-field-probe-calibration-10mhz-3ghz",
+      "title": "H-Field vs E-Field Near-Field Probe Spatial Resolution Limits",
+      "status": "pending",
+      "standard": "SAE J551-2",
+      "tokens": [
+        "field",
+        "j551",
+        "limits",
+        "probe",
+        "resolution",
+        "sae",
+        "spatial"
+      ]
+    },
+    {
+      "track": "track_static_emc_pretest",
+      "slug": "board-level-shield-can-ground-via-pitch-100mhz-6ghz",
+      "title": "Board-Level Shield Can Ground Via Pitch from 100 MHz to 6 GHz",
+      "status": "pending",
+      "standard": "47 CFR 15.109",
+      "tokens": [
+        "100",
+        "109",
+        "board",
+        "can",
+        "cfr",
+        "ghz",
+        "ground",
+        "mhz",
+        "pitch",
+        "via"
+      ]
+    },
+    {
+      "track": "track_static_emc_pretest",
+      "slug": "gate-drive-ringing-damping-mosfet-sw-node-snubber-emi",
+      "title": "Gate Drive Ringing and RC Snubber Sizing for SW Node Emissions",
+      "status": "pending",
+      "standard": "SAE J1113-1",
+      "tokens": [
+        "drive",
+        "emissions",
+        "gate",
+        "j1113",
+        "node",
+        "ringing",
+        "sae",
+        "sizing",
+        "snubber"
+      ]
+    },
+    {
+      "track": "track_static_emc_pretest",
+      "slug": "split-ground-plane-return-path-slot-antenna-radiation",
+      "title": "Split Ground Plane Return Path Discontinuities and Slot Radiation",
+      "status": "pending",
+      "standard": "47 CFR Part 15",
+      "tokens": [
+        "cfr",
+        "discontinuities",
+        "ground",
+        "path",
+        "plane",
+        "radiation",
+        "return",
+        "slot",
+        "split"
+      ]
+    },
+    {
+      "track": "track_static_emc_pretest",
+      "slug": "spread-spectrum-clocking-modulation-depth-peak-vs-avg-detector",
+      "title": "Spread Spectrum Clocking Depth vs Quasi-Peak Detector Margin",
+      "status": "pending",
+      "standard": "47 CFR 15.109",
+      "tokens": [
+        "109",
+        "cfr",
+        "clocking",
+        "depth",
+        "detector",
+        "margin",
+        "peak",
+        "quasi",
+        "spectrum",
+        "spread"
+      ]
+    },
+    {
+      "track": "track_static_emc_pretest",
+      "slug": "dm-cm-noise-separator-hybrid-transformer-150khz-30mhz",
+      "title": "Using a 0/180 Hybrid Combiner to Separate DM and CM Conducted Noise",
+      "status": "pending",
+      "standard": "47 CFR 15.107",
+      "tokens": [
+        "107",
+        "180",
+        "cfr",
+        "combiner",
+        "conducted",
+        "hybrid",
+        "noise",
+        "separate"
+      ]
+    },
+    {
+      "track": "track_static_emc_pretest",
+      "slug": "automotive-12v-bci-bulk-current-injection-probe-saturation",
+      "title": "Bulk Current Injection Probe Saturation Checks on 12V Harnesses",
+      "status": "pending",
+      "standard": "SAE J1113-1",
+      "tokens": [
+        "12v",
+        "bulk",
+        "checks",
+        "current",
+        "harnesses",
+        "injection",
+        "j1113",
+        "probe",
+        "sae",
+        "saturation"
+      ]
+    },
+    {
+      "track": "track_static_emc_pretest",
+      "slug": "ferrite-bead-dc-bias-inductance-derating-pi-filter-failure",
+      "title": "Ferrite Bead DC Bias Saturation and Pi-Filter Resonance Failures",
+      "status": "pending",
+      "standard": "47 CFR 15.107",
+      "tokens": [
+        "107",
+        "bead",
+        "bias",
+        "cfr",
+        "failures",
+        "ferrite",
+        "filter",
+        "resonance",
+        "saturation"
+      ]
+    },
+    {
+      "track": "track_static_emc_pretest",
+      "slug": "tem-cell-radiated-emission-correlation-vs-3m-oats",
+      "title": "TEM Cell Radiated Pre-Scan Correlation Against 3 m Chamber Runs",
+      "status": "pending",
+      "standard": "47 CFR 15.109",
+      "tokens": [
+        "109",
+        "against",
+        "cell",
+        "cfr",
+        "chamber",
+        "correlation",
+        "pre",
+        "radiated",
+        "runs",
+        "scan",
+        "tem"
+      ]
+    },
+    {
+      "track": "track_static_emc_pretest",
+      "slug": "usb-c-high-speed-differential-skew-common-mode-conversion",
+      "title": "USB-C Differential Pair Skew and Common-Mode Radiation at 2.4 GHz",
+      "status": "pending",
+      "standard": "47 CFR Part 15",
+      "tokens": [
+        "cfr",
+        "common",
+        "differential",
+        "ghz",
+        "mode",
+        "pair",
+        "radiation",
+        "skew",
+        "usb"
+      ]
+    },
+    {
+      "track": "track_static_emc_pretest",
+      "slug": "automotive-48v-dc-dc-converter-cm-choke-parasitic-capacitance",
+      "title": "48V Automotive DC-DC Converter Choke Winding Capacitance Effects",
+      "status": "pending",
+      "standard": "SAE J1113-1",
+      "tokens": [
+        "48v",
+        "automotive",
+        "capacitance",
+        "choke",
+        "converter",
+        "effects",
+        "j1113",
+        "sae",
+        "winding"
+      ]
+    },
+    {
+      "track": "track_static_emc_pretest",
+      "slug": "pcb-edge-via-fencing-20h-rule-fr4-cavity-resonance",
+      "title": "PCB Edge Via Fencing vs 20H Rule for Cavity Mode Suppression",
+      "status": "pending",
+      "standard": "Directive 2014/30/EU",
+      "tokens": [
+        "2014",
+        "20h",
+        "cavity",
+        "directive",
+        "edge",
+        "fencing",
+        "mode",
+        "pcb",
+        "rule",
+        "suppression",
+        "via"
+      ]
+    },
+    {
+      "track": "track_static_emc_pretest",
+      "slug": "eu-emc-directive-2014-30-eu-technical-file-pretest-evidence",
+      "title": "Structuring Pre-Compliance Test Logs for EU Directive 2014/30/EU",
+      "status": "pending",
+      "standard": "Directive 2014/30/EU",
+      "tokens": [
+        "2014",
+        "compliance",
+        "directive",
+        "logs",
+        "pre",
+        "structuring"
+      ]
+    },
+    {
+      "track": "track_static_emc_pretest",
+      "slug": "clamp-on-ferrite-core-impedance-curve-cable-standing-waves",
+      "title": "Clamp-On Ferrite Core Placement on Resonant 1.5 m Interface Cables",
+      "status": "pending",
+      "standard": "47 CFR 15.109",
+      "tokens": [
+        "109",
+        "cables",
+        "cfr",
+        "clamp",
+        "core",
+        "ferrite",
+        "interface",
+        "placement",
+        "resonant"
+      ]
+    },
+    {
+      "track": "track_static_emc_pretest",
+      "slug": "iec-61000-4-7-harmonic-current-pfc-precheck-low-power-smps",
+      "title": "IEC 61000-4-7 Harmonic Current Pre-Checks on 75W PFC Supplies",
+      "status": "pending",
+      "standard": "IEC 61000-4-7",
+      "tokens": [
+        "61000",
+        "75w",
+        "checks",
+        "current",
+        "harmonic",
+        "iec",
+        "pfc",
+        "pre",
+        "supplies"
+      ]
+    },
+    {
+      "track": "track_static_emc_pretest",
+      "slug": "tvs-diode-parasitic-inductance-esd-clamping-overshoot-4kv",
+      "title": "TVS Diode Trace Inductance and ESD Clamping Overshoot at 8 kV",
+      "status": "pending",
+      "standard": "IEC 61000-4-2",
+      "tokens": [
+        "61000",
+        "clamping",
+        "diode",
+        "esd",
+        "iec",
+        "inductance",
+        "overshoot",
+        "trace",
+        "tvs"
+      ]
+    },
+    {
+      "track": "track_static_emc_pretest",
+      "slug": "ethernet-1000base-t1-automotive-bob-s-parameter-cm-rejection",
+      "title": "1000BASE-T1 Automotive Ethernet Mode Conversion and Scd21 Limits",
+      "status": "pending",
+      "standard": "SAE J551-2",
+      "tokens": [
+        "1000base",
+        "automotive",
+        "conversion",
+        "ethernet",
+        "j551",
+        "limits",
+        "mode",
+        "sae",
+        "scd21"
+      ]
+    },
+    {
+      "track": "track_static_emc_pretest",
+      "slug": "current-probe-transfer-impedance-cable-cm-emission-diagnostics",
+      "title": "RF Current Probe Transfer Impedance Correction for Cable Diagnostics",
+      "status": "pending",
+      "standard": "47 CFR 15.109",
+      "tokens": [
+        "109",
+        "cable",
+        "cfr",
+        "correction",
+        "current",
+        "diagnostics",
+        "impedance",
+        "probe",
+        "transfer"
+      ]
+    },
+    {
+      "track": "track_static_emc_pretest",
+      "slug": "heatsink-parasitic-capacitance-mosfet-tab-grounding-strategy",
+      "title": "MOSFET Heatsink Parasitic Capacitance Grounding at 500 kHz-50 MHz",
+      "status": "pending",
+      "standard": "47 CFR 15.107",
+      "tokens": [
+        "107",
+        "500",
+        "capacitance",
+        "cfr",
+        "grounding",
+        "heatsink",
+        "khz",
+        "mhz",
+        "mosfet",
+        "parasitic"
+      ]
+    },
+    {
+      "track": "track_static_emc_pretest",
+      "slug": "quasi-peak-vs-peak-detector-dwell-time-precompliance-sweeps",
+      "title": "Peak Pre-Scan Speed vs Quasi-Peak Dwell Time Errors in EMC Labs",
+      "status": "pending",
+      "standard": "47 CFR 15.109",
+      "tokens": [
+        "109",
+        "cfr",
+        "dwell",
+        "emc",
+        "errors",
+        "labs",
+        "peak",
+        "pre",
+        "quasi",
+        "scan",
+        "speed",
+        "time"
+      ]
+    },
+    {
+      "track": "track_static_emc_pretest",
+      "slug": "iec-61000-4-18-damped-oscillatory-wave-substation-relay-ports",
+      "title": "IEC 61000-4-18 Damped Oscillatory Wave Pre-Checks on Control Ports",
+      "status": "pending",
+      "standard": "IEC 61000-4-18",
+      "tokens": [
+        "61000",
+        "checks",
+        "control",
+        "damped",
+        "iec",
+        "oscillatory",
+        "ports",
+        "pre",
+        "wave"
+      ]
+    },
+    {
+      "track": "track_static_emc_pretest",
+      "slug": "coaxial-shield-pigtail-inductance-above-30mhz-360-termination",
+      "title": "Coaxial Shield Pigtail Inductance vs 360-Degree Backshell Clamps",
+      "status": "pending",
+      "standard": "SAE J551-2",
+      "tokens": [
+        "360",
+        "backshell",
+        "clamps",
+        "coaxial",
+        "degree",
+        "inductance",
+        "j551",
+        "pigtail",
+        "sae"
+      ]
+    },
+    {
+      "track": "track_static_emc_pretest",
+      "slug": "pwm-motor-driver-dv-dt-slew-rate-fm-band-radiation-mitigation",
+      "title": "BLDC Motor Driver dV/dt Slew Tuning for FM Band Compliance",
+      "status": "pending",
+      "standard": "SAE J1113-1",
+      "tokens": [
+        "band",
+        "bldc",
+        "compliance",
+        "driver",
+        "j1113",
+        "motor",
+        "sae",
+        "slew",
+        "tuning"
+      ]
+    },
+    {
+      "track": "track_static_emc_pretest",
+      "slug": "y-capacitor-leakage-current-limit-vs-cm-attenuation-20mhz",
+      "title": "Y-Capacitor Touch Current Ceilings vs 15 MHz Conducted Attenuation",
+      "status": "pending",
+      "standard": "47 CFR 15.107",
+      "tokens": [
+        "107",
+        "attenuation",
+        "capacitor",
+        "ceilings",
+        "cfr",
+        "conducted",
+        "current",
+        "mhz",
+        "touch"
+      ]
+    },
+    {
+      "track": "track_static_emc_pretest",
+      "slug": "gasket-compression-set-enclosure-seam-shielding-1ghz-6ghz",
+      "title": "Conductive Gasket Compression Force vs Seam Impedance at 2.4 GHz",
+      "status": "pending",
+      "standard": "IEC 61000-4-23",
+      "tokens": [
+        "61000",
+        "compression",
+        "conductive",
+        "force",
+        "gasket",
+        "ghz",
+        "iec",
+        "impedance",
+        "seam"
+      ]
+    },
+    {
+      "track": "track_static_emc_pretest",
+      "slug": "lvds-display-flex-fpc-ground-mesh-radiation-400mhz-900mhz",
+      "title": "LVDS Display FPC Ground Hatch Density and 400-900 MHz Harmonics",
+      "status": "pending",
+      "standard": "47 CFR 15.109",
+      "tokens": [
+        "109",
+        "400",
+        "900",
+        "cfr",
+        "density",
+        "display",
+        "fpc",
+        "ground",
+        "harmonics",
+        "hatch",
+        "lvds",
+        "mhz"
+      ]
+    },
+    {
+      "track": "track_static_emc_pretest",
+      "slug": "ev-traction-inverter-hv-shielded-cable-transfer-impedance",
+      "title": "EV High-Voltage Cable Shield Transfer Impedance from 150 kHz-30 MHz",
+      "status": "pending",
+      "standard": "SAE J1113-1",
+      "tokens": [
+        "150",
+        "cable",
+        "high",
+        "impedance",
+        "j1113",
+        "khz",
+        "mhz",
+        "sae",
+        "transfer",
+        "voltage"
+      ]
+    },
+    {
+      "track": "track_static_emc_pretest",
+      "slug": "magnetic-flux-cancellation-parallel-buck-input-loop-layout",
+      "title": "Input Capacitor Loop Inductance Minimization in 2 MHz Buck Stages",
+      "status": "pending",
+      "standard": "SAE J551-2",
+      "tokens": [
+        "buck",
+        "capacitor",
+        "inductance",
+        "input",
+        "j551",
+        "loop",
+        "mhz",
+        "minimization",
+        "sae",
+        "stages"
+      ]
+    },
+    {
+      "track": "track_static_emc_pretest",
+      "slug": "iec-61000-4-2-indirect-esd-hcp-vcp-coupling-plane-failures",
+      "title": "Indirect ESD Horizontal Coupling Plane Failures on Floating Displays",
+      "status": "pending",
+      "standard": "IEC 61000-4-2",
+      "tokens": [
+        "61000",
+        "coupling",
+        "displays",
+        "esd",
+        "failures",
+        "floating",
+        "horizontal",
+        "iec",
+        "indirect",
+        "plane"
+      ]
+    },
+    {
+      "track": "track_static_emc_pretest",
+      "slug": "spectrum-analyzer-preamp-overload-compression-false-harmonics",
+      "title": "Avoiding Spectrum Analyzer Front-End Overload During Pre-Compliance",
+      "status": "pending",
+      "standard": "47 CFR Part 15",
+      "tokens": [
+        "analyzer",
+        "avoiding",
+        "cfr",
+        "compliance",
+        "during",
+        "end",
+        "front",
+        "overload",
+        "pre",
+        "spectrum"
+      ]
+    },
+    {
+      "track": "track_static_emc_pretest",
+      "slug": "biconical-vs-log-periodic-antenna-factor-3m-precheck-uncertainty",
+      "title": "Biconical vs Log-Periodic Antenna Factor Errors in Small Chambers",
+      "status": "pending",
+      "standard": "47 CFR 15.109",
+      "tokens": [
+        "109",
+        "antenna",
+        "biconical",
+        "cfr",
+        "chambers",
+        "errors",
+        "factor",
+        "log",
+        "periodic",
+        "small"
+      ]
+    },
+    {
+      "track": "track_static_emc_pretest",
+      "slug": "spi-fast-edge-series-termination-resistor-emc-precheck",
+      "title": "Series Source Termination on 50 MHz SPI Buses for Emission Control",
+      "status": "pending",
+      "standard": "47 CFR 15.109",
+      "tokens": [
+        "109",
+        "buses",
+        "cfr",
+        "control",
+        "emission",
+        "mhz",
+        "series",
+        "source",
+        "spi",
+        "termination"
+      ]
+    },
+    {
+      "track": "track_static_emc_pretest",
+      "slug": "conductive-adhesive-aluminum-chassis-anodize-masking-emi",
+      "title": "Chromate Conversion vs Clear Anodize Masking on EMI Chassis Mates",
+      "status": "pending",
+      "standard": "EC EMC Guidance",
+      "tokens": [
+        "anodize",
+        "chassis",
+        "chromate",
+        "clear",
+        "conversion",
+        "emc",
+        "guidance",
+        "masking",
+        "mates"
+      ]
+    },
+    {
+      "track": "track_static_emc_pretest",
+      "slug": "iec-61000-4-4-cm-vs-dm-burst-survival-isolated-rs485",
+      "title": "Isolated RS-485 Transceiver EFT Survival Under IEC 61000-4-4",
+      "status": "pending",
+      "standard": "IEC 61000-4-4",
+      "tokens": [
+        "485",
+        "61000",
+        "eft",
+        "iec",
+        "isolated",
+        "survival",
+        "transceiver"
+      ]
+    },
+    {
+      "track": "track_static_emc_pretest",
+      "slug": "near-field-phase-cancellation-dual-phase-buck-interleaving",
+      "title": "Dual-Phase Interleaved Buck Current Ripple Cancellation Limits",
+      "status": "pending",
+      "standard": "SAE J1113-1",
+      "tokens": [
+        "buck",
+        "cancellation",
+        "current",
+        "dual",
+        "interleaved",
+        "j1113",
+        "limits",
+        "phase",
+        "ripple",
+        "sae"
+      ]
+    },
+    {
+      "track": "track_static_emc_pretest",
+      "slug": "etsi-spurious-emission-precheck-sub-ghz-868mhz-915mhz-ism",
+      "title": "Sub-GHz 868/915 MHz ISM Transmitter Harmonic Pre-Testing Setup",
+      "status": "pending",
+      "standard": "ETSI EMC Standards",
+      "tokens": [
+        "868",
+        "915",
+        "emc",
+        "etsi",
+        "ghz",
+        "harmonic",
+        "ism",
+        "mhz",
+        "pre",
+        "setup",
+        "standards",
+        "sub",
+        "testing",
+        "transmitter"
+      ]
+    },
+    {
+      "track": "track_static_emc_pretest",
+      "slug": "pcb-decoupling-anti-resonance-100nf-10nf-parallel-pdn",
+      "title": "Parallel Ceramic Capacitor Anti-Resonance Peaks in RF PDN Rails",
+      "status": "pending",
+      "standard": "47 CFR 15.109",
+      "tokens": [
+        "109",
+        "anti",
+        "capacitor",
+        "ceramic",
+        "cfr",
+        "parallel",
+        "pdn",
+        "peaks",
+        "rails",
+        "resonance"
+      ]
+    },
+    {
+      "track": "track_static_emc_pretest",
+      "slug": "flyback-transformer-faraday-shield-copper-foil-cm-reduction",
+      "title": "Flyback Transformer Copper Foil Faraday Shield Winding Placement",
+      "status": "pending",
+      "standard": "47 CFR 15.107",
+      "tokens": [
+        "107",
+        "cfr",
+        "copper",
+        "faraday",
+        "flyback",
+        "foil",
+        "placement",
+        "transformer",
+        "winding"
+      ]
+    },
+    {
+      "track": "track_static_emc_pretest",
+      "slug": "automotive-radar-77ghz-pmic-switching-spurs-phase-noise",
+      "title": "77 GHz Automotive Radar PMIC Switching Spurs in IF Spectrum",
+      "status": "pending",
+      "standard": "SAE J551-2",
+      "tokens": [
+        "automotive",
+        "ghz",
+        "j551",
+        "pmic",
+        "radar",
+        "sae",
+        "spectrum",
+        "spurs",
+        "switching"
+      ]
+    },
+    {
+      "track": "track_static_emc_pretest",
+      "slug": "shielded-enclosure-ventilation-honeycomb-waveguide-cutoff",
+      "title": "Honeycomb Waveguide Below Cutoff Sizing for 6 GHz Test Boxes",
+      "status": "pending",
+      "standard": "IEC 61000-4-23",
+      "tokens": [
+        "61000",
+        "below",
+        "boxes",
+        "cutoff",
+        "ghz",
+        "honeycomb",
+        "iec",
+        "sizing",
+        "waveguide"
+      ]
+    },
+    {
+      "track": "track_static_emc_pretest",
+      "slug": "usb-2-0-common-mode-choke-cut-off-frequency-eye-diagram",
+      "title": "Selecting USB 2.0 Common-Mode Chokes Without Breaking Eye Margins",
+      "status": "pending",
+      "standard": "47 CFR 15.109",
+      "tokens": [
+        "109",
+        "breaking",
+        "cfr",
+        "chokes",
+        "common",
+        "eye",
+        "margins",
+        "mode",
+        "selecting",
+        "usb",
+        "without"
+      ]
+    },
+    {
+      "track": "track_static_emc_pretest",
+      "slug": "dc-lisn-automotive-artificial-network-5uh-impedance-curve",
+      "title": "5 uH Automotive Artificial Network Impedance vs 50 uH AC LISN",
+      "status": "pending",
+      "standard": "SAE J1113-1",
+      "tokens": [
+        "artificial",
+        "automotive",
+        "impedance",
+        "j1113",
+        "lisn",
+        "network",
+        "sae"
+      ]
+    },
+    {
+      "track": "track_static_emc_pretest",
+      "slug": "iec-61000-4-2-air-discharge-humidity-approach-speed-variance",
+      "title": "Air Discharge ESD Repeatability vs Relative Humidity and Speed",
+      "status": "pending",
+      "standard": "IEC 61000-4-2",
+      "tokens": [
+        "61000",
+        "air",
+        "discharge",
+        "esd",
+        "humidity",
+        "iec",
+        "relative",
+        "repeatability",
+        "speed"
+      ]
+    },
+    {
+      "track": "track_static_emc_pretest",
+      "slug": "differential-pair-guard-trace-crosstalk-vs-stitching-via-cost",
+      "title": "Do Guard Traces Help or Hurt Radiated Emissions on 4-Layer PCBs",
+      "status": "pending",
+      "standard": "47 CFR Part 15",
+      "tokens": [
+        "cfr",
+        "emissions",
+        "guard",
+        "help",
+        "hurt",
+        "layer",
+        "pcbs",
+        "radiated",
+        "traces"
+      ]
+    },
+    {
+      "track": "track_static_emc_pretest",
+      "slug": "class-d-audio-amplifier-lc-output-filter-ferrite-linearity",
+      "title": "Class-D Audio LC Filter Ferrite Linearity and AM Band Emissions",
+      "status": "pending",
+      "standard": "SAE J551-2",
+      "tokens": [
+        "audio",
+        "band",
+        "emissions",
+        "ferrite",
+        "filter",
+        "j551",
+        "linearity",
+        "sae"
+      ]
+    },
+    {
+      "track": "track_static_emc_pretest",
+      "slug": "chassis-to-circuit-ground-rc-network-1meg-1nf-emi-tradeoff",
+      "title": "Chassis-to-Signal Ground 1 MOhm || 4.7 nF Coupling Above 100 MHz",
+      "status": "pending",
+      "standard": "Directive 2014/30/EU",
+      "tokens": [
+        "100",
+        "2014",
+        "above",
+        "chassis",
+        "coupling",
+        "directive",
+        "ground",
+        "mhz",
+        "mohm",
+        "signal"
+      ]
+    },
+    {
+      "track": "track_static_emc_pretest",
+      "slug": "radiated-precheck-ambient-noise-cancellation-two-antenna-method",
+      "title": "Open-Room Pre-Compliance Ambient Noise Rejection Using Peak Hold",
+      "status": "pending",
+      "standard": "EC EMC Guidance",
+      "tokens": [
+        "ambient",
+        "compliance",
+        "emc",
+        "guidance",
+        "hold",
+        "noise",
+        "open",
+        "peak",
+        "pre",
+        "rejection",
+        "room"
+      ]
+    },
+    {
+      "track": "track_static_emc_pretest",
+      "slug": "crystal-oscillator-tank-layout-pi-guard-ring-harmonic-leakage",
+      "title": "Crystal Oscillator Tank Loop Area and Local Guard Ring Layout",
+      "status": "pending",
+      "standard": "47 CFR 15.109",
+      "tokens": [
+        "109",
+        "area",
+        "cfr",
+        "crystal",
+        "guard",
+        "layout",
+        "local",
+        "loop",
+        "oscillator",
+        "ring",
+        "tank"
+      ]
+    },
+    {
+      "track": "track_static_emc_pretest",
+      "slug": "conductive-foam-vs-be-cu-spring-finger-slot-impedance-3ghz",
+      "title": "Conductive Elastomer vs Spring Finger Seam Impedance at 3 GHz",
+      "status": "pending",
+      "standard": "IEC 61000-4-23",
+      "tokens": [
+        "61000",
+        "conductive",
+        "elastomer",
+        "finger",
+        "ghz",
+        "iec",
+        "impedance",
+        "seam",
+        "spring"
+      ]
+    },
+    {
+      "track": "track_static_emc_pretest",
+      "slug": "poe-ethernet-transformer-bob-smith-termination-75ohm-emi",
+      "title": "Bob Smith Termination 75 Ohm Resistors and PoE Common-Mode Noise",
+      "status": "pending",
+      "standard": "47 CFR 15.109",
+      "tokens": [
+        "109",
+        "bob",
+        "cfr",
+        "common",
+        "mode",
+        "noise",
+        "ohm",
+        "poe",
+        "resistors",
+        "smith",
+        "termination"
+      ]
+    },
+    {
+      "track": "track_static_emc_pretest",
+      "slug": "inductor-shielding-unshielded-drum-vs-molded-composite-nearfield",
+      "title": "Drum Core vs Molded Alloy Inductors Under 5 mm H-Field Scans",
+      "status": "pending",
+      "standard": "SAE J551-2",
+      "tokens": [
+        "alloy",
+        "core",
+        "drum",
+        "field",
+        "inductors",
+        "j551",
+        "molded",
+        "sae",
+        "scans"
+      ]
+    },
+    {
+      "track": "track_static_emc_pretest",
+      "slug": "iec-61000-4-18-slow-vs-fast-oscillatory-wave-surge-arrestor",
+      "title": "GDT vs MOV Response Time Under IEC 61000-4-18 Ring Waves",
+      "status": "pending",
+      "standard": "IEC 61000-4-18",
+      "tokens": [
+        "61000",
+        "gdt",
+        "iec",
+        "mov",
+        "response",
+        "ring",
+        "time",
+        "waves"
+      ]
+    },
+    {
+      "track": "track_static_emc_pretest",
+      "slug": "multi-board-stack-connector-gnd-to-signal-pin-ratio-emi",
+      "title": "Board-to-Board Mezzanine Connector Ground Pin Ratio for 1 GHz EMI",
+      "status": "pending",
+      "standard": "47 CFR Part 15",
+      "tokens": [
+        "board",
+        "cfr",
+        "connector",
+        "ghz",
+        "ground",
+        "mezzanine",
+        "pin",
+        "ratio"
+      ]
+    },
+    {
+      "track": "track_static_alloy_gauge",
+      "slug": "c7521-vs-c7701-nickel-silver-emi-shield-can-formability",
+      "title": "C7521 vs C7701 Nickel Silver for Stamped EMI Shielding Cans",
+      "status": "published",
+      "standard": "ASTM B122/B122M",
+      "tokens": [
+        "astm",
+        "b122",
+        "b122m",
+        "c7521",
+        "c7701",
+        "cans",
+        "nickel",
+        "silver",
+        "stamped"
+      ]
+    },
+    {
+      "track": "track_static_alloy_gauge",
+      "slug": "matte-tin-plating-tin-whisker-mitigation-copper-alloy-leads",
+      "title": "Matte Tin Plating and Tin Whisker Mitigation on Copper Alloys",
+      "status": "published",
+      "standard": "ASTM B545-22 / NASA NEPP Whisker",
+      "tokens": [
+        "alloys",
+        "astm",
+        "b545",
+        "copper",
+        "matte",
+        "mitigation",
+        "nasa",
+        "nepp",
+        "plating",
+        "tin",
+        "whisker"
+      ]
+    },
+    {
+      "track": "track_static_alloy_gauge",
+      "slug": "electroless-nickel-phosphorus-astm-b733-salt-spray-corrosion",
+      "title": "Electroless Nickel-Phosphorus Salt Spray Under ASTM B733 & B117",
+      "status": "published",
+      "standard": "ASTM B733-22 / ASTM B117-19",
+      "tokens": [
+        "astm",
+        "b117",
+        "b733",
+        "electroless",
+        "nickel",
+        "phosphorus",
+        "salt",
+        "spray"
+      ]
+    },
+    {
+      "track": "track_static_alloy_gauge",
+      "slug": "beryllium-copper-c17200-emi-fingerstock-stress-relaxation",
+      "title": "C17200 Beryllium Copper Fingerstock Stress Relaxation Benchmarks",
+      "status": "published",
+      "standard": "ASTM B194-22",
+      "tokens": [
+        "astm",
+        "b194",
+        "benchmarks",
+        "beryllium",
+        "c17200",
+        "copper",
+        "fingerstock",
+        "relaxation",
+        "stress"
+      ]
+    },
+    {
+      "track": "track_static_alloy_gauge",
+      "slug": "spte-tinplate-vs-sus304-shield-cover-shielding-effectiveness",
+      "title": "SPTE Tinplate vs SUS304 Shielding Effectiveness and Solderability",
+      "status": "published",
+      "standard": "ASTM A240/A240M-24 / ASTM B545-22",
+      "tokens": [
+        "a240",
+        "a240m",
+        "astm",
+        "b545",
+        "effectiveness",
+        "solderability",
+        "spte",
+        "sus304",
+        "tinplate"
+      ]
+    },
+    {
+      "track": "track_static_alloy_gauge",
+      "slug": "gold-flash-over-nickel-underplate-astm-b488-contact-resistance",
+      "title": "Gold Flash Over Nickel Barrier Contact Resistance Under ASTM B488",
+      "status": "published",
+      "standard": "ASTM B488-18 / ASTM B733-22",
+      "tokens": [
+        "astm",
+        "b488",
+        "b733",
+        "barrier",
+        "contact",
+        "flash",
+        "gold",
+        "nickel",
+        "resistance"
+      ]
+    },
+    {
+      "track": "track_static_alloy_gauge",
+      "slug": "c5191-vs-c5210-phosphor-bronze-spring-contact-fatigue-limit",
+      "title": "C5191 vs C5210 Phosphor Bronze Spring Contact Fatigue Benchmarks",
+      "status": "pending",
+      "standard": "ASTM B103/B103M-19",
+      "tokens": [
+        "astm",
+        "b103",
+        "b103m",
+        "benchmarks",
+        "bronze",
+        "c5191",
+        "c5210",
+        "contact",
+        "fatigue",
+        "phosphor",
+        "spring"
+      ]
+    },
+    {
+      "track": "track_static_alloy_gauge",
+      "slug": "sus304-1-2h-vs-sus301-full-hard-stamping-springback-shield-clips",
+      "title": "SUS304 1/2H vs SUS301 Full-Hard Strip for Stamped Ground Clips",
+      "status": "pending",
+      "standard": "ASTM A666-23",
+      "tokens": [
+        "a666",
+        "astm",
+        "clips",
+        "full",
+        "ground",
+        "hard",
+        "stamped",
+        "strip",
+        "sus301",
+        "sus304"
+      ]
+    },
+    {
+      "track": "track_static_alloy_gauge",
+      "slug": "black-nickel-vs-electroless-nickel-rf-cavity-surface-loss",
+      "title": "Black Nickel vs Electroless Nickel RF Surface Loss Above 5 GHz",
+      "status": "pending",
+      "standard": "ASTM B733-22",
+      "tokens": [
+        "above",
+        "astm",
+        "b733",
+        "black",
+        "electroless",
+        "ghz",
+        "loss",
+        "nickel",
+        "surface"
+      ]
+    },
+    {
+      "track": "track_static_alloy_gauge",
+      "slug": "spte-2-8-vs-5-6-g-m2-tin-coating-weight-reflow-wettability",
+      "title": "SPTE 2.8/2.8 vs 5.6/5.6 g/m2 Tin Coating Reflow Solderability",
+      "status": "pending",
+      "standard": "ASTM B545-22",
+      "tokens": [
+        "astm",
+        "b545",
+        "coating",
+        "reflow",
+        "solderability",
+        "spte",
+        "tin"
+      ]
+    },
+    {
+      "track": "track_static_alloy_gauge",
+      "slug": "c1100-etp-vs-c1020-ofhc-copper-busbar-bending-hydrogen-embrittlement",
+      "title": "C1100 ETP vs C1020 OFHC Copper Strip for Brazed RF Busbars",
+      "status": "pending",
+      "standard": "ASTM B152/B152M-19",
+      "tokens": [
+        "astm",
+        "b152",
+        "b152m",
+        "brazed",
+        "busbars",
+        "c1020",
+        "c1100",
+        "copper",
+        "etp",
+        "ofhc",
+        "strip"
+      ]
+    },
+    {
+      "track": "track_static_alloy_gauge",
+      "slug": "rohs-hexavalent-chromium-replacement-trivalent-passivation-zinc",
+      "title": "Trivalent Chromium Passivation on Zinc-Plated Steel Shields (RoHS)",
+      "status": "pending",
+      "standard": "ASTM B633-23 / Directive 2011/65/EU",
+      "tokens": [
+        "2011",
+        "astm",
+        "b633",
+        "chromium",
+        "directive",
+        "passivation",
+        "plated",
+        "rohs",
+        "shields",
+        "steel",
+        "trivalent",
+        "zinc"
+      ]
+    },
+    {
+      "track": "track_static_alloy_gauge",
+      "slug": "bright-tin-vs-matte-tin-grain-size-compressive-stress-whiskers",
+      "title": "Bright vs Matte Tin Grain Morphology and Compressive Stress Whiskers",
+      "status": "pending",
+      "standard": "NASA NEPP Whisker",
+      "tokens": [
+        "bright",
+        "compressive",
+        "grain",
+        "matte",
+        "morphology",
+        "nasa",
+        "nepp",
+        "stress",
+        "tin",
+        "whisker",
+        "whiskers"
+      ]
+    },
+    {
+      "track": "track_static_alloy_gauge",
+      "slug": "al-5052-h32-vs-1100-o-drawn-rf-enclosure-galvanic-corrosion",
+      "title": "Al 5052-H32 vs 1100-O Drawn RF Cans and Galvanic Coupling Risks",
+      "status": "pending",
+      "standard": "ASTM B209/B209M-21a",
+      "tokens": [
+        "1100",
+        "21a",
+        "5052",
+        "astm",
+        "b209",
+        "b209m",
+        "cans",
+        "coupling",
+        "drawn",
+        "galvanic",
+        "h32",
+        "risks"
+      ]
+    },
+    {
+      "track": "track_static_alloy_gauge",
+      "slug": "nickel-underplate-thickness-blocking-cu-sn-intermetallic-diffusion",
+      "title": "Minimum Nickel Underplate Thickness to Block Cu-Sn Intermetallics",
+      "status": "pending",
+      "standard": "ASTM B545-22",
+      "tokens": [
+        "astm",
+        "b545",
+        "block",
+        "intermetallics",
+        "minimum",
+        "nickel",
+        "thickness",
+        "underplate"
+      ]
+    },
+    {
+      "track": "track_static_alloy_gauge",
+      "slug": "c7521-h-vs-eh-temper-minimum-bend-radius-transverse-grain",
+      "title": "C7521 Half-Hard vs Extra-Hard Minimum 90-Degree Bend Radius",
+      "status": "pending",
+      "standard": "ASTM B122/B122M",
+      "tokens": [
+        "astm",
+        "b122",
+        "b122m",
+        "bend",
+        "c7521",
+        "degree",
+        "extra",
+        "half",
+        "hard",
+        "minimum",
+        "radius"
+      ]
+    },
+    {
+      "track": "track_static_alloy_gauge",
+      "slug": "enig-black-pad-phosphorus-spike-nickel-corrosion-solder-joints",
+      "title": "ENIG Hyper-Corrosion and Black Pad Risk at High Phosphorus Ratios",
+      "status": "pending",
+      "standard": "IPC Standards / ASTM B733-22",
+      "tokens": [
+        "astm",
+        "b733",
+        "black",
+        "corrosion",
+        "enig",
+        "high",
+        "hyper",
+        "ipc",
+        "pad",
+        "phosphorus",
+        "ratios",
+        "risk",
+        "standards"
+      ]
+    },
+    {
+      "track": "track_static_alloy_gauge",
+      "slug": "sus304-pre-plated-nickel-flash-for-solderable-pcb-shields",
+      "title": "Pre-Plated Wood's Nickel Strike on SUS304 for Reflow Soldering",
+      "status": "pending",
+      "standard": "ASTM A240/A240M-24",
+      "tokens": [
+        "a240",
+        "a240m",
+        "astm",
+        "nickel",
+        "plated",
+        "pre",
+        "reflow",
+        "soldering",
+        "strike",
+        "sus304",
+        "wood"
+      ]
+    },
+    {
+      "track": "track_static_alloy_gauge",
+      "slug": "c2680-yellow-brass-stress-corrosion-cracking-ammonia-exposure",
+      "title": "C2680 Yellow Brass Stress Corrosion Cracking in High-Zinc Terminals",
+      "status": "pending",
+      "standard": "ASTM B36/B36M-18",
+      "tokens": [
+        "astm",
+        "b36",
+        "b36m",
+        "brass",
+        "c2680",
+        "corrosion",
+        "cracking",
+        "high",
+        "stress",
+        "terminals",
+        "yellow",
+        "zinc"
+      ]
+    },
+    {
+      "track": "track_static_alloy_gauge",
+      "slug": "microhardness-vickers-test-load-thin-plating-astm-e384",
+      "title": "Microindentation Vickers Load Limits on 3 um Thin Platings",
+      "status": "pending",
+      "standard": "ASTM E384-22",
+      "tokens": [
+        "astm",
+        "e384",
+        "limits",
+        "load",
+        "microindentation",
+        "platings",
+        "thin",
+        "vickers"
+      ]
+    },
+    {
+      "track": "track_static_alloy_gauge",
+      "slug": "c17200-mill-hardened-vs-age-hardened-becu-shield-clips",
+      "title": "Mill-Hardened vs Age-Hardened C17200 BeCu After Stamping",
+      "status": "pending",
+      "standard": "ASTM B194-22",
+      "tokens": [
+        "after",
+        "age",
+        "astm",
+        "b194",
+        "becu",
+        "c17200",
+        "hardened",
+        "mill",
+        "stamping"
+      ]
+    },
+    {
+      "track": "track_static_alloy_gauge",
+      "slug": "silver-plating-tarnish-sulfide-creep-vs-anti-tarnish-passivation",
+      "title": "Silver Plating Sulfide Tarnish Kinetics on RF Grounding Contacts",
+      "status": "pending",
+      "standard": "ASTM B117-19",
+      "tokens": [
+        "astm",
+        "b117",
+        "contacts",
+        "grounding",
+        "kinetics",
+        "plating",
+        "silver",
+        "sulfide",
+        "tarnish"
+      ]
+    },
+    {
+      "track": "track_static_alloy_gauge",
+      "slug": "spte-cut-edge-red-rust-galvanic-protection-astm-b117",
+      "title": "SPTE Slit-Edge Corrosion Mechanics Under 48-Hour ASTM B117 Fog",
+      "status": "pending",
+      "standard": "ASTM B117-19",
+      "tokens": [
+        "astm",
+        "b117",
+        "corrosion",
+        "edge",
+        "fog",
+        "hour",
+        "mechanics",
+        "slit",
+        "spte"
+      ]
+    },
+    {
+      "track": "track_static_alloy_gauge",
+      "slug": "copper-foil-1oz-vs-2oz-near-field-magnetic-shielding-100khz",
+      "title": "Low-Frequency Magnetic Shielding Falloff of 35 um Copper vs Mu-Metal",
+      "status": "pending",
+      "standard": "ASTM B152/B152M-19",
+      "tokens": [
+        "astm",
+        "b152",
+        "b152m",
+        "copper",
+        "falloff",
+        "frequency",
+        "low",
+        "magnetic"
+      ]
+    },
+    {
+      "track": "track_static_alloy_gauge",
+      "slug": "cobalt-hardened-gold-vs-soft-gold-sliding-wear-connector-pins",
+      "title": "Cobalt-Hardened Type II Gold vs Pure Gold for Connector Contacts",
+      "status": "pending",
+      "standard": "ASTM B488-18",
+      "tokens": [
+        "astm",
+        "b488",
+        "cobalt",
+        "connector",
+        "contacts",
+        "gold",
+        "hardened",
+        "pure",
+        "type"
+      ]
+    },
+    {
+      "track": "track_static_alloy_gauge",
+      "slug": "nickel-silver-c7521-tarnish-resistance-without-post-plating",
+      "title": "Why Unplated C7521 Nickel Silver Resists Oxidation in Reflow Ovens",
+      "status": "pending",
+      "standard": "ASTM B122/B122M",
+      "tokens": [
+        "astm",
+        "b122",
+        "b122m",
+        "c7521",
+        "nickel",
+        "ovens",
+        "oxidation",
+        "reflow",
+        "resists",
+        "silver",
+        "unplated",
+        "why"
+      ]
+    },
+    {
+      "track": "track_static_alloy_gauge",
+      "slug": "electroless-nickel-boron-vs-nickel-phosphorus-solderability",
+      "title": "Electroless Nickel-Phosphorus Solderability After 16h Steam Aging",
+      "status": "pending",
+      "standard": "ASTM B733-22",
+      "tokens": [
+        "16h",
+        "after",
+        "aging",
+        "astm",
+        "b733",
+        "electroless",
+        "nickel",
+        "phosphorus",
+        "solderability",
+        "steam"
+      ]
+    },
+    {
+      "track": "track_static_alloy_gauge",
+      "slug": "sus316l-vs-sus304-chloride-pitting-coastal-enclosure-hardware",
+      "title": "SUS316L vs SUS304 Pitting Resistance in Marine Salt Fog Chambers",
+      "status": "pending",
+      "standard": "ASTM A240/A240M-24 / ASTM B117-19",
+      "tokens": [
+        "a240",
+        "a240m",
+        "astm",
+        "b117",
+        "chambers",
+        "fog",
+        "marine",
+        "pitting",
+        "resistance",
+        "salt",
+        "sus304",
+        "sus316l"
+      ]
+    },
+    {
+      "track": "track_static_alloy_gauge",
+      "slug": "tin-bismuth-vs-pure-matte-tin-whisker-suppression-low-temp-solder",
+      "title": "Sn-Bi Alloy Plating vs Pure Matte Tin for Whisker Suppression",
+      "status": "pending",
+      "standard": "NASA NEPP Whisker / ASTM B545-22",
+      "tokens": [
+        "alloy",
+        "astm",
+        "b545",
+        "matte",
+        "nasa",
+        "nepp",
+        "plating",
+        "pure",
+        "suppression",
+        "tin",
+        "whisker"
+      ]
+    },
+    {
+      "track": "track_static_alloy_gauge",
+      "slug": "enepig-palladium-barrier-thickness-wire-bonding-and-solder-joints",
+      "title": "ENEPIG Electroless Palladium Thickness Window for Wire Bonding",
+      "status": "pending",
+      "standard": "IPC Standards",
+      "tokens": [
+        "bonding",
+        "electroless",
+        "enepig",
+        "ipc",
+        "palladium",
+        "standards",
+        "thickness",
+        "window",
+        "wire"
+      ]
+    },
+    {
+      "track": "track_static_alloy_gauge",
+      "slug": "c19400-hsm-copper-iron-leadframe-conductivity-vs-c7521",
+      "title": "C19400 Copper-Iron Leadframe Conductivity vs C7521 Shield Strip",
+      "status": "pending",
+      "standard": "ASTM B152/B152M-19",
+      "tokens": [
+        "astm",
+        "b152",
+        "b152m",
+        "c19400",
+        "c7521",
+        "conductivity",
+        "copper",
+        "iron",
+        "leadframe",
+        "strip"
+      ]
+    },
+    {
+      "track": "track_static_alloy_gauge",
+      "slug": "cold-rolled-steel-spcc-ni-sn-duplex-plating-for-200mhz-shielding",
+      "title": "Duplex Ni/Sn-Plated SPCC Steel for Sub-500 MHz Magnetic Shielding",
+      "status": "pending",
+      "standard": "ASTM B545-22",
+      "tokens": [
+        "500",
+        "astm",
+        "b545",
+        "duplex",
+        "magnetic",
+        "mhz",
+        "plated",
+        "spcc",
+        "steel",
+        "sub"
+      ]
+    },
+    {
+      "track": "track_static_alloy_gauge",
+      "slug": "aluminum-chromate-conversion-rohs-trivalent-tcp-contact-resistance",
+      "title": "Trivalent Chromium TCP on Al 5052 Shields for Grounding Continuity",
+      "status": "pending",
+      "standard": "ASTM B209/B209M-21a / Directive 2011/65/EU",
+      "tokens": [
+        "2011",
+        "21a",
+        "5052",
+        "astm",
+        "b209",
+        "b209m",
+        "chromium",
+        "continuity",
+        "directive",
+        "grounding",
+        "shields",
+        "tcp",
+        "trivalent"
+      ]
+    },
+    {
+      "track": "track_static_alloy_gauge",
+      "slug": "c7701-spring-temper-elastic-modulus-shield-fence-clip-retention",
+      "title": "C7701 Spring Temper Elastic Recovery in Two-Piece Shield Clips",
+      "status": "pending",
+      "standard": "ASTM B122/B122M",
+      "tokens": [
+        "astm",
+        "b122",
+        "b122m",
+        "c7701",
+        "clips",
+        "elastic",
+        "piece",
+        "recovery",
+        "spring",
+        "temper",
+        "two"
+      ]
+    },
+    {
+      "track": "track_static_alloy_gauge",
+      "slug": "electrolytic-copper-undercoat-zinc-die-cast-plating-adhesion",
+      "title": "Cyanide-Free Copper Strike Undercoat for Zinc and Steel Shields",
+      "status": "pending",
+      "standard": "ASTM B456-17r22",
+      "tokens": [
+        "17r22",
+        "astm",
+        "b456",
+        "copper",
+        "cyanide",
+        "free",
+        "shields",
+        "steel",
+        "strike",
+        "undercoat",
+        "zinc"
+      ]
+    },
+    {
+      "track": "track_static_alloy_gauge",
+      "slug": "annealed-vs-quarter-hard-copper-shield-tape-permeability-flex",
+      "title": "Annealed vs 1/4H Copper Foil Flex Endurance in Dynamic Shields",
+      "status": "pending",
+      "standard": "ASTM B152/B152M-19",
+      "tokens": [
+        "annealed",
+        "astm",
+        "b152",
+        "b152m",
+        "copper",
+        "dynamic",
+        "endurance",
+        "flex",
+        "foil",
+        "shields"
+      ]
+    },
+    {
+      "track": "track_static_alloy_gauge",
+      "slug": "tin-whisker-thermal-cycling-cte-mismatch-brass-substrate",
+      "title": "Thermal Cycling Tin Whisker Growth Driven by Brass-Tin CTE Mismatch",
+      "status": "pending",
+      "standard": "NASA NEPP Whisker",
+      "tokens": [
+        "brass",
+        "cte",
+        "cycling",
+        "driven",
+        "growth",
+        "mismatch",
+        "nasa",
+        "nepp",
+        "thermal",
+        "tin",
+        "whisker"
+      ]
+    },
+    {
+      "track": "track_static_alloy_gauge",
+      "slug": "sus301-full-hard-stress-relief-bake-fatigue-life-improvement",
+      "title": "Post-Forming 350 C Stress Relief Bake on SUS301 Spring Contacts",
+      "status": "pending",
+      "standard": "ASTM A666-23",
+      "tokens": [
+        "350",
+        "a666",
+        "astm",
+        "bake",
+        "contacts",
+        "forming",
+        "post",
+        "relief",
+        "spring",
+        "stress",
+        "sus301"
+      ]
+    },
+    {
+      "track": "track_static_alloy_gauge",
+      "slug": "zinc-nickel-alloy-12-15pct-vs-pure-zinc-720h-salt-spray",
+      "title": "12-15% Zinc-Nickel Alloy Plating for 720-Hour Salt Spray Frames",
+      "status": "pending",
+      "standard": "ASTM B633-23 / ASTM B117-19",
+      "tokens": [
+        "720",
+        "alloy",
+        "astm",
+        "b117",
+        "b633",
+        "frames",
+        "hour",
+        "nickel",
+        "plating",
+        "salt",
+        "spray",
+        "zinc"
+      ]
+    },
+    {
+      "track": "track_static_alloy_gauge",
+      "slug": "phosphor-bronze-c5191-stress-relaxation-at-125c-automotive-ecu",
+      "title": "C5191 Phosphor Bronze Stress Relaxation at 125 C Under Hood",
+      "status": "pending",
+      "standard": "ASTM B103/B103M-19",
+      "tokens": [
+        "125",
+        "astm",
+        "b103",
+        "b103m",
+        "bronze",
+        "c5191",
+        "hood",
+        "phosphor",
+        "relaxation",
+        "stress"
+      ]
+    },
+    {
+      "track": "track_static_alloy_gauge",
+      "slug": "laser-welded-sus304-shield-corners-vs-drawn-c7521-se-leakage",
+      "title": "Laser-Welded SUS304 Corners vs Deep-Drawn C7521 Seam Leakage",
+      "status": "pending",
+      "standard": "ASTM A240/A240M-24",
+      "tokens": [
+        "a240",
+        "a240m",
+        "astm",
+        "c7521",
+        "corners",
+        "deep",
+        "drawn",
+        "laser",
+        "leakage",
+        "seam",
+        "sus304",
+        "welded"
+      ]
+    },
+    {
+      "track": "track_static_alloy_gauge",
+      "slug": "electroless-nickel-phosphorus-magnetic-permeability-by-p-content",
+      "title": "Ferromagnetic Transition of Electroless Nickel Above 10% Phosphorus",
+      "status": "pending",
+      "standard": "ASTM B733-22",
+      "tokens": [
+        "above",
+        "astm",
+        "b733",
+        "electroless",
+        "ferromagnetic",
+        "nickel",
+        "phosphorus",
+        "transition"
+      ]
+    },
+    {
+      "track": "track_static_alloy_gauge",
+      "slug": "copper-beryllium-c17410-cost-effective-high-conductivity-spring",
+      "title": "Low-Beryllium C17410 Strip vs C17200 for High-Current Connectors",
+      "status": "pending",
+      "standard": "ASTM B194-22",
+      "tokens": [
+        "astm",
+        "b194",
+        "beryllium",
+        "c17200",
+        "c17410",
+        "connectors",
+        "current",
+        "high",
+        "low",
+        "strip"
+      ]
+    },
+    {
+      "track": "track_static_alloy_gauge",
+      "slug": "reflow-tin-vs-electroplated-matte-tin-solder-wicking-control",
+      "title": "Hot-Air Reflowed Tin vs As-Plated Matte Tin Solder Wicking",
+      "status": "pending",
+      "standard": "ASTM B545-22",
+      "tokens": [
+        "air",
+        "astm",
+        "b545",
+        "hot",
+        "matte",
+        "plated",
+        "reflowed",
+        "solder",
+        "tin",
+        "wicking"
+      ]
+    },
+    {
+      "track": "track_static_alloy_gauge",
+      "slug": "c2600-cartridge-brass-deep-draw-earing-anisotropy-ratio",
+      "title": "C2600 Cartridge Brass Rolling Texture and Deep-Draw Earing",
+      "status": "pending",
+      "standard": "ASTM B36/B36M-18",
+      "tokens": [
+        "astm",
+        "b36",
+        "b36m",
+        "brass",
+        "c2600",
+        "cartridge",
+        "deep",
+        "draw",
+        "earing",
+        "rolling",
+        "texture"
+      ]
+    },
+    {
+      "track": "track_static_alloy_gauge",
+      "slug": "xrf-plating-thickness-measurement-uncertainty-1um-gold-nickel",
+      "title": "XRF Coating Thickness Uncertainty on Multilayer Au/Ni/Cu Strips",
+      "status": "pending",
+      "standard": "ASTM B488-18",
+      "tokens": [
+        "astm",
+        "b488",
+        "coating",
+        "multilayer",
+        "strips",
+        "thickness",
+        "uncertainty",
+        "xrf"
+      ]
+    },
+    {
+      "track": "track_static_alloy_gauge",
+      "slug": "hydrogen-embrittlement-baking-after-acid-pickling-high-strength-steel",
+      "title": "Hydrogen Embrittlement Bake Curves for Electroplated Spring Steels",
+      "status": "pending",
+      "standard": "ASTM B633-23",
+      "tokens": [
+        "astm",
+        "b633",
+        "bake",
+        "curves",
+        "electroplated",
+        "embrittlement",
+        "hydrogen",
+        "spring",
+        "steels"
+      ]
+    },
+    {
+      "track": "track_static_alloy_gauge",
+      "slug": "c7521-vs-c5191-coplanarity-stability-after-260c-ir-reflow",
+      "title": "C7521 vs C5191 Shield Frame Coplanarity Warpage at 260 C Reflow",
+      "status": "pending",
+      "standard": "ASTM B122/B122M",
+      "tokens": [
+        "260",
+        "astm",
+        "b122",
+        "b122m",
+        "c5191",
+        "c7521",
+        "coplanarity",
+        "frame",
+        "reflow",
+        "warpage"
+      ]
+    },
+    {
+      "track": "track_static_alloy_gauge",
+      "slug": "aluminum-5052-vs-6061-t6-bend-cracking-rf-chassis-brackets",
+      "title": "Al 5052-H32 vs 6061-T6 Bend Radius Cracking in Stamped Brackets",
+      "status": "pending",
+      "standard": "ASTM B209/B209M-21a",
+      "tokens": [
+        "21a",
+        "5052",
+        "6061",
+        "astm",
+        "b209",
+        "b209m",
+        "bend",
+        "brackets",
+        "cracking",
+        "h32",
+        "radius",
+        "stamped"
+      ]
+    },
+    {
+      "track": "track_static_alloy_gauge",
+      "slug": "immersion-tin-vs-electroplated-tin-shelf-life-pcb-shield-clips",
+      "title": "Immersion Tin vs Electroplated Tin Shelf Life on Copper Clips",
+      "status": "pending",
+      "standard": "IPC Standards",
+      "tokens": [
+        "clips",
+        "copper",
+        "electroplated",
+        "immersion",
+        "ipc",
+        "life",
+        "shelf",
+        "standards",
+        "tin"
+      ]
+    },
+    {
+      "track": "track_static_alloy_gauge",
+      "slug": "astm-b117-vs-cyclic-corrosion-cct-predicting-automotive-salt-life",
+      "title": "Why Static ASTM B117 Over-Predicts Zinc Passivation Life vs Cyclic CCT",
+      "status": "pending",
+      "standard": "ASTM B117-19",
+      "tokens": [
+        "astm",
+        "b117",
+        "cct",
+        "cyclic",
+        "life",
+        "passivation",
+        "predicts",
+        "static",
+        "why",
+        "zinc"
+      ]
+    },
+    {
+      "track": "track_static_alloy_gauge",
+      "slug": "palladium-nickel-80-20-alloy-plating-alternative-to-hard-gold",
+      "title": "80Pd-20Ni Alloy Undercoat with Gold Flash for High-Cycle Contacts",
+      "status": "pending",
+      "standard": "ASTM B488-18",
+      "tokens": [
+        "20ni",
+        "80pd",
+        "alloy",
+        "astm",
+        "b488",
+        "contacts",
+        "cycle",
+        "flash",
+        "gold",
+        "high",
+        "undercoat"
+      ]
+    },
+    {
+      "track": "track_static_alloy_gauge",
+      "slug": "spte-hardness-t3-vs-t4-ba-temper-progressive-die-scoring",
+      "title": "SPTE Temper T3 vs T4-BA Hardness Impact on Progressive Die Scoring",
+      "status": "pending",
+      "standard": "ASTM E384-22",
+      "tokens": [
+        "astm",
+        "die",
+        "e384",
+        "hardness",
+        "impact",
+        "progressive",
+        "scoring",
+        "spte",
+        "temper"
+      ]
+    },
+    {
+      "track": "track_static_alloy_gauge",
+      "slug": "copper-titanium-c19900-non-beryllium-spring-connector-properties",
+      "title": "Copper-Titanium C19900 as a Beryllium-Free Ultra-High-Strength Strip",
+      "status": "pending",
+      "standard": "ASTM B194-22",
+      "tokens": [
+        "astm",
+        "b194",
+        "beryllium",
+        "c19900",
+        "copper",
+        "free",
+        "high",
+        "strength",
+        "strip",
+        "titanium",
+        "ultra"
+      ]
+    },
+    {
+      "track": "track_static_alloy_gauge",
+      "slug": "tin-lead-rohs-exemption-legacy-aerospace-vs-pb-free-sn-ag-cu",
+      "title": "RoHS Pb-Free Matte Tin Transition Risks vs Sn-Ag Plating Finishes",
+      "status": "pending",
+      "standard": "Directive 2011/65/EU / ASTM B545-22",
+      "tokens": [
+        "2011",
+        "astm",
+        "b545",
+        "directive",
+        "finishes",
+        "free",
+        "matte",
+        "plating",
+        "risks",
+        "rohs",
+        "tin",
+        "transition"
+      ]
+    },
+    {
+      "track": "track_static_alloy_gauge",
+      "slug": "nickel-silver-c7521-electroplating-activation-nickel-oxide-film",
+      "title": "Acid Activation of C7521 Nickel Silver Before Selective Gold Plating",
+      "status": "pending",
+      "standard": "ASTM B488-18",
+      "tokens": [
+        "acid",
+        "activation",
+        "astm",
+        "b488",
+        "before",
+        "c7521",
+        "gold",
+        "nickel",
+        "plating",
+        "selective",
+        "silver"
+      ]
+    },
+    {
+      "track": "track_static_alloy_gauge",
+      "slug": "shielding-effectiveness-copper-vs-aluminum-vs-steel-magnetic-wave",
+      "title": "Near-Field Magnetic Shielding Effectiveness of Cu, Al, and Steel",
+      "status": "pending",
+      "standard": "ASTM B152/B152M-19 / ASTM A240/A240M-24",
+      "tokens": [
+        "a240",
+        "a240m",
+        "astm",
+        "b152",
+        "b152m",
+        "effectiveness",
+        "field",
+        "magnetic",
+        "steel"
+      ]
+    },
+    {
+      "track": "track_static_alloy_gauge",
+      "slug": "rohs-cadmium-restriction-100ppm-legacy-chromate-screening-xrf",
+      "title": "RoHS 100 ppm Cadmium Threshold Screening on Plated Metal Hardware",
+      "status": "pending",
+      "standard": "Directive 2011/65/EU",
+      "tokens": [
+        "100",
+        "2011",
+        "cadmium",
+        "directive",
+        "hardware",
+        "plated",
+        "ppm",
+        "rohs",
+        "screening",
+        "threshold"
+      ]
+    },
+    {
+      "track": "track_static_alloy_gauge",
+      "slug": "electroless-nickel-duallayer-mid-p-high-p-corrosion-barrier",
+      "title": "Duplex Mid-P/High-P Electroless Nickel for Zero-Porosity Salt Barriers",
+      "status": "pending",
+      "standard": "ASTM B733-22 / ASTM B117-19",
+      "tokens": [
+        "astm",
+        "b117",
+        "b733",
+        "barriers",
+        "duplex",
+        "electroless",
+        "high",
+        "mid",
+        "nickel",
+        "porosity",
+        "salt",
+        "zero"
+      ]
+    },
+    {
+      "track": "track_static_alloy_gauge",
+      "slug": "c17200-becu-fingerstock-tin-vs-bright-nickel-plating-corrosion",
+      "title": "Tin vs Bright Nickel Plating on C17200 Fingerstock Against Aluminum",
+      "status": "pending",
+      "standard": "ASTM B194-22 / ASTM B117-19",
+      "tokens": [
+        "against",
+        "aluminum",
+        "astm",
+        "b117",
+        "b194",
+        "bright",
+        "c17200",
+        "fingerstock",
+        "nickel",
+        "plating",
+        "tin"
+      ]
+    },
+    {
+      "track": "track_static_stamping_gdt",
+      "slug": "asme-y14-5-true-position-mmc-progressive-stamping-brackets",
+      "title": "ASME Y14.5 True Position and MMC for Stamped Mounting Brackets",
+      "status": "published",
+      "standard": "ASME Y14.5",
+      "tokens": [
+        "asme",
+        "brackets",
+        "mmc",
+        "mounting",
+        "position",
+        "stamped",
+        "true",
+        "y14"
+      ]
+    },
+    {
+      "track": "track_static_stamping_gdt",
+      "slug": "rss-vs-worst-case-bending-tolerance-stackup-sheet-metal",
+      "title": "RSS vs Worst-Case Bending Tolerance Stack-Up in Sheet Metal",
+      "status": "published",
+      "standard": "ASME Y14.5.1 / NIST Process Capability",
+      "tokens": [
+        "asme",
+        "bending",
+        "capability",
+        "case",
+        "nist",
+        "process",
+        "rss",
+        "stack",
+        "tolerance",
+        "worst",
+        "y14"
+      ]
+    },
+    {
+      "track": "track_static_stamping_gdt",
+      "slug": "cmm-datum-alignment-3-2-1-thin-wall-stamped-shield-frames",
+      "title": "CMM 3-2-1 Datum Alignment on Thin-Wall Stamped Shield Frames",
+      "status": "published",
+      "standard": "NIST Dimensional Metrology / ASME Y14.5",
+      "tokens": [
+        "alignment",
+        "asme",
+        "cmm",
+        "datum",
+        "dimensional",
+        "frames",
+        "metrology",
+        "nist",
+        "stamped",
+        "thin",
+        "wall",
+        "y14"
+      ]
+    },
+    {
+      "track": "track_static_stamping_gdt",
+      "slug": "ppap-level-3-dimensional-results-capability-cpk-1-67-target",
+      "title": "PPAP Level 3 Dimensional Results and Cpk 1.67 Capability Targets",
+      "status": "published",
+      "standard": "AIAG Core Tools / NIST Process Capability",
+      "tokens": [
+        "aiag",
+        "capability",
+        "core",
+        "cpk",
+        "dimensional",
+        "nist",
+        "ppap",
+        "process",
+        "results",
+        "targets",
+        "tools"
+      ]
+    },
+    {
+      "track": "track_static_stamping_gdt",
+      "slug": "rohs-2015-863-reach-svhc-compliance-plated-stamped-parts",
+      "title": "RoHS 2015/863 and REACH SVHC Compliance for Plated Stamped Parts",
+      "status": "published",
+      "standard": "Directive 2011/65/EU / Regulation (EC) 1907/2006",
+      "tokens": [
+        "1907",
+        "2006",
+        "2011",
+        "2015",
+        "863",
+        "compliance",
+        "directive",
+        "parts",
+        "plated",
+        "reach",
+        "regulation",
+        "rohs",
+        "stamped",
+        "svhc"
+      ]
+    },
+    {
+      "track": "track_static_stamping_gdt",
+      "slug": "progressive-die-springback-compensation-coining-bend-angle-cpk",
+      "title": "Progressive Die Springback Coining to Hold 90-Degree Bend Cpk",
+      "status": "published",
+      "standard": "NIST Process Capability / ASTM E8/E8M-24",
+      "tokens": [
+        "astm",
+        "bend",
+        "capability",
+        "coining",
+        "cpk",
+        "degree",
+        "die",
+        "e8m",
+        "hold",
+        "nist",
+        "process",
+        "progressive",
+        "springback"
+      ]
+    },
+    {
+      "track": "track_static_stamping_gdt",
+      "slug": "profile-of-a-surface-vs-flatness-free-state-vs-restrained-state",
+      "title": "ASME Y14.5 Restrained State vs Free State Flatness on Thin Plates",
+      "status": "pending",
+      "standard": "ASME Y14.5",
+      "tokens": [
+        "asme",
+        "flatness",
+        "free",
+        "plates",
+        "restrained",
+        "state",
+        "thin",
+        "y14"
+      ]
+    },
+    {
+      "track": "track_static_stamping_gdt",
+      "slug": "gage-rr-cross-study-cmm-optical-vs-tactile-stamping-features",
+      "title": "MSA Gage R&R Comparing Optical Vision vs Tactile CMM on Stampings",
+      "status": "pending",
+      "standard": "AIAG Core Tools / NIST Gage Variability",
+      "tokens": [
+        "aiag",
+        "cmm",
+        "comparing",
+        "core",
+        "gage",
+        "msa",
+        "nist",
+        "optical",
+        "stampings",
+        "tactile",
+        "tools",
+        "variability",
+        "vision"
+      ]
+    },
+    {
+      "track": "track_static_stamping_gdt",
+      "slug": "datum-shift-bonus-tolerance-secondary-datum-mmc-effects",
+      "title": "Secondary Datum MMB Datum Shift in Multi-Hole Bracket Gaging",
+      "status": "pending",
+      "standard": "ASME Y14.5 / ASME Y14.43",
+      "tokens": [
+        "asme",
+        "bracket",
+        "datum",
+        "gaging",
+        "hole",
+        "mmb",
+        "multi",
+        "secondary",
+        "shift",
+        "y14"
+      ]
+    },
+    {
+      "track": "track_static_stamping_gdt",
+      "slug": "asme-y14-43-functional-gage-pin-tolerance-allocation-rules",
+      "title": "ASME Y14.43 Absolute vs Optimistic Gage Tolerance Allocation",
+      "status": "pending",
+      "standard": "ASME Y14.43",
+      "tokens": [
+        "absolute",
+        "allocation",
+        "asme",
+        "gage",
+        "optimistic",
+        "tolerance",
+        "y14"
+      ]
+    },
+    {
+      "track": "track_static_stamping_gdt",
+      "slug": "cmm-stylus-cosine-error-angled-stamped-flange-probing",
+      "title": "CMM Stylus Cosine Error When Probing Angled Stamped Flanges",
+      "status": "pending",
+      "standard": "NIST Dimensional Metrology",
+      "tokens": [
+        "angled",
+        "cmm",
+        "cosine",
+        "dimensional",
+        "error",
+        "flanges",
+        "metrology",
+        "nist",
+        "probing",
+        "stamped",
+        "stylus",
+        "when"
+      ]
+    },
+    {
+      "track": "track_static_stamping_gdt",
+      "slug": "k-factor-calibration-bend-allowance-0-3mm-to-2-0mm-steel",
+      "title": "Empirical K-Factor Calibration Across 0.3 mm to 2.0 mm Sheet Metal",
+      "status": "pending",
+      "standard": "ASTM E8/E8M-24",
+      "tokens": [
+        "across",
+        "astm",
+        "calibration",
+        "e8m",
+        "empirical",
+        "factor"
+      ]
+    },
+    {
+      "track": "track_static_stamping_gdt",
+      "slug": "iatf-16949-control-plan-special-characteristics-sc-cc-stamping",
+      "title": "Control Plan Escalation for Special Characteristics in Die Stamping",
+      "status": "pending",
+      "standard": "AIAG Core Tools",
+      "tokens": [
+        "aiag",
+        "characteristics",
+        "control",
+        "core",
+        "die",
+        "escalation",
+        "plan",
+        "special",
+        "stamping",
+        "tools"
+      ]
+    },
+    {
+      "track": "track_static_stamping_gdt",
+      "slug": "non-normal-skewed-flatness-cpk-box-cox-percentile-method",
+      "title": "Why Standard Cpk Fails on One-Sided Flatness and Concentricity",
+      "status": "pending",
+      "standard": "NIST Process Capability",
+      "tokens": [
+        "capability",
+        "concentricity",
+        "cpk",
+        "fails",
+        "flatness",
+        "nist",
+        "one",
+        "process",
+        "sided",
+        "standard",
+        "why"
+      ]
+    },
+    {
+      "track": "track_static_stamping_gdt",
+      "slug": "reach-svhc-0-1-percent-weight-threshold-once-an-article-rule",
+      "title": "Applying the REACH 0.1% SVHC Once-An-Article Rule to Sub-Components",
+      "status": "pending",
+      "standard": "Regulation (EC) 1907/2006",
+      "tokens": [
+        "1907",
+        "2006",
+        "applying",
+        "article",
+        "components",
+        "once",
+        "reach",
+        "regulation",
+        "rule",
+        "sub",
+        "svhc"
+      ]
+    },
+    {
+      "track": "track_static_stamping_gdt",
+      "slug": "rohs-exemption-6c-copper-alloy-4-percent-lead-automotive-status",
+      "title": "Tracking RoHS Annex III Exemption 6(c) Copper Alloy Lead Limits",
+      "status": "pending",
+      "standard": "Directive 2011/65/EU / EC RoHS Policy",
+      "tokens": [
+        "2011",
+        "alloy",
+        "annex",
+        "copper",
+        "directive",
+        "exemption",
+        "iii",
+        "lead",
+        "limits",
+        "policy",
+        "rohs",
+        "tracking"
+      ]
+    },
+    {
+      "track": "track_static_stamping_gdt",
+      "slug": "die-clearance-percentage-burr-height-rollover-fracture-zone",
+      "title": "Punch-to-Die Clearance Optimization for Burr Height and Cut Edge Cpk",
+      "status": "pending",
+      "standard": "ASTM E8/E8M-24",
+      "tokens": [
+        "astm",
+        "burr",
+        "clearance",
+        "cpk",
+        "cut",
+        "die",
+        "e8m",
+        "edge",
+        "height",
+        "optimization",
+        "punch"
+      ]
+    },
+    {
+      "track": "track_static_stamping_gdt",
+      "slug": "simultaneous-requirements-sep-reqt-multi-pattern-stamped-frames",
+      "title": "Simultaneous Requirements vs SEP REQT on Multi-Pattern Stampings",
+      "status": "pending",
+      "standard": "ASME Y14.5",
+      "tokens": [
+        "asme",
+        "multi",
+        "pattern",
+        "reqt",
+        "requirements",
+        "sep",
+        "simultaneous",
+        "stampings",
+        "y14"
+      ]
+    },
+    {
+      "track": "track_static_stamping_gdt",
+      "slug": "cmm-thermal-expansion-compensation-20c-reference-aluminum-brass",
+      "title": "Thermal Compensation Errors at 23 C vs 20 C on Aluminum CMM Runs",
+      "status": "pending",
+      "standard": "NIST Artifact Calibration",
+      "tokens": [
+        "aluminum",
+        "artifact",
+        "calibration",
+        "cmm",
+        "compensation",
+        "errors",
+        "nist",
+        "runs",
+        "thermal"
+      ]
+    },
+    {
+      "track": "track_static_stamping_gdt",
+      "slug": "ppap-bulk-material-vs-discrete-stamping-submission-matrix",
+      "title": "PPAP Submission Evidence Differences for Coil Mill vs Stamping House",
+      "status": "pending",
+      "standard": "AIAG Core Tools",
+      "tokens": [
+        "aiag",
+        "coil",
+        "core",
+        "differences",
+        "evidence",
+        "house",
+        "mill",
+        "ppap",
+        "stamping",
+        "submission",
+        "tools"
+      ]
+    },
+    {
+      "track": "track_static_stamping_gdt",
+      "slug": "composite-position-plf-tz-vs-frtz-slotted-automotive-brackets",
+      "title": "Composite Position PLTZF vs FRTZF Controls for Slotted Brackets",
+      "status": "pending",
+      "standard": "ASME Y14.5",
+      "tokens": [
+        "asme",
+        "brackets",
+        "composite",
+        "controls",
+        "frtzf",
+        "pltzf",
+        "position",
+        "slotted",
+        "y14"
+      ]
+    },
+    {
+      "track": "track_static_stamping_gdt",
+      "slug": "pilot-pin-stretch-pitch-drift-12-station-progressive-dies",
+      "title": "Pilot Pin Strip Stretch and Pitch Drift Across 12-Station Dies",
+      "status": "pending",
+      "standard": "NIST Control Charts",
+      "tokens": [
+        "across",
+        "charts",
+        "control",
+        "dies",
+        "drift",
+        "nist",
+        "pilot",
+        "pin",
+        "pitch",
+        "station",
+        "stretch",
+        "strip"
+      ]
+    },
+    {
+      "track": "track_static_stamping_gdt",
+      "slug": "cmm-minimum-circumscribed-vs-least-squares-circle-hole-fit",
+      "title": "Least-Squares vs Maximum Inscribed Circle Fitting on Stamped Holes",
+      "status": "pending",
+      "standard": "ASME Y14.5.1",
+      "tokens": [
+        "asme",
+        "circle",
+        "fitting",
+        "holes",
+        "inscribed",
+        "least",
+        "maximum",
+        "squares",
+        "stamped",
+        "y14"
+      ]
+    },
+    {
+      "track": "track_static_stamping_gdt",
+      "slug": "rohs-3-phthalates-2015-863-insulating-mylar-films-on-shields",
+      "title": "RoHS 3 Phthalate Limits (2015/863) on Die-Cut Insulating Liners",
+      "status": "pending",
+      "standard": "Directive (EU) 2015/863",
+      "tokens": [
+        "2015",
+        "863",
+        "cut",
+        "die",
+        "directive",
+        "insulating",
+        "limits",
+        "liners",
+        "phthalate",
+        "rohs"
+      ]
+    },
+    {
+      "track": "track_static_stamping_gdt",
+      "slug": "spc-xbar-r-subgroup-sampling-per-coil-changeover-stamping",
+      "title": "SPC Subgroup Design Across Coil Splices in High-Speed Stamping",
+      "status": "pending",
+      "standard": "NIST Control Charts",
+      "tokens": [
+        "across",
+        "charts",
+        "coil",
+        "control",
+        "design",
+        "high",
+        "nist",
+        "spc",
+        "speed",
+        "splices",
+        "stamping",
+        "subgroup"
+      ]
+    },
+    {
+      "track": "track_static_stamping_gdt",
+      "slug": "projected-tolerance-zone-p-modifier-threaded-pem-nuts-brackets",
+      "title": "Projected Tolerance Zone (P) Sizing for Clinch Nuts on Brackets",
+      "status": "pending",
+      "standard": "ASME Y14.5",
+      "tokens": [
+        "asme",
+        "brackets",
+        "clinch",
+        "nuts",
+        "projected",
+        "sizing",
+        "tolerance",
+        "y14",
+        "zone"
+      ]
+    },
+    {
+      "track": "track_static_stamping_gdt",
+      "slug": "virtual-condition-calculation-clearance-hole-bolt-interference",
+      "title": "Worst-Case Virtual Condition Math for M6 Stamped Clearance Holes",
+      "status": "pending",
+      "standard": "ASME Y14.5",
+      "tokens": [
+        "asme",
+        "case",
+        "clearance",
+        "condition",
+        "holes",
+        "math",
+        "stamped",
+        "virtual",
+        "worst",
+        "y14"
+      ]
+    },
+    {
+      "track": "track_static_stamping_gdt",
+      "slug": "optical-comparator-vs-laser-line-scanner-bend-angle-repeatability",
+      "title": "Optical Edge Detection vs Blue-Laser Scanning on Shiny Tin Plates",
+      "status": "pending",
+      "standard": "NIST Gage Variability",
+      "tokens": [
+        "blue",
+        "detection",
+        "edge",
+        "gage",
+        "laser",
+        "nist",
+        "optical",
+        "plates",
+        "scanning",
+        "shiny",
+        "tin",
+        "variability"
+      ]
+    },
+    {
+      "track": "track_static_stamping_gdt",
+      "slug": "pfmea-severity-occurrence-detection-rpn-stamping-miss-hits",
+      "title": "Scoring PFMEA Detection Controls for Missing-Hole Die Sensors",
+      "status": "pending",
+      "standard": "AIAG Core Tools",
+      "tokens": [
+        "aiag",
+        "controls",
+        "core",
+        "detection",
+        "die",
+        "hole",
+        "missing",
+        "pfmea",
+        "scoring",
+        "sensors",
+        "tools"
+      ]
+    },
+    {
+      "track": "track_static_stamping_gdt",
+      "slug": "tensile-yield-variance-lot-to-lot-springback-shift-astm-e8",
+      "title": "Coil Yield Strength Lot-to-Lot Variance Driving Bend Angle Drift",
+      "status": "pending",
+      "standard": "ASTM E8/E8M-24",
+      "tokens": [
+        "angle",
+        "astm",
+        "bend",
+        "coil",
+        "drift",
+        "driving",
+        "e8m",
+        "lot",
+        "strength",
+        "variance",
+        "yield"
+      ]
+    },
+    {
+      "track": "track_static_stamping_gdt",
+      "slug": "perpendicularity-callouts-thin-flanges-short-datum-amplification",
+      "title": "Why Short Datums Amplify Perpendicularity Errors on L-Brackets",
+      "status": "pending",
+      "standard": "ASME Y14.5",
+      "tokens": [
+        "amplify",
+        "asme",
+        "brackets",
+        "datums",
+        "errors",
+        "perpendicularity",
+        "short",
+        "why",
+        "y14"
+      ]
+    },
+    {
+      "track": "track_static_stamping_gdt",
+      "slug": "cmm-probe-qualification-sphere-calibration-lobing-error-check",
+      "title": "CMM Reference Sphere Qualification and Probe Lobing Error Limits",
+      "status": "pending",
+      "standard": "NIST Artifact Calibration",
+      "tokens": [
+        "artifact",
+        "calibration",
+        "cmm",
+        "error",
+        "limits",
+        "lobing",
+        "nist",
+        "probe",
+        "qualification",
+        "reference",
+        "sphere"
+      ]
+    },
+    {
+      "track": "track_static_stamping_gdt",
+      "slug": "burr-direction-callout-standardization-shield-can-pcb-pads",
+      "title": "Specifying Burr Side and Max Burr Height on Solderable Shield Cans",
+      "status": "pending",
+      "standard": "ASME Y14.5",
+      "tokens": [
+        "asme",
+        "burr",
+        "cans",
+        "height",
+        "max",
+        "side",
+        "solderable",
+        "specifying",
+        "y14"
+      ]
+    },
+    {
+      "track": "track_static_stamping_gdt",
+      "slug": "imds-material-data-sheet-submission-tree-plated-stamped-assembly",
+      "title": "Structuring Plating Weight Ratios in Automotive Material Declarations",
+      "status": "pending",
+      "standard": "Regulation (EC) 1907/2006 / EC RoHS Policy",
+      "tokens": [
+        "1907",
+        "2006",
+        "automotive",
+        "declarations",
+        "material",
+        "plating",
+        "policy",
+        "ratios",
+        "regulation",
+        "rohs",
+        "structuring",
+        "weight"
+      ]
+    },
+    {
+      "track": "track_static_stamping_gdt",
+      "slug": "coining-vs-wipe-bending-vs-v-die-dimensional-cpk-comparison",
+      "title": "V-Die vs Wipe Bending vs Coining Cpk Comparison on 1.0 mm Steel",
+      "status": "pending",
+      "standard": "NIST Process Capability",
+      "tokens": [
+        "bending",
+        "capability",
+        "coining",
+        "comparison",
+        "cpk",
+        "die",
+        "nist",
+        "process",
+        "steel",
+        "wipe"
+      ]
+    },
+    {
+      "track": "track_static_stamping_gdt",
+      "slug": "unilateral-vs-bilateral-profile-tolerance-zone-u-modifier",
+      "title": "Using ASME Y14.5 Unequally Disposed Profile (U) for Die Wear",
+      "status": "pending",
+      "standard": "ASME Y14.5",
+      "tokens": [
+        "asme",
+        "die",
+        "disposed",
+        "profile",
+        "unequally",
+        "wear",
+        "y14"
+      ]
+    },
+    {
+      "track": "track_static_stamping_gdt",
+      "slug": "multi-cavity-die-station-stratification-before-cpk-calculation",
+      "title": "Why Mixing 4-Cavity Stamping Data Corrupts Capability Studies",
+      "status": "pending",
+      "standard": "NIST Process Capability",
+      "tokens": [
+        "capability",
+        "cavity",
+        "corrupts",
+        "mixing",
+        "nist",
+        "process",
+        "stamping",
+        "studies",
+        "why"
+      ]
+    },
+    {
+      "track": "track_static_stamping_gdt",
+      "slug": "datum-target-area-vs-point-thin-flexible-battery-busbars",
+      "title": "Datum Target Areas vs Points on Flexible Copper Stamped Busbars",
+      "status": "pending",
+      "standard": "ASME Y14.5",
+      "tokens": [
+        "areas",
+        "asme",
+        "busbars",
+        "copper",
+        "datum",
+        "flexible",
+        "points",
+        "stamped",
+        "target",
+        "y14"
+      ]
+    },
+    {
+      "track": "track_static_stamping_gdt",
+      "slug": "xrf-rohs-screening-iec-62321-calibration-plastics-vs-alloys",
+      "title": "XRF RoHS Screening Calibration Matrices for Brass vs Polymer Liners",
+      "status": "pending",
+      "standard": "EC RoHS Policy / Directive 2011/65/EU",
+      "tokens": [
+        "2011",
+        "brass",
+        "calibration",
+        "directive",
+        "liners",
+        "matrices",
+        "policy",
+        "polymer",
+        "rohs",
+        "screening",
+        "xrf"
+      ]
+    },
+    {
+      "track": "track_static_stamping_gdt",
+      "slug": "progressive-die-slug-pulling-dent-prevention-vacuum-die-design",
+      "title": "Preventing Slug Pulling and Surface Dents in High-Speed Dies",
+      "status": "pending",
+      "standard": "AIAG Core Tools",
+      "tokens": [
+        "aiag",
+        "core",
+        "dents",
+        "dies",
+        "high",
+        "preventing",
+        "pulling",
+        "slug",
+        "speed",
+        "surface",
+        "tools"
+      ]
+    },
+    {
+      "track": "track_static_stamping_gdt",
+      "slug": "envelope-principle-rule-1-vs-independency-symbol-sheet-metal",
+      "title": "ASME Rule #1 Envelope Principle Violations on Bent Sheet Metal",
+      "status": "pending",
+      "standard": "ASME Y14.5",
+      "tokens": [
+        "asme",
+        "bent",
+        "envelope",
+        "principle",
+        "rule",
+        "violations",
+        "y14"
+      ]
+    },
+    {
+      "track": "track_static_stamping_gdt",
+      "slug": "cmm-scan-point-density-edge-profile-radius-measurement",
+      "title": "CMM Point Density Required for Accurate Small Bend Radius Fitting",
+      "status": "pending",
+      "standard": "ASME Y14.5.1 / NIST Dimensional Metrology",
+      "tokens": [
+        "accurate",
+        "asme",
+        "bend",
+        "cmm",
+        "density",
+        "dimensional",
+        "fitting",
+        "metrology",
+        "nist",
+        "point",
+        "radius",
+        "required",
+        "small",
+        "y14"
+      ]
+    },
+    {
+      "track": "track_static_stamping_gdt",
+      "slug": "iatf-annual-layout-inspection-revalidation-tool-wear-tracking",
+      "title": "Annual Layout Revalidation Sampling for High-Volume Progressive Dies",
+      "status": "pending",
+      "standard": "AIAG Core Tools",
+      "tokens": [
+        "aiag",
+        "annual",
+        "core",
+        "dies",
+        "high",
+        "layout",
+        "progressive",
+        "revalidation",
+        "sampling",
+        "tools",
+        "volume"
+      ]
+    },
+    {
+      "track": "track_static_stamping_gdt",
+      "slug": "rss-tolerance-stackup-non-zero-mean-shift-bender-factor",
+      "title": "Bender-Modified RSS Stack-Up Accounting for Mean Process Drift",
+      "status": "pending",
+      "standard": "NIST Process Capability",
+      "tokens": [
+        "accounting",
+        "bender",
+        "capability",
+        "drift",
+        "mean",
+        "modified",
+        "nist",
+        "process",
+        "rss",
+        "stack"
+      ]
+    },
+    {
+      "track": "track_static_stamping_gdt",
+      "slug": "extruded-tapped-hole-thread-pitch-tolerance-thin-0-8mm-steel",
+      "title": "Extruded and Tapped M3 Boss Height vs Thread Engagement in 0.8 mm Steel",
+      "status": "pending",
+      "standard": "ASME Y14.5",
+      "tokens": [
+        "asme",
+        "boss",
+        "engagement",
+        "extruded",
+        "height",
+        "steel",
+        "tapped",
+        "thread",
+        "y14"
+      ]
+    },
+    {
+      "track": "track_static_stamping_gdt",
+      "slug": "reach-annex-xvii-nickel-release-limit-wearable-stamped-clips",
+      "title": "REACH Annex XVII Nickel Release Testing for Skin-Contact Clips",
+      "status": "pending",
+      "standard": "Regulation (EC) 1907/2006",
+      "tokens": [
+        "1907",
+        "2006",
+        "annex",
+        "clips",
+        "contact",
+        "nickel",
+        "reach",
+        "regulation",
+        "release",
+        "skin",
+        "testing",
+        "xvii"
+      ]
+    },
+    {
+      "track": "track_static_stamping_gdt",
+      "slug": "laser-cut-prototype-vs-hard-tool-stamping-edge-gdt-shift",
+      "title": "Why Laser-Cut Prototype Tolerance Data Misleads Hard-Tool PPAP",
+      "status": "pending",
+      "standard": "AIAG Core Tools",
+      "tokens": [
+        "aiag",
+        "core",
+        "cut",
+        "hard",
+        "laser",
+        "misleads",
+        "ppap",
+        "prototype",
+        "tolerance",
+        "tool",
+        "tools",
+        "why"
+      ]
+    },
+    {
+      "track": "track_static_stamping_gdt",
+      "slug": "symmetry-and-concentricity-removal-asme-y14-5-2018-alternatives",
+      "title": "Replacing Retired Concentricity and Symmetry With True Position",
+      "status": "pending",
+      "standard": "ASME Y14.5",
+      "tokens": [
+        "asme",
+        "concentricity",
+        "position",
+        "replacing",
+        "retired",
+        "symmetry",
+        "true",
+        "y14"
+      ]
+    },
+    {
+      "track": "track_static_stamping_gdt",
+      "slug": "attribute-gage-kappa-agreement-study-visual-surface-defects",
+      "title": "Attribute MSA Kappa Study Setup for Stamping Scratch and Burr Gates",
+      "status": "pending",
+      "standard": "AIAG Core Tools / NIST Gage Variability",
+      "tokens": [
+        "aiag",
+        "attribute",
+        "burr",
+        "core",
+        "gage",
+        "gates",
+        "kappa",
+        "msa",
+        "nist",
+        "scratch",
+        "setup",
+        "stamping",
+        "tools",
+        "variability"
+      ]
+    },
+    {
+      "track": "track_static_stamping_gdt",
+      "slug": "deep-drawn-shield-can-wall-thinning-tolerance-ultrasonic-check",
+      "title": "Wall Thinning Distribution in Deep-Drawn C7521 EMI Shield Cans",
+      "status": "pending",
+      "standard": "ASTM E8/E8M-24",
+      "tokens": [
+        "astm",
+        "c7521",
+        "cans",
+        "deep",
+        "distribution",
+        "drawn",
+        "e8m",
+        "thinning",
+        "wall"
+      ]
+    },
+    {
+      "track": "track_static_stamping_gdt",
+      "slug": "datum-feature-simulator-size-error-on-warped-stamped-tabs",
+      "title": "Physical Datum Simulator Rocking Errors on Warped Stamped Tabs",
+      "status": "pending",
+      "standard": "ASME Y14.43",
+      "tokens": [
+        "asme",
+        "datum",
+        "errors",
+        "physical",
+        "rocking",
+        "simulator",
+        "stamped",
+        "tabs",
+        "warped",
+        "y14"
+      ]
+    },
+    {
+      "track": "track_static_stamping_gdt",
+      "slug": "measurement-uncertainty-guard-banding-iso-decision-rules",
+      "title": "Applying Guard Banding When CMM Uncertainty Exceeds 10% of Tolerance",
+      "status": "pending",
+      "standard": "NIST Artifact Calibration",
+      "tokens": [
+        "applying",
+        "artifact",
+        "banding",
+        "calibration",
+        "cmm",
+        "exceeds",
+        "guard",
+        "nist",
+        "tolerance",
+        "uncertainty",
+        "when"
+      ]
+    },
+    {
+      "track": "track_static_stamping_gdt",
+      "slug": "short-run-spc-z-mr-chart-low-volume-automotive-brackets",
+      "title": "Using Short-Run Z-MR Control Charts for Multi-SKU Stamping Presses",
+      "status": "pending",
+      "standard": "NIST Control Charts",
+      "tokens": [
+        "charts",
+        "control",
+        "multi",
+        "nist",
+        "presses",
+        "run",
+        "short",
+        "sku",
+        "stamping"
+      ]
+    },
+    {
+      "track": "track_static_stamping_gdt",
+      "slug": "rohs-declaration-supply-chain-audit-plating-brightener-traces",
+      "title": "Auditing Plating Bath Brighteners for Hidden RoHS and REACH Risks",
+      "status": "pending",
+      "standard": "Directive 2011/65/EU / Regulation (EC) 1907/2006",
+      "tokens": [
+        "1907",
+        "2006",
+        "2011",
+        "auditing",
+        "bath",
+        "brighteners",
+        "directive",
+        "hidden",
+        "plating",
+        "reach",
+        "regulation",
+        "risks",
+        "rohs"
+      ]
+    },
+    {
+      "track": "track_static_stamping_gdt",
+      "slug": "tangent-plane-modifier-t-flatness-mating-heatsink-surfaces",
+      "title": "Tangent Plane Modifier (T) on Stamped Heatsink Mounting Flanges",
+      "status": "pending",
+      "standard": "ASME Y14.5",
+      "tokens": [
+        "asme",
+        "flanges",
+        "heatsink",
+        "modifier",
+        "mounting",
+        "plane",
+        "stamped",
+        "tangent",
+        "y14"
+      ]
+    },
+    {
+      "track": "track_static_stamping_gdt",
+      "slug": "in-die-tapping-torque-monitoring-broken-tap-prevention-spc",
+      "title": "In-Die Tapping Torque Monitoring vs Post-Stamping Thread Gaging",
+      "status": "pending",
+      "standard": "AIAG Core Tools",
+      "tokens": [
+        "aiag",
+        "core",
+        "die",
+        "gaging",
+        "monitoring",
+        "post",
+        "stamping",
+        "tapping",
+        "thread",
+        "tools",
+        "torque"
+      ]
+    },
+    {
+      "track": "track_static_stamping_gdt",
+      "slug": "lmc-least-material-condition-minimum-wall-thickness-stamped-edge",
+      "title": "Using LMC Modifier to Protect Minimum Edge Distance on Pierced Tabs",
+      "status": "pending",
+      "standard": "ASME Y14.5",
+      "tokens": [
+        "asme",
+        "distance",
+        "edge",
+        "lmc",
+        "minimum",
+        "modifier",
+        "pierced",
+        "protect",
+        "tabs",
+        "y14"
+      ]
+    },
+    {
+      "track": "track_static_stamping_gdt",
+      "slug": "cmm-fixture-clamp-torque-sensitivity-0-4mm-aluminum-brackets",
+      "title": "Fixture Clamping Torque Sensitivity on 0.4 mm Aluminum Brackets",
+      "status": "pending",
+      "standard": "NIST Gage Variability",
+      "tokens": [
+        "aluminum",
+        "brackets",
+        "clamping",
+        "fixture",
+        "gage",
+        "nist",
+        "sensitivity",
+        "torque",
+        "variability"
+      ]
+    },
+    {
+      "track": "track_static_stamping_gdt",
+      "slug": "ppap-capability-index-ppk-1-67-vs-cpk-1-33-customer-signoff",
+      "title": "Distinguishing Ppk 1.67 Initial Study From Cpk 1.33 Ongoing SPC",
+      "status": "pending",
+      "standard": "AIAG Core Tools / NIST Process Capability",
+      "tokens": [
+        "aiag",
+        "capability",
+        "core",
+        "cpk",
+        "distinguishing",
+        "initial",
+        "nist",
+        "ongoing",
+        "ppk",
+        "process",
+        "spc",
+        "tools"
+      ]
+    },
+    {
+      "track": "track_static_stamping_gdt",
+      "slug": "grain-direction-bend-axis-tolerance-shift-cold-rolled-strip",
+      "title": "Rolling Grain Angle Effects on Springback Variation in Strip Coils",
+      "status": "pending",
+      "standard": "ASTM E8/E8M-24",
+      "tokens": [
+        "angle",
+        "astm",
+        "coils",
+        "e8m",
+        "effects",
+        "grain",
+        "rolling",
+        "springback",
+        "strip",
+        "variation"
+      ]
+    }
+  ]
+}

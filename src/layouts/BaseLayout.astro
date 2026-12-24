@@ -22,6 +22,7 @@ const {
   jsonLd,
 } = Astro.props;
 
+const isNotFound = canonicalPath === '/404.html' || (robots ?? '').includes('noindex');
 const canonicalUrl = new URL(canonicalPath, SITE_META.origin).toString();
 const fullOgImage = new URL(ogImage, SITE_META.origin).toString();
 const schemaPayload = jsonLd ?? {
@@ -49,7 +50,7 @@ const schemaPayload = jsonLd ?? {
   <title>{title}</title>
   <meta name="description" content={description} />
   {robots && <meta name="robots" content={robots} />}
-  <link rel="canonical" href={canonicalUrl} />
+  {!isNotFound && <link rel="canonical" href={canonicalUrl} />}
   <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
   <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
   <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
@@ -74,7 +75,7 @@ const schemaPayload = jsonLd ?? {
   <header class="emc-topbar" data-nosnippet>
     <div class="emc-shell emc-topbar-inner">
       <a href="/" class="emc-brand-link">
-        <img src="/favicon.svg" alt="" width="24" height="24" />
+        <img src="/favicon.svg" alt="EMCPretest Logo" width="24" height="24" />
         <span>{SITE_META.shortBrand}</span>
       </a>
       <nav class="emc-nav-row" aria-label="Primary navigation">

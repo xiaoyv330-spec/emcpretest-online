@@ -31,15 +31,25 @@ const schema = {
   <h1 class="emc-h1">Contact the Editorial Desk</h1>
   <div class="emc-prose">
     <p>
-      <strong>EMC Pretest Lab Notes</strong> operates purely as an independent engineering reference publication without commercial sales representatives, sponsored listings, or testing lab brokerage. Readers, compliance engineers, and university lab teams can contact our technical editorial desk directly at <a href={`mailto:${SITE_META.email}`}>{SITE_META.email}</a>.
+      <strong>{SITE_META.brand}</strong> operates purely as an independent engineering reference publication without commercial sales representatives, sponsored listings, paid test-chamber brokerage, or component vendor relationships. Practicing compliance engineers, RF layout specialists, and university hardware teams can contact our technical editorial desk directly at <a href={`mailto:${SITE_META.email}`}>{SITE_META.email}</a> regarding any published lab note or calculator output.
     </p>
-    <h2>Technical Errata &amp; Standards Edition Verification</h2>
+    <h2>1. Submitting Technical Errata &amp; Standards Edition Updates</h2>
     <p>
-      If you identify a typographical unit error, a superseded clause citation in CISPR 25, 47 CFR Part 15, or IEC 61000-4-2, or an edge case in the browser-based Skin Depth &amp; Near-Field Calculator, include the article URL, section heading, and primary standard clause number in your message. Our editorial desk cross-checks every reported discrepancy directly against authoritative regulatory text and peer-reviewed electromagnetic references before issuing an updated note revision.
+      Electromagnetic compliance frameworks evolve across editions and corrigenda. If you spot a unit conversion error, an outdated section reference in 47 CFR Part 15 Subpart B, CISPR 25 Class 5 receiver bands, IEC 61000-4-2 ESD test levels, or EU EMC Directive 2014/30/EU, or an edge case inside our <a href="/calculator/">Skin Depth &amp; Near-Field Attenuation Calculator</a>, please send complete verification details.
     </p>
-    <h2>Response Cycle &amp; Non-Advisory Scope</h2>
     <p>
-      Editorial inbox correspondence is reviewed within three to five business days for factual corrections, broken external citations, and calculator model questions. Substantive formula updates or probe calibration clarifications are logged transparently with updated UTC revision dates across affected bench notes. Please do not send proprietary customer schematics, PCB layout gerbers, commercial RFQ requests, or unreleased product test failures, as our team does not offer paid consulting, test-lab scheduling, or formal regulatory compliance sign-off reviews.
+      Helpful errata submissions include four concrete items: the exact article or calculator URL on <code>{SITE_META.domain}</code>, the section heading or table caption in question, the exact primary standard edition and clause number, and the corrected unit or physical boundary note. Our desk audits every cited claim directly against authoritative regulatory documents before publishing a revision with an updated UTC timestamp.
+    </p>
+    <h2>2. Suggested Pre-Compliance Bench Topics &amp; Broken Links</h2>
+    <p>
+      You may also email the editorial inbox to report broken external reference links, chart legibility issues on narrow mobile screens, or topic gaps in pre-compliance troubleshooting—such as CAN FD common-mode choke self-resonance, LISN modal hybrid separation, or via-fence spacing across high-permittivity laminates. Before submitting a new query, check our <a href="/about/">Editorial Methodology</a> page to see which engineering desks review specific compliance domains.
+    </p>
+    <h2>3. Expected Response Window &amp; Confidentiality Boundaries</h2>
+    <p>
+      Editorial inbox correspondence is reviewed within three to five business days for factual corrections, outbound citation validation, and calculator formula clarifications. Substantive updates to published equations, probe standoff guidelines, or standard limit tables are logged transparently inside static revision metadata rather than silently altered.
+    </p>
+    <p>
+      Because {SITE_META.brand} is an open editorial resource and not a contract testing facility or regulatory consultancy, please never attach proprietary schematics, PCB Gerber files, unreleased product emission plots, customer RFQ documents, or confidential compliance filings. We do not accept paid consulting engagements, sponsored product reviews, or commercial chamber bookings. For details on how correspondence is handled, consult our <a href="/privacy-policy/">Privacy Policy</a> and <a href="/terms/">Terms of Reference</a>.
     </p>
   </div>
 

@@ -30,11 +30,27 @@ const schema = {
   <h1 class="emc-h1">Terms of Reference</h1>
   <div class="emc-prose">
     <p>
-      Technical articles, measurement tables, and calculator outputs published on {SITE_META.domain} are provided strictly for pre-compliance engineering diagnostics and educational reference.
+      Technical articles, measurement tables, frequency-sweep charts, and interactive calculator outputs published across <strong>{SITE_META.brand}</strong> (<code>{SITE_META.domain}</code>) are provided exclusively as informational engineering reference material for hardware pre-compliance debugging, bench troubleshooting education, and preliminary schematic or enclosure design review.
     </p>
-    <h2>Certification Responsibility</h2>
+    <h2>1. Non-Substitution for Accredited Compliance Testing</h2>
     <p>
-      Pre-scan bench results do not substitute for formal compliance testing conducted at an accredited 3 m / 10 m semi-anechoic chamber or ALSE facility under 47 CFR Part 15, CISPR 25, or EU EMC Directive 2014/30/EU. Always consult official standard editions prior to regulatory filing.
+      Pre-scan bench diagnostics—including 5 mm magnetic H-field loop probing, E-field near-field sweeps, passive LISN hybrid modal separation, and Schelkunoff solid-wall shielding estimates—do not substitute for formal regulatory compliance testing conducted at an accredited 3 m / 10 m Open Area Test Site (OATS), Semi-Anechoic Chamber (SAC), or automotive Absorber-Lined Shielded Enclosure (ALSE). Regulatory declarations under 47 CFR Part 15 Subpart B, CISPR 25, IEC 61000-4-2, IEC 61000-4-4, or EU EMC Directive 2014/30/EU must always rely on certified test reports issued against active official editions on representative production assemblies.
+    </p>
+    <h2>2. Idealized Calculator Model Boundaries</h2>
+    <p>
+      Our <a href="/calculator/">Skin Depth &amp; Near-Field Attenuation Calculator</a> uses analytical plane-wave and near-field impedance equations plus frequency-rolled-off permeability approximations for infinite flat metal sheets, paired with a first-order half-wavelength seam slot ceiling and a 120 dB practical board-level cap. Real product enclosures contain connector I/O exits, braided cable common-mode antennas, anisotropic plating seams, PCB return-plane discontinuities, and contact oxidation over thermal cycling that can degrade actual isolation well below simplified analytical estimates. Engineers must verify final margins empirically on physical hardware builds.
+    </p>
+    <h2>3. No Professional Engineering Sign-Off or Warranty</h2>
+    <p>
+      While the editorial desks reviewed in our <a href="/about/">Editorial Methodology</a> cross-verify cited regulatory limits and electromagnetic equations carefully, all content on {SITE_META.domain} is provided on an "as-is" basis without express or implied warranties of merchantability, fitness for a particular certification schedule, or immunity against chamber failure. Neither {SITE_META.brand} nor its technical contributors assume liability for redesign expenses, missed certification windows, field immunity failures, or regulatory penalties resulting from applying simplified bench rules.
+    </p>
+    <h2>4. Safety &amp; High-Voltage Measurement Precautions</h2>
+    <p>
+      Bench measurements involving AC mains Line Impedance Stabilization Networks (LISNs), DC bus capacitive banks, high-voltage contact/air ESD simulators (2 kV to 15 kV), and spectrum analyzer front-end transient limiters carry electrical shock and instrumentation damage hazards. Always connect safety earth bonding straps prior to energizing mains equipment, respect touch-current limits across Y-capacitors, and verify isolation transformer ratings before attaching RF instrumentation.
+    </p>
+    <h2>5. Citation Integrity, Permitted Use &amp; Revisions</h2>
+    <p>
+      Engineers, educators, and documentation teams may cite or link to individual bench notes and calculator equations for internal design reviews or academic coursework provided proper source attribution is retained and no automated scraping undermines site availability. Regulatory standards remain the intellectual property of their respective publishing bodies (FCC/eCFR, IEC, SAE International, and the European Union). Technical errata or superseded edition notices may be submitted through our <a href="/contact/">Editorial Contact</a> page or by emailing <a href={`mailto:${SITE_META.email}`}>{SITE_META.email}</a>, alongside reviewing our <a href="/privacy-policy/">Privacy Policy</a>.
     </p>
   </div>
 </BaseLayout>

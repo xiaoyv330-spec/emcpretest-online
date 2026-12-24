@@ -33,51 +33,74 @@ def _load_font(size: int, bold: bool = False):
     return ImageFont.load_default()
 
 
-def _try_siliconflow_ai_photo(spec: dict, webp_path: Path, og_path: Path) -> bool:
-    sf_key = os.environ.get("SILICONFLOW_API_KEY", "").strip()
-    if not sf_key:
-        return False
-    subject = str(spec.get("chart_alt") or spec.get("article_title") or "RF near-field bench test").strip()
+def _save_responsive_webp(im_rgb: Image.Image, out_dir: Path, slug: str, max_total_bytes: int = 150 * 1024) -> tuple[Path, Path]:
+    """Save 1200x675 (.webp) and 768x432 (-768w.webp) keeping combined weight <= max_total_bytes."""
+    webp_1200 = out_dir / f"{slug}.webp"
+    webp_768 = out_dir / f"{slug}-768w.webp"
+    im_1200 = im_rgb.resize((1200, 675), Image.Resampling.LANCZOS)
+    im_768 = im_rgb.resize((768, 432), Image.Resampling.LANCZOS)
+    for q in (84, 78, 72, 66, 58):
+        im_1200.save(webp_1200, format="WEBP", quality=q, method=6)
+        im_768.save(webp_768, format="WEBP", quality=max(52, q - 2), method=6)
+        if webp_1200.stat().st_size + webp_768.stat().st_size <= max_total_bytes:
+            break
+    return webp_1200, webp_768
+
+
+def generate_cover_photo(subject: str, out_dir: Path, slug: str, sf_key: str | None = None) -> dict | None:
+    """SiliconFlow free-first -> paid-fallback cover photography generator (never for data curves)."""
+    key = (sf_key or os.environ.get("SILICONFLOW_API_KEY", "")).strip()
+    if not key:
+        return None
+    out_dir.mkdir(parents=True, exist_ok=True)
     prompt = (
-        f"Darkened EMC anechoic chamber laboratory bench photography of {subject}, "
-        "near-field loop probe and braided coaxial interconnects, subtle amber and cyan instrument glow, "
-        "16:9 widescreen, no text, no numbers, no labels, no watermarks, no logos"
+        f"Technical editorial macro laboratory bench photography of {subject}, "
+        "near-field loop probe, coaxial harness, shielded RF PCB enclosure, clean neutral lighting, "
+        "no text, no numbers, no labels, no watermark, clean composition"
     )
-    try:
-        req = urllib.request.Request(
-            "https://api.siliconflow.cn/v1/images/generations",
-            data=json.dumps({
-                "model": "Tongyi-MAI/Z-Image-Turbo",
-                "prompt": prompt,
-                "image_size": "1280x832",
-                "num_inference_steps": 22,
-            }).encode("utf-8"),
-            headers={"Authorization": f"Bearer {sf_key}", "Content-Type": "application/json"},
-            method="POST",
-        )
-        with urllib.request.urlopen(req, timeout=90) as resp:
-            img_url = json.loads(resp.read().decode("utf-8"))["images"][0]["url"]
-        with urllib.request.urlopen(img_url, timeout=60) as img_resp:
-            im = Image.open(io.BytesIO(img_resp.read())).convert("RGB")
-        w, h = im.size
-        target_h = int(w * 9 / 16)
-        safe_bottom = int(h * 0.90)
-        top = max(0, min((safe_bottom - target_h) // 2, safe_bottom - target_h))
-        im1280 = im.crop((0, top, w, top + target_h)).resize((1280, 720), Image.Resampling.LANCZOS)
-        im1280.save(webp_path, format="WEBP", quality=83, method=6)
-        im1280.resize((1200, 630), Image.Resampling.LANCZOS).save(og_path, format="JPEG", quality=85, optimize=True)
-        return True
-    except Exception as exc:
-        print(f"SiliconFlow AI image fallback to chart due to: {exc}")
-        return False
+    tiers = [
+        ("free", "Kwai-Kolors/Kolors", "1024x1024", 20),
+        ("free", "Tongyi-MAI/Z-Image-Turbo", "1280x720", 20),
+        ("paid_fallback", "Qwen/Qwen-Image", "1328x747", 20),
+    ]
+    for tier, model, size_str, steps in tiers:
+        try:
+            req = urllib.request.Request(
+                "https://api.siliconflow.cn/v1/images/generations",
+                data=json.dumps({
+                    "model": model,
+                    "prompt": prompt,
+                    "image_size": size_str,
+                    "num_inference_steps": steps,
+                }).encode("utf-8"),
+                headers={"Authorization": f"Bearer {key}", "Content-Type": "application/json"},
+                method="POST",
+            )
+            with urllib.request.urlopen(req, timeout=90) as resp:
+                data = json.loads(resp.read().decode("utf-8"))
+                img_url = data["images"][0]["url"]
+            with urllib.request.urlopen(img_url, timeout=60) as img_resp:
+                im = Image.open(io.BytesIO(img_resp.read())).convert("RGB")
+            w, h = im.size
+            target_h = int(w * 9 / 16)
+            if target_h <= h:
+                top = max(0, (h - target_h) // 2)
+                im = im.crop((0, top, w, top + target_h))
+            w1200, w768 = _save_responsive_webp(im, out_dir, slug)
+            og_path = out_dir / f"{slug}-og.jpg"
+            im.resize((1200, 630), Image.Resampling.LANCZOS).save(og_path, format="JPEG", quality=84, optimize=True)
+            total_kb = round((w1200.stat().st_size + w768.stat().st_size) / 1024.0, 1)
+            print(f"[SiliconFlow] tier={tier} model={model} size={size_str} -> {w1200.name}+{w768.name} ({total_kb} KB)")
+            return {"tier": tier, "model": model, "size": size_str, "webp_1200": str(w1200), "webp_768": str(w768), "total_kb": total_kb}
+        except Exception as exc:
+            print(f"[SiliconFlow] tier={tier} model={model} failed: {exc}")
+    return None
 
 
 def render_chart(spec: dict, slug: str) -> tuple[Path, Path]:
     OUT_DIR.mkdir(parents=True, exist_ok=True)
     webp_path = OUT_DIR / f"{slug}.webp"
     og_path = OUT_DIR / f"{slug}-og.jpg"
-    if _try_siliconflow_ai_photo(spec, webp_path, og_path):
-        return webp_path, og_path
     tmp_png = OUT_DIR / f"{slug}.tmp.png"
 
     plt.rcParams.update({
@@ -141,7 +164,7 @@ def render_chart(spec: dict, slug: str) -> tuple[Path, Path]:
 
     with Image.open(tmp_png) as im:
         im_rgb = im.convert("RGB").resize((1200, 675), Image.Resampling.LANCZOS)
-        im_rgb.save(webp_path, format="WEBP", quality=88, method=6)
+        _save_responsive_webp(im_rgb, OUT_DIR, slug)
 
         # Build 1200x630 OG image with dark slate frame + chart preview
         og = Image.new("RGB", (1200, 630), (248, 250, 252))
@@ -206,7 +229,15 @@ def render_chart(spec: dict, slug: str) -> tuple[Path, Path]:
 def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--slug", help="Generate charts only for a single chart JSON slug")
+    parser.add_argument("--cover-slug", help="Generate SiliconFlow editorial macro cover photo for a slug")
+    parser.add_argument("--cover-subject", default="RF near-field probe over shielded PCB enclosure", help="Subject for cover photo")
     args = parser.parse_args()
+
+    if args.cover_slug:
+        res = generate_cover_photo(args.cover_subject, OUT_DIR, args.cover_slug)
+        if not res:
+            raise SystemExit("SiliconFlow cover generation failed across all tiers")
+        return
 
     DATA_DIR.mkdir(parents=True, exist_ok=True)
     files = [DATA_DIR / f"{args.slug}.json"] if args.slug else sorted(DATA_DIR.glob("*.json"))
@@ -219,7 +250,9 @@ def main() -> None:
             raise FileNotFoundError(f"Missing chart spec: {f}")
         spec = json.loads(f.read_text(encoding="utf-8"))
         w, o = render_chart(spec, f.stem)
-        print(f"Generated {w.name} and {o.name} | figcaption: {spec.get('figcaption', '')[:80]}")
+        w768 = OUT_DIR / f"{f.stem}-768w.webp"
+        total_kb = (w.stat().st_size + w768.stat().st_size) / 1024.0
+        print(f"Generated {w.name} + {w768.name} ({total_kb:.1f} KB) and {o.name} | figcaption: {spec.get('figcaption', '')[:60]}")
 
 
 if __name__ == "__main__":

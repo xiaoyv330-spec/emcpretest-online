@@ -22,6 +22,8 @@ CHARTS_DATA_DIR = ROOT / "data" / "charts"
 CHARTS_OUT_DIR = ROOT / "public" / "charts"
 
 SITE_DOMAIN = "emcpretest.online"
+SITE_TRACK = "track_static_emc_pretest"
+REGISTRY_PATH = ROOT / "data" / "shared_topics_registry.json"
 TABLE_WRAP_CLASS = "emc-data-wrap"
 SCROLL_HINT_CLASS = "emc-scroll-hint"
 URL_PREFIX = "/notes/"
@@ -76,6 +78,51 @@ def strip_markup(text: str) -> str:
     no_html = re.sub(r"<[^>]+>", " ", text)
     no_md = re.sub(r"[#*_`>|[\]()]", " ", no_html)
     return re.sub(r"\s+", " ", no_md).strip()
+
+
+STOP_TOKENS = {"the", "and", "for", "with", "from", "into", "that", "this", "over", "under", "near", "using", "based", "test", "guide", "notes", "data", "study", "part", "class", "level", "sheet", "metal", "shield", "emi", "shielding"}
+
+
+def _topic_tokens(text: str) -> set[str]:
+    return {w for w in re.findall(r"[a-z0-9]+", text.lower()) if len(w) >= 3 and w not in STOP_TOKENS}
+
+
+def find_semantic_siblings(topic: dict, topics_data: dict, top_k: int = 3) -> list[dict]:
+    """Match 2-4 high-relevance existing same-site articles for zero-orphan internal linking."""
+    target_toks = _topic_tokens(f"{topic.get('title', '')} {topic.get('target_standard', '')} {topic.get('core_parameters', '')}")
+    title_by_slug = {t["slug"]: t for t in topics_data.get("topics", []) if t.get("slug")}
+    scored: list[tuple[float, dict]] = []
+    for md_file in sorted(CONTENT_DIR.glob("*.md")):
+        slug = md_file.stem
+        if slug == topic.get("slug"):
+            continue
+        raw = md_file.read_text(encoding="utf-8")
+        meta_title = title_by_slug.get(slug, {}).get("title") or slug.replace("-", " ").title()
+        cand_toks = _topic_tokens(f"{meta_title} {raw[:600]}")
+        inter = len(target_toks & cand_toks)
+        union = max(1, len(target_toks | cand_toks))
+        scored.append((inter / union + 0.05 * inter, {"slug": slug, "title": meta_title}))
+    scored.sort(key=lambda x: x[0], reverse=True)
+    return [item for _, item in scored[:max(2, top_k)]]
+
+
+def check_cross_site_dedup(title: str) -> list[str]:
+    """Check read-only 6-site shared registry to avoid cross-site cannibalization (zero cross-links)."""
+    if not REGISTRY_PATH.exists():
+        return []
+    reg = json.loads(REGISTRY_PATH.read_text(encoding="utf-8"))
+    cand = _topic_tokens(title)
+    hits: list[str] = []
+    for entry in reg.get("entries", []):
+        if entry.get("track") == SITE_TRACK or entry.get("status") != "published":
+            continue
+        other = set(entry.get("tokens", []))
+        if cand and other:
+            inter = cand & other
+            jacc = len(inter) / max(1, len(cand | other))
+            if jacc >= 0.55 or len(inter) >= 5:
+                hits.append(f"Cross-site topic overlap ({jacc:.2f}, shared={sorted(inter)[:5]}) vs {entry.get('track')}:{entry.get('slug')}")
+    return hits
 
 
 def validate_quality_gate(payload: dict, whitelist_urls: set[str]) -> list[str]:
@@ -164,6 +211,23 @@ def validate_quality_gate(payload: dict, whitelist_urls: set[str]) -> list[str]:
     if question_h2s < 2:
         errors.append(f"Expected >= 2 question-style H2 headings ending in '?' (found {question_h2s})")
 
+    # Year hallucination guard (block framing 2025 as current/latest when >= 2026)
+    if dt.datetime.now(dt.timezone.utc).year >= 2026:
+        if re.search(r"\b(?:latest|current|upcoming|new|as of|in)\s+2025\b", combined_text, re.I):
+            errors.append("Year hallucination detected: framing 2025 as current/latest in >= 2026")
+
+    # Verify 2-4 valid same-site semantic internal links (no cross-site/broken internal links)
+    existing_slugs = {p.stem for p in CONTENT_DIR.glob("*.md")}
+    internal_hrefs = re.findall(rf'href="{re.escape(URL_PREFIX)}([a-z0-9-]+)/?"', body)
+    valid_internal = {s for s in internal_hrefs if s in existing_slugs}
+    for s in internal_hrefs:
+        if s not in existing_slugs:
+            errors.append(f"Broken intra-site internal link target: {URL_PREFIX}{s}/")
+    if existing_slugs and len(valid_internal) < min(2, len(existing_slugs)):
+        errors.append(f"Expected >= 2 verified same-site internal links (found {len(valid_internal)})")
+
+    errors.extend(check_cross_site_dedup(title))
+
     faqs = payload.get("faqs", [])
     if not (2 <= len(faqs) <= 5):
         errors.append(f"FAQ count {len(faqs)} outside 2-5 range")
@@ -202,7 +266,7 @@ def main() -> int:
         return 0
 
     topic = pending[0]
-    published_siblings = [t for t in topics_data["topics"] if t.get("status") == "published"][-6:]
+    published_siblings = find_semantic_siblings(topic, topics_data, top_k=4)
     template_id, template_desc = random.choice(TEMPLATES)
     faq_count = random.choice([2, 3, 4, 5])
     author_id = random.choice(AUTHORS)
@@ -279,6 +343,8 @@ DRAFT_JSON:
 
     slug = topic["slug"]
     now_dt = dt.datetime.now(dt.timezone.utc) - dt.timedelta(seconds=random.randint(17, 420))
+    if now_dt.hour == 0 and now_dt.minute == 0 and now_dt.second == 0:
+        now_dt = now_dt + dt.timedelta(minutes=7, seconds=23)
     now_iso = now_dt.strftime("%Y-%m-%dT%H:%M:%SZ")
     chart_spec = payload["chart_spec"]
     chart_spec["article_title"] = payload["title"]
@@ -295,13 +361,21 @@ DRAFT_JSON:
         text=True,
     )
     webp_file = CHARTS_OUT_DIR / f"{slug}.webp"
+    webp_768_file = CHARTS_OUT_DIR / f"{slug}-768w.webp"
     og_file = CHARTS_OUT_DIR / f"{slug}-og.jpg"
-    if res.returncode != 0 or not webp_file.exists() or not og_file.exists() or webp_file.stat().st_size < 5000:
-        print(f"Chart generation failed: {res.stderr}\n{res.stdout}", file=sys.stderr)
+    if (
+        res.returncode != 0
+        or not webp_file.exists()
+        or not webp_768_file.exists()
+        or not og_file.exists()
+        or webp_file.stat().st_size < 5000
+        or (webp_file.stat().st_size + webp_768_file.stat().st_size) > 150 * 1024
+    ):
+        print(f"Chart generation/size gate failed: {res.stderr}\n{res.stdout}", file=sys.stderr)
         chart_json_path.unlink(missing_ok=True)
         return 1
 
-    related_slugs = [s["slug"] for s in published_siblings[:2]]
+    related_slugs = [s["slug"] for s in published_siblings[:3]]
     frontmatter = {
         "title": payload["title"],
         "seoTitle": payload["seo_title"],
