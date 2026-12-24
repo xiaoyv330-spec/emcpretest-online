@@ -96,7 +96,7 @@ citations:
 </div>
 <p class="emc-scroll-hint" data-nosnippet>Scroll laterally for full orientation columns.</p>
 
-## Choosing H-Loop Azimuth Along Shield Perimeter Seams
+## How Does H-Loop Azimuth Reveal True Shield Perimeter Seam Leaks?
 
 ### Aligning the Loop Window Perpendicular to Flux Rings
 
@@ -119,7 +119,7 @@ Bare braided probe jumpers turn into receiving antennas above 100 MHz whenever h
 
 Install three cascaded clamp-on ferrite sleeves rated for VHF/UHF impedance directly behind the probe SMA barrel. Adding a compact 10 dB inline coaxial attenuator at the spectrum analyzer port further stabilizes impedance matching and keeps sensitive front-end mixers linear during <a href="/notes/cispr-25-class-5-near-field-probe-buck-converter/">buck converter pre-compliance scans</a>.
 
-## Separating Floating Cover E-Field Coupling From Seam Leaks
+## How Do Engineers Separate Floating Cover E-Field Coupling From Seam Leaks?
 
 ### Testing Unbonded Two-Piece Lids and Tall Inductors
 
