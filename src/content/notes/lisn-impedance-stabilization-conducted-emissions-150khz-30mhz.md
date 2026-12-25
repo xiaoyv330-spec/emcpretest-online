@@ -149,3 +149,4 @@ For 240 VAC 50 Hz mains, keeping total Y-capacitance per line at or below 2.2 nF
 
 High-frequency common-mode noise lingering at 20 MHz to 30 MHz on a LISN plot almost always predicts radiated emission failures between 30 MHz and 80 MHz in the 3 m chamber. Fixing the 15 MHz CM hump on the LISN bench eliminates the power-cord antenna excitation before radiated chamber testing begins.
 
+If common-mode current at 20–30 MHz predicts radiated harness peaks above 30 MHz, correlate your LISN sweep directly with our <a href="/notes/fcc-part-15b-radiated-emissions-30-to-230-mhz-clock-harmonics/">FCC Part 15B radiated emissions protocol</a> and <a href="/notes/skin-depth-shielding-enclosure-seam-aperture-attenuation-limits/">shield seam skin-depth limits</a>.

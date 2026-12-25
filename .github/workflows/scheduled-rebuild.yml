@@ -1,9 +1,10 @@
-name: Scheduled Release Rebuild (16:00 CST)
+name: Scheduled Release Rebuild (Staggered UTC)
 
 on:
   schedule:
-    # Daily at 08:00 UTC (16:00 Asia/Shanghai) so date-gated articles build cleanly on release date
-    - cron: "0 8 * * *"
+    # Staggered UTC triggers aligned to release cadence (Sat 11:18 & 16:47, Tue/Thu 16:47)
+    - cron: "18 11 * * 6"
+    - cron: "47 16 * * 2,4,6"
   workflow_dispatch:
 
 permissions:

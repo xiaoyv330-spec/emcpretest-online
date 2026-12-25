@@ -1,6 +1,9 @@
 import type { CollectionEntry } from 'astro:content';
 
 export function isPublishedNote(entry: CollectionEntry<'notes'>, now = new Date()): boolean {
+  if (process.env.PREVIEW_FUTURE === '1') {
+    return true;
+  }
   return entry.data.pubDate.valueOf() <= now.valueOf();
 }
 

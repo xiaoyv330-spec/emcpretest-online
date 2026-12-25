@@ -2,8 +2,8 @@
 title: "One-Piece vs. Frame-and-Cover Shield Attenuation in Near-Field Scans"
 seoTitle: "1-Piece vs 2-Piece Shield Seam Scans | EMC Pretest"
 description: "Compare 1 to 6 GHz near-field H-loop seam leakage between soldered one-piece deep-drawn cans and snap-fit two-piece EMI shields."
-pubDate: 2027-01-01T08:00:00Z
-updatedDate: 2027-01-01T08:00:00Z
+pubDate: 2027-01-02T11:43:00Z
+updatedDate: 2027-01-02T11:43:00Z
 authorId: "shielding-physics-desk"
 category: "Enclosure Shielding"
 standardRef: "IEEE Std 299 / CISPR 25"

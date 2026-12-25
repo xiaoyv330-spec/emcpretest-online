@@ -1,0 +1,18 @@
+{
+  "chart_type": "line",
+  "chart_title": "Two-Probe Near-Field Delta Insertion Loss (30 MHz to 3 GHz, 12 mm Loops)",
+  "article_title": "Two-Probe Near-Field Shielding Effectiveness Bench Fixture",
+  "standard_ref": "IEEE Std 299.1-2013",
+  "og_metric": "52.4 dB Delta @ 900 MHz",
+  "x_label": "Frequency (MHz)",
+  "y_label": "Relative Isolation / SE (dB)",
+  "x_log": true,
+  "x_values": [30, 50, 100, 250, 500, 900, 1500, 2400, 3000],
+  "threshold": {"value": 35.0, "label": "Minimum Target Insertion Loss (35 dB)"},
+  "series": [
+    {"name": "System Dynamic Range Ceiling (S21 Open-Fixture Baseline)", "values": [76.0, 74.5, 72.0, 69.5, 67.0, 65.2, 62.0, 57.5, 54.0], "dashed": true},
+    {"name": "Soldered One-Piece 0.20 mm C7521 Cover", "values": [41.5, 44.0, 48.2, 51.8, 53.0, 52.4, 48.1, 41.2, 37.8]},
+    {"name": "Two-Piece Snap Lid (8 mm Dimple Pitch)", "values": [38.2, 40.1, 43.0, 45.1, 42.6, 36.4, 28.5, 19.2, 14.8]}
+  ],
+  "figcaption": "Two-probe S21 transmission attenuation comparing a continuous-soldered 0.20 mm C7521 cover against a snap-fit lid with 8 mm dimple detents, bounded by system coaxial leakage floor."
+}

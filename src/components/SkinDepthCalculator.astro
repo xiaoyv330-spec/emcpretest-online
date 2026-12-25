@@ -11,75 +11,110 @@ const { compact = false } = Astro.props;
   data-nosnippet
 >
   {compact ? (
-    <div class="emc-calc-head-row">
-      <strong class="emc-calc-kicker">Skin Depth &amp; Slot Quick-Check</strong>
-      <a href="/calculator/" class="emc-calc-expand-link">Full Calculator &rarr;</a>
-    </div>
+    <>
+      <div class="emc-calc-head-row">
+        <strong class="emc-calc-kicker">Skin Depth &amp; Slot Quick-Check</strong>
+        <a href="/calculator/" class="emc-calc-expand-link">Full Calculator &rarr;</a>
+      </div>
+
+      <div class="emc-calc-grid emc-calc-grid-compact">
+        <div class="emc-field">
+          <label for="emc-freq-mhz">Frequency (MHz)</label>
+          <input id="emc-freq-mhz" type="number" min="0.01" max="40000" step="any" value="100" />
+        </div>
+        <div class="emc-field">
+          <label for="emc-material">Shield Material</label>
+          <select id="emc-material">
+            <option value="copper">Copper C1100 (100% IACS)</option>
+            <option value="aluminum">Aluminum 6061/5052 (43% IACS)</option>
+            <option value="brass">Brass C2680 (28% IACS)</option>
+            <option value="c7521">Nickel Silver C7521 (6.2% IACS)</option>
+            <option value="sus304">Stainless Steel 304 (2.4% IACS)</option>
+            <option value="spcc">Carbon Steel SPCC (12% IACS)</option>
+          </select>
+        </div>
+        <div class="emc-field" style="grid-column: 1 / -1;">
+          <label for="emc-slot-mm">Max Seam / Slot Length (mm)</label>
+          <input id="emc-slot-mm" type="number" min="0.5" max="500" step="0.5" value="12" />
+        </div>
+      </div>
+
+      <div class="emc-kpi-grid emc-kpi-grid-compact" aria-live="polite">
+        <div class="emc-kpi-box">
+          <span class="emc-kpi-label">Skin Depth (&delta;)</span>
+          <span class="emc-kpi-val" id="emc-out-skin">--</span>
+        </div>
+        <div class="emc-kpi-box">
+          <span class="emc-kpi-label">Slot Aperture Ceiling</span>
+          <span class="emc-kpi-val" id="emc-out-slot">--</span>
+        </div>
+      </div>
+    </>
   ) : (
     <>
       <h2 style="margin-top:0;">Skin Depth &amp; Near-Field Attenuation Calculator</h2>
       <p>Compute conductor skin depth, frequency-adjusted permeability absorption, wave-impedance transition distance, and seam aperture cutoff frequency.</p>
+
+      <div class="emc-calc-grid">
+        <div class="emc-field">
+          <label for="emc-freq-mhz">Frequency (MHz)</label>
+          <input id="emc-freq-mhz" type="number" min="0.01" max="40000" step="any" value="100" />
+        </div>
+        <div class="emc-field">
+          <label for="emc-material">Shield Material</label>
+          <select id="emc-material">
+            <option value="copper">Copper C1100 (100% IACS)</option>
+            <option value="aluminum">Aluminum 6061/5052 (43% IACS)</option>
+            <option value="brass">Brass C2680 (28% IACS)</option>
+            <option value="c7521">Nickel Silver C7521 (6.2% IACS)</option>
+            <option value="sus304">Stainless Steel 304 (2.4% IACS)</option>
+            <option value="spcc">Carbon Steel SPCC (12% IACS)</option>
+          </select>
+        </div>
+        <div class="emc-field">
+          <label for="emc-thick-mm">Wall Thickness (mm)</label>
+          <input id="emc-thick-mm" type="number" min="0.01" max="20" step="0.01" value="0.25" />
+        </div>
+        <div class="emc-field">
+          <label for="emc-slot-mm">Max Seam / Slot Length (mm)</label>
+          <input id="emc-slot-mm" type="number" min="0.5" max="500" step="0.5" value="12" />
+        </div>
+        <div class="emc-field">
+          <label for="emc-dist-mm">Source-to-Shield Distance (mm)</label>
+          <input id="emc-dist-mm" type="number" min="1" max="5000" step="1" value="15" />
+        </div>
+      </div>
+
+      <div class="emc-kpi-grid" aria-live="polite">
+        <div class="emc-kpi-box">
+          <span class="emc-kpi-label">Skin Depth (&delta;)</span>
+          <span class="emc-kpi-val" id="emc-out-skin">--</span>
+        </div>
+        <div class="emc-kpi-box">
+          <span class="emc-kpi-label">Solid-Wall Absorption (A)</span>
+          <span class="emc-kpi-val" id="emc-out-abs">--</span>
+        </div>
+        <div class="emc-kpi-box">
+          <span class="emc-kpi-label">Reflection Loss (R)</span>
+          <span class="emc-kpi-val" id="emc-out-ref">--</span>
+        </div>
+        <div class="emc-kpi-box">
+          <span class="emc-kpi-label">Slot Aperture Ceiling</span>
+          <span class="emc-kpi-val" id="emc-out-slot">--</span>
+        </div>
+        <div class="emc-kpi-box">
+          <span class="emc-kpi-label">Near/Far Crossover (&lambda;/2&pi;)</span>
+          <span class="emc-kpi-val" id="emc-out-boundary">--</span>
+        </div>
+        <div class="emc-kpi-box">
+          <span class="emc-kpi-label">Field Regime</span>
+          <span class="emc-kpi-val" id="emc-out-regime" style="font-size:0.92rem;">--</span>
+        </div>
+      </div>
+
+      <p style="margin:0.85rem 0 0.25rem;font-size:0.84rem;"><strong>Recommended Probe:</strong> <span id="emc-out-probe">--</span></p>
+      <p style="margin:0;font-size:0.78rem;color:#475569;">*Solid-sheet values capped at 120 dB; practical board shielding is limited by seams and apertures.</p>
     </>
   )}
-
-  <div class={compact ? 'emc-calc-grid emc-calc-grid-compact' : 'emc-calc-grid'}>
-    <div class="emc-field">
-      <label for="emc-freq-mhz">Frequency (MHz)</label>
-      <input id="emc-freq-mhz" type="number" min="0.01" max="40000" step="any" value="100" />
-    </div>
-    <div class="emc-field">
-      <label for="emc-material">Shield Material</label>
-      <select id="emc-material">
-        <option value="copper">Copper C1100 (100% IACS)</option>
-        <option value="aluminum">Aluminum 6061/5052 (43% IACS)</option>
-        <option value="brass">Brass C2680 (28% IACS)</option>
-        <option value="c7521">Nickel Silver C7521 (6.2% IACS)</option>
-        <option value="sus304">Stainless Steel 304 (2.4% IACS)</option>
-        <option value="spcc">Carbon Steel SPCC (12% IACS)</option>
-      </select>
-    </div>
-    <div class="emc-field">
-      <label for="emc-thick-mm">Wall Thickness (mm)</label>
-      <input id="emc-thick-mm" type="number" min="0.01" max="20" step="0.01" value="0.25" />
-    </div>
-    <div class="emc-field">
-      <label for="emc-slot-mm">Max Seam / Slot Length (mm)</label>
-      <input id="emc-slot-mm" type="number" min="0.5" max="500" step="0.5" value="12" />
-    </div>
-    <div class="emc-field">
-      <label for="emc-dist-mm">Source-to-Shield Distance (mm)</label>
-      <input id="emc-dist-mm" type="number" min="1" max="5000" step="1" value="15" />
-    </div>
-  </div>
-
-  <div class={compact ? 'emc-kpi-grid emc-kpi-grid-compact' : 'emc-kpi-grid'} aria-live="polite">
-    <div class="emc-kpi-box">
-      <span class="emc-kpi-label">Skin Depth (&delta;)</span>
-      <span class="emc-kpi-val" id="emc-out-skin">--</span>
-    </div>
-    <div class="emc-kpi-box">
-      <span class="emc-kpi-label">Solid-Wall Absorption (A)</span>
-      <span class="emc-kpi-val" id="emc-out-abs">--</span>
-    </div>
-    <div class="emc-kpi-box">
-      <span class="emc-kpi-label">Reflection Loss (R)</span>
-      <span class="emc-kpi-val" id="emc-out-ref">--</span>
-    </div>
-    <div class="emc-kpi-box">
-      <span class="emc-kpi-label">Slot Aperture Ceiling</span>
-      <span class="emc-kpi-val" id="emc-out-slot">--</span>
-    </div>
-    <div class="emc-kpi-box">
-      <span class="emc-kpi-label">Near/Far Crossover (&lambda;/2&pi;)</span>
-      <span class="emc-kpi-val" id="emc-out-boundary">--</span>
-    </div>
-    <div class="emc-kpi-box">
-      <span class="emc-kpi-label">Field Regime</span>
-      <span class="emc-kpi-val" id="emc-out-regime" style="font-size:0.92rem;">--</span>
-    </div>
-  </div>
-
-  <p style="margin:0.85rem 0 0.25rem;font-size:0.84rem;"><strong>Recommended Probe:</strong> <span id="emc-out-probe">--</span></p>
-  <p style="margin:0;font-size:0.78rem;color:#475569;">*Solid-sheet values capped at 120 dB; practical board shielding is limited by seams and apertures.</p>
-  <script src="/js/emc-calc.js?v=20261224d" defer></script>
+  <script src="/js/emc-calc.js?v=20261225a" defer></script>
 </section>

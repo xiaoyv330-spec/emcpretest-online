@@ -20,15 +20,15 @@
     const thickInput = document.getElementById('emc-thick-mm');
     const slotInput = document.getElementById('emc-slot-mm');
     const distInput = document.getElementById('emc-dist-mm');
-    if (!freqInput || !matSelect || !thickInput || !slotInput || !distInput) return;
+    if (!freqInput || !matSelect || !slotInput) return;
 
     const fMHz = clampNum(freqInput.value, 100, 0.01, 40000);
     const fHz = fMHz * 1e6;
     const mat = MATERIALS[matSelect.value] || MATERIALS.copper;
-    const tMm = clampNum(thickInput.value, 0.25, 0.01, 20);
+    const tMm = thickInput ? clampNum(thickInput.value, 0.25, 0.01, 20) : 0.25;
     const tMeters = tMm * 1e-3;
     const slotMm = clampNum(slotInput.value, 12, 0.2, 1000);
-    const distMm = clampNum(distInput.value, 15, 1, 10000);
+    const distMm = distInput ? clampNum(distInput.value, 15, 1, 10000) : 15;
 
     const mu0 = 4 * Math.PI * 1e-7;
     const c = 2.99792458e8;

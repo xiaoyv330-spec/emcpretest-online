@@ -3,7 +3,7 @@ title: "Near-Field H & E Probe Orientation at EMI Shield Can Seams"
 seoTitle: "Near-Field Probe Loop Orientation Guide | EMC Pretest"
 description: "Pinpoint EMI shield can seam leaks with H-field and E-field near-field probe angles, ferrite cable chokes, and repeatability controls."
 pubDate: 2026-12-24T08:00:00Z
-updatedDate: 2026-12-24T08:00:00Z
+updatedDate: 2026-12-25T09:24:00Z
 authorId: "rf-bench-desk"
 category: "Near-Field Diagnostics"
 standardRef: "CISPR 25 / IEC 61967-6"
@@ -42,6 +42,14 @@ citations:
     title: "FCC Part 15 Subpart B Unintentional Radiators"
     publisher: "eCFR"
     url: "https://www.ecfr.gov/current/title-47/chapter-I/subchapter-A/part-15"
+  - code: "R&S Probe Selection"
+    title: "How to Choose a Near Field Probe — Loop Bandwidth and Coupling Geometry"
+    publisher: "Rohde & Schwarz"
+    url: "https://www.rohde-schwarz.com/us/products/test-and-measurement/essentials-test-equipment/rs-essentials-digital-oscilloscopes/how-to-choose-a-near-field-probe_256877.html"
+  - code: "Interference Tech Loop Diagnostics"
+    title: "What You See With Near-Field Probes — Spatial Resolution vs Magnetic Flux Alignment"
+    publisher: "Interference Technology"
+    url: "https://interferencetechnology.com/what-you-see-with-near-field-probes/"
 ---
 
 <p>Swiping an uncalibrated loop randomly over a stamped metal shield creates false peaks that waste hours before accredited chamber time. Because magnetic flux drops roughly as distance cubed near discrete PCB loops, angular drift and height tremor swing spectrum traces more than the actual seam defect.</p>
@@ -102,7 +110,7 @@ citations:
 
 Currents flowing along a PCB perimeter rail generate concentric magnetic rings wrapping radially around the metal edge. Whenever an aperture or missing ground via forces current to detour upward across a shield corner slot, localized flux leaks outward perpendicularly across the gap.
 
-Rotate your small 5 mm loop slowly while hovering 2 mm above the perimeter corner until the spectrum peak reaches a sharp null, then turn exactly 90 degrees. That orthogonal direction maximizes flux linkage across the defect axis without confusing broad plane currents.
+Rotate your small 5 mm loop slowly while hovering 2 mm above the perimeter corner until the spectrum peak reaches a sharp null, then turn exactly 90 degrees. As detailed in <a href="https://interferencetechnology.com/what-you-see-with-near-field-probes/" rel="noopener noreferrer">near-field magnetic loop diagnostics</a>, that orthogonal direction maximizes flux linkage across the defect axis without confusing broad plane currents. Match loop diameter and shielded tip geometry carefully using <a href="https://www.rohde-schwarz.com/us/products/test-and-measurement/essentials-test-equipment/rs-essentials-digital-oscilloscopes/how-to-choose-a-near-field-probe_256877.html" rel="noopener noreferrer">Rohde &amp; Schwarz near-field probe selection criteria</a> before swapping tips mid-sweep.
 
 ### Checking Two-Piece Snap-Lid Contact Spacing
 
@@ -119,6 +127,18 @@ Bare braided probe jumpers turn into receiving antennas above 100 MHz whenever h
 
 Install three cascaded clamp-on ferrite sleeves rated for VHF/UHF impedance directly behind the probe SMA barrel. Adding a compact 10 dB inline coaxial attenuator at the spectrum analyzer port further stabilizes impedance matching and keeps sensitive front-end mixers linear during <a href="/notes/cispr-25-class-5-near-field-probe-buck-converter/">buck converter pre-compliance scans</a>.
 
+<div class="yt-lite-card" data-yt-id="oWERNOmtdbk" data-yt-title="Understanding Near Field Probes (Rohde &amp; Schwarz Bench Lab)">
+  <div class="yt-lite-thumb">
+    <img src="https://i.ytimg.com/vi/oWERNOmtdbk/hqdefault.jpg" alt="Video preview: Understanding Near Field Probes by Rohde &amp; Schwarz" width="480" height="360" loading="lazy" decoding="async" />
+    <button type="button" class="yt-lite-play" aria-label="Load video: Understanding Near Field Probes">&#9654; Load Lab Video</button>
+  </div>
+  <div class="yt-lite-meta">
+    <span class="yt-lite-kicker">Bench Video Reference &middot; Rohde &amp; Schwarz</span>
+    <strong>Understanding Near Field Probes: H-Field Loop Orientation &amp; Standoff Control</strong>
+    <small>Click to load privacy-enhanced youtube-nocookie.com player (no autoplay pre-fetch)</small>
+  </div>
+</div>
+
 ## How Do Engineers Separate Floating Cover E-Field Coupling From Seam Leaks?
 
 ### Testing Unbonded Two-Piece Lids and Tall Inductors
@@ -132,3 +152,5 @@ Hold a shielded monopole E-field stub vertically above the shield lid center bef
 1. **Lock mechanical Z-height with non-conductive tape or foam bumpers:** Tape a 2.0 mm Kapton standoff collar around the plastic loop shroud so every pre-fix and post-fix trace stays at identical radial distance.
 2. **Capture a bare-board unshielded reference sweep at max-hold:** Log peak frequencies with RBW set near 100 kHz under <a href="https://webstore.iec.ch/publication/5976" rel="noopener noreferrer">CISPR 25</a> band spans before soldering the frame or pressing the cover.
 3. **Subtract residual noise floor before estimating shield dB delta:** Never claim 30 dB enclosure shielding where post-shield readings hit analyzer thermal noise floor; insert a 20 dB low-noise preamplifier or test higher-level continuous-wave excitation instead.
+
+For transient high-frequency return currents coupled through split chassis seams, pair magnetic sniffer scans with our <a href="/notes/iec-61000-4-2-esd-ground-return-path-pcb-latchup-mitigation/">IEC 61000-4-2 ESD ground return analysis</a>.

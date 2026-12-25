@@ -36,7 +36,7 @@ export const SITE_META = {
   logoUrl: 'https://emcpretest.online/icon-512.png',
   tagline: 'Independent bench notes on RF pre-compliance, CISPR 25 harness emissions, FCC Part 15B limits, and near-field troubleshooting.',
   corePagesLastmod: {
-    '/': '2026-12-24T04:01:18Z',
+    '/': '2026-12-25T09:48:00Z',
     '/calculator/': '2026-12-24T04:03:42Z',
     '/about/': '2026-12-24T04:05:11Z',
     '/privacy-policy/': '2026-12-24T04:06:29Z',

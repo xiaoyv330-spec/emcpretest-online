@@ -157,3 +157,4 @@ Verify self-resonant frequency of the parallel decoupling pair because 100 nF an
 
 Record exact resolution bandwidth, video bandwidth, preamp state, and cable routing photos alongside every bench sweep. Treat 6 dB below the 40.0 dBuV/m and 43.5 dBuV/m Class B thresholds as your practical green-light gate before booking an accredited open-area or 3 m chamber slot.
 
+Before diagnosing clock harmonics above 30 MHz in a semi-anechoic room, use the <a href="/near-field-probe-loop-orientation-guide/">near-field probe loop orientation guide</a> alongside conducted checks in our <a href="/notes/lisn-impedance-stabilization-conducted-emissions-150khz-30mhz/">LISN conducted emissions guide</a> to separate enclosure radiation from power-cable common-mode drive.

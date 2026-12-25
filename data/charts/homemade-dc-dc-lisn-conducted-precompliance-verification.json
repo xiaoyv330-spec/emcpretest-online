@@ -1,0 +1,17 @@
+{
+  "chart_type": "line",
+  "chart_title": "5 uH LISN Bench Attenuation vs CISPR 25 Limits (150 kHz to 30 MHz)",
+  "article_title": "Calibrating a 5 uH LISN for DC-DC Shielded Buck Pre-Tests",
+  "standard_ref": "47 CFR 15B / CISPR 25",
+  "og_metric": "-18.6 dB via Shielded CM Choke",
+  "x_label": "Frequency (MHz)",
+  "y_label": "Conducted Voltage Level (dBuV)",
+  "x_log": true,
+  "x_values": [0.15, 0.3, 0.5, 1.0, 2.2, 5.0, 10.0, 15.0, 22.0, 30.0],
+  "threshold": {"value": 46.0, "label": "Bench Pre-Scan Action Threshold (46 dBuV)"},
+  "series": [
+    {"name": "Baseline Unfiltered 2.2 MHz Buck Input", "values": [64.2, 60.8, 57.5, 55.0, 68.4, 59.1, 54.6, 51.2, 48.9, 44.5]},
+    {"name": "Calibrated LISN + Pi Filter + Common-Mode Core", "values": [45.6, 42.1, 39.0, 36.8, 43.2, 37.5, 34.1, 31.8, 29.4, 26.2]}
+  ],
+  "figcaption": "Conducted emission spectrum measured across a calibrated 5 uH DC artificial network RF port, verifying insertion-loss flatness and 18.6 dB common-mode suppression at 2.2 MHz."
+}

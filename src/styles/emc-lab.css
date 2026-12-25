@@ -637,6 +637,8 @@ a:hover { color: var(--emc-accent-dark); }
   min-height: 44px;
   font-size: 0.84rem;
   font-weight: 600;
+  white-space: nowrap;
+  flex-shrink: 0;
 }
 
 .emc-calc-grid {
@@ -765,4 +767,87 @@ a:hover { color: var(--emc-accent-dark); }
   border-radius: 5px;
   font-family: var(--emc-sans);
   font-size: 0.9375rem;
+}
+
+/* Lightweight click-to-load YouTube engineering video card (zero initial iframe overhead) */
+.yt-lite-card {
+  margin: 1.5rem 0;
+  border: 1px solid var(--emc-border);
+  border-radius: 8px;
+  background: var(--emc-surface);
+  overflow: hidden;
+}
+
+.yt-lite-thumb,
+.yt-lite-frame {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  background: #0f172a;
+}
+
+.yt-lite-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  opacity: 0.9;
+}
+
+.yt-lite-frame iframe {
+  width: 100%;
+  height: 100%;
+  border: 0;
+  display: block;
+}
+
+.yt-lite-play {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 48px;
+  padding: 0.7rem 1.35rem;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  border-radius: 999px;
+  background: rgba(15, 23, 42, 0.9);
+  color: #ffffff;
+  font-family: var(--emc-mono);
+  font-size: 0.875rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.yt-lite-play:hover {
+  background: var(--emc-accent);
+  border-color: #ffffff;
+}
+
+.yt-lite-meta {
+  padding: 0.85rem 1.05rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.yt-lite-kicker {
+  font-family: var(--emc-mono);
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--emc-accent-dark);
+  font-weight: 700;
+}
+
+.yt-lite-meta strong {
+  font-size: 0.98rem;
+  color: var(--emc-ink);
+}
+
+.yt-lite-meta small {
+  font-size: 0.8rem;
+  color: var(--emc-ink-muted);
 }

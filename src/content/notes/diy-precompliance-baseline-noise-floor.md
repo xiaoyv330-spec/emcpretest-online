@@ -2,8 +2,8 @@
 title: "Pre-Compliance Baseline Noise Floor & Repeatability Checklist"
 seoTitle: "Pre-Compliance Noise Floor & Repeatability | EMC Pretest"
 description: "Isolate ambient bench noise, RBW/VBW settings, ground-plane bonding, and probe repeatability before logging CISPR 25 or FCC 15B sweeps."
-pubDate: 2026-12-28T08:00:00Z
-updatedDate: 2026-12-28T08:00:00Z
+pubDate: 2026-12-26T09:17:00Z
+updatedDate: 2026-12-26T09:17:00Z
 authorId: "conducted-emc-desk"
 category: "Bench Pre-Compliance"
 standardRef: "CISPR 25 / ANSI C63.4"

@@ -3,7 +3,7 @@ title: "CISPR 25 Class 5 Near-Field Probe Buck Converter Troubleshooting"
 seoTitle: "CISPR 25 Class 5 Near-Field Buck Converter Diagnostics"
 description: "Bench workflow using 5 mm H-field probes to isolate 2.2 MHz buck converter switch-node ringing and meet CISPR 25 Class 5 FM-band emission limits."
 pubDate: 2026-12-24T00:11:24Z
-updatedDate: 2026-12-24T03:41:15Z
+updatedDate: 2026-12-25T09:12:00Z
 authorId: "rf-bench-desk"
 category: "Automotive EMC"
 standardRef: "SAE J1113-1 / SAE J551-2"
@@ -31,6 +31,14 @@ citations:
     title: "SAE J551-2 — Test Limits and Methods of Measurement of Radio Disturbance"
     publisher: "SAE International"
     url: "https://www.sae.org/standards/content/j551_2_202205/"
+  - code: "R&S EMI Precompliance"
+    title: "EMI Precompliance Testing — Oscilloscope and Spectrum Bench Correlation"
+    publisher: "Rohde & Schwarz"
+    url: "https://www.rohde-schwarz.com/us/solutions/electronics-testing/emc-testing/emi-precompliance-testing/emi-precompliance_253443.html"
+  - code: "Interference Tech Step-by-Step EMI"
+    title: "EMI Troubleshooting Step-by-Step — Near-Field Hot Loop Isolation"
+    publisher: "Interference Technology"
+    url: "https://interferencetechnology.com/emi-troubleshooting-step-step/"
 ---
 ## Why Automotive Buck Regulators Fail FM-Band Limits
 
@@ -38,7 +46,7 @@ Automotive DC-DC converters feeding infotainment and ADAS modules frequently pas
 
 Although fundamental switching occurs at 2.2 MHz, parasitic loop inductance between the input ceramic capacitor and high-side MOSFET drain rings during every turn-on transition. That high-frequency burst couples magnetically into adjacent connectors and radiates from the 1.5 m vehicle wire harness.
 
-Chamber time in an Absorber-Lined Shielded Enclosure costs thousands of dollars per day. Running repeatable 5 mm near-field H-probe scans on an engineering bench lets hardware teams isolate hot loops in twenty minutes before booking formal qualification runs.
+Chamber time in an Absorber-Lined Shielded Enclosure costs thousands of dollars per day. Following a repeatable <a href="https://www.rohde-schwarz.com/us/solutions/electronics-testing/emc-testing/emi-precompliance-testing/emi-precompliance_253443.html" rel="noopener noreferrer">EMI precompliance bench scan workflow</a> paired with <a href="https://interferencetechnology.com/emi-troubleshooting-step-step/" rel="noopener noreferrer">systematic near-field EMI isolation diagnostics</a> lets hardware teams localize hot loops in twenty minutes before booking formal qualification runs.
 
 ## Repeatable Near-Field Probe Bench Setup
 
@@ -137,3 +145,4 @@ Never rely solely on nominal datasheet capacitance when budgeting 2.2 MHz buck i
 
 Verify actual DC-bias curves at 12 V and 16 V before schematic freeze, and place two parallel 1206 X7R bulk capacitors alongside the tiny 0402 100 nF high-frequency shunt. Balanced dual-package decoupling lowers loop impedance across both fundamental and 88 MHz ringing bands simultaneously.
 
+For precise H-field loop alignment orthogonal to high-dv/dt switch nodes, apply our <a href="/near-field-probe-loop-orientation-guide/">near-field probe loop orientation guide</a> alongside orthogonal trace sweeps.
