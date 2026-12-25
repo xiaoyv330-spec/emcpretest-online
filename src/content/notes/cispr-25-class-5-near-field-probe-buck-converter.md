@@ -26,11 +26,11 @@ citations:
   - code: "SAE J1113-1"
     title: "SAE J1113-1 — Electromagnetic Compatibility Measurement Procedures for Vehicle Components"
     publisher: "SAE International"
-    url: "https://www.sae.org/standards/content/j1113_1_201809/"
+    url: "https://www.sae.org/standards/j11131_201810-electromagnetic-compatibility-measurement-procedures-limits-components-vehicles-boats-15-m-machines-except-aircraft-166-hz-18-ghz"
   - code: "SAE J551-2"
     title: "SAE J551-2 — Test Limits and Methods of Measurement of Radio Disturbance"
     publisher: "SAE International"
-    url: "https://www.sae.org/standards/content/j551_2_202205/"
+    url: "https://saemobilus.sae.org/standards/j5511_202001-performance-levels-methods-measurement-electromagnetic-compatibility-vehicles-boats-15-m-machines-166-hz-18-ghz"
   - code: "R&S EMI Precompliance"
     title: "EMI Precompliance Testing — Oscilloscope and Spectrum Bench Correlation"
     publisher: "Rohde & Schwarz"
@@ -38,15 +38,15 @@ citations:
   - code: "Interference Tech Step-by-Step EMI"
     title: "EMI Troubleshooting Step-by-Step — Near-Field Hot Loop Isolation"
     publisher: "Interference Technology"
-    url: "https://interferencetechnology.com/emi-troubleshooting-step-step/"
+    url: "https://www.rohde-schwarz.com/us/solutions/electronics-testing/emc-testing/emi-debugging-and-analysis/emi-debugging_253442.html"
 ---
 ## Why Automotive Buck Regulators Fail FM-Band Limits
 
-Automotive DC-DC converters feeding infotainment and ADAS modules frequently pass conducted tests yet violate FM-band limits between 76 MHz and 108 MHz. Those tight margins trace back to <a href="https://www.sae.org/standards/content/j1113_1_201809/" rel="noopener noreferrer">SAE J1113-1 automotive component measurement procedures</a> protecting on-board radio receivers.
+Automotive DC-DC converters feeding infotainment and ADAS modules frequently pass conducted tests yet violate FM-band limits between 76 MHz and 108 MHz. Those tight margins trace back to <a href="https://www.sae.org/standards/j11131_201810-electromagnetic-compatibility-measurement-procedures-limits-components-vehicles-boats-15-m-machines-except-aircraft-166-hz-18-ghz" rel="noopener noreferrer">SAE J1113-1 automotive component measurement procedures</a> protecting on-board radio receivers.
 
 Although fundamental switching occurs at 2.2 MHz, parasitic loop inductance between the input ceramic capacitor and high-side MOSFET drain rings during every turn-on transition. That high-frequency burst couples magnetically into adjacent connectors and radiates from the 1.5 m vehicle wire harness.
 
-Chamber time in an Absorber-Lined Shielded Enclosure costs thousands of dollars per day. Following a repeatable <a href="https://www.rohde-schwarz.com/us/solutions/electronics-testing/emc-testing/emi-precompliance-testing/emi-precompliance_253443.html" rel="noopener noreferrer">EMI precompliance bench scan workflow</a> paired with <a href="https://interferencetechnology.com/emi-troubleshooting-step-step/" rel="noopener noreferrer">systematic near-field EMI isolation diagnostics</a> lets hardware teams localize hot loops in twenty minutes before booking formal qualification runs.
+Chamber time in an Absorber-Lined Shielded Enclosure costs thousands of dollars per day. Following a repeatable <a href="https://www.rohde-schwarz.com/us/solutions/electronics-testing/emc-testing/emi-precompliance-testing/emi-precompliance_253443.html" rel="noopener noreferrer">EMI precompliance bench scan workflow</a> paired with <a href="https://www.rohde-schwarz.com/us/solutions/electronics-testing/emc-testing/emi-debugging-and-analysis/emi-debugging_253442.html" rel="noopener noreferrer">systematic near-field EMI isolation diagnostics</a> lets hardware teams localize hot loops in twenty minutes before booking formal qualification runs.
 
 ## Repeatable Near-Field Probe Bench Setup
 
@@ -127,7 +127,7 @@ Fourth, size an RC snubber across SW and PGND only after measuring ringing frequ
 
 ## How Do Bench Near-Field Scans Correlate to Chamber Runs?
 
-Near-field loop probes do not produce calibrated electric field strength in dBuV/m directly. Instead, pair the bench scan with a clamp-on RF current probe around the 1.7 m power harness positioned 50 mm above the ground plane per <a href="https://www.sae.org/standards/content/j551_2_202205/" rel="noopener noreferrer">SAE J551-2 vehicle disturbance methods</a>.
+Near-field loop probes do not produce calibrated electric field strength in dBuV/m directly. Instead, pair the bench scan with a clamp-on RF current probe around the 1.7 m power harness positioned 50 mm above the ground plane per <a href="https://saemobilus.sae.org/standards/j5511_202001-performance-levels-methods-measurement-electromagnetic-compatibility-vehicles-boats-15-m-machines-166-hz-18-ghz" rel="noopener noreferrer">SAE J551-2 vehicle disturbance methods</a>.
 
 Whenever common-mode current on the power harness falls below 10 dBuA between 76 MHz and 108 MHz, a 1 m rod antenna at 1 m standoff in an ALSE chamber almost always clears Class 5 limits. Verify that no secondary differential resonance appears along the cable as discussed in our <a href="/notes/automotive-can-fd-common-mode-choke-harness-radiation-fix/">CAN FD common-mode choke sizing note</a>.
 

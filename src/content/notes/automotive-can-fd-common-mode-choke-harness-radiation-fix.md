@@ -28,17 +28,17 @@ citations:
   - code: "SAE J1113-1"
     title: "SAE J1113-1 — Electromagnetic Compatibility Measurement Procedures for Vehicle Components"
     publisher: "SAE International"
-    url: "https://www.sae.org/standards/content/j1113_1_201809/"
+    url: "https://www.sae.org/standards/j11131_201810-electromagnetic-compatibility-measurement-procedures-limits-components-vehicles-boats-15-m-machines-except-aircraft-166-hz-18-ghz"
   - code: "SAE J551-2"
     title: "SAE J551-2 — Test Limits and Methods of Measurement of Radio Disturbance"
     publisher: "SAE International"
-    url: "https://www.sae.org/standards/content/j551_2_202205/"
+    url: "https://saemobilus.sae.org/standards/j5511_202001-performance-levels-methods-measurement-electromagnetic-compatibility-vehicles-boats-15-m-machines-166-hz-18-ghz"
 ---
 ## How CAN FD Transceiver Asymmetry Drives Harness Radiation
 
 Unshielded twisted-pair CAN FD harnesses running at 5 Mbps rely on symmetrical differential voltage swings between CANH and CANL so radiated fields cancel. However, transceiver output driver skew and dominant-to-recessive transition mismatches introduce momentary common-mode voltage spikes.
 
-Measured along a 1.7 m bench harness under <a href="https://www.sae.org/standards/content/j1113_1_201809/" rel="noopener noreferrer">SAE J1113-1 component test procedures</a>, that common-mode current excites a quarter-wave dipole resonance between 45 MHz and 90 MHz. Without filtering, harmonic sidebands breach tight automotive OEM VHF limits.
+Measured along a 1.7 m bench harness under <a href="https://www.sae.org/standards/j11131_201810-electromagnetic-compatibility-measurement-procedures-limits-components-vehicles-boats-15-m-machines-except-aircraft-166-hz-18-ghz" rel="noopener noreferrer">SAE J1113-1 component test procedures</a>, that common-mode current excites a quarter-wave dipole resonance between 45 MHz and 90 MHz. Without filtering, harmonic sidebands breach tight automotive OEM VHF limits.
 
 Even a 3 ns asymmetry between CANH rising and CANL falling edges injects tens of millivolts of common-mode potential onto the harness. That tiny imbalance produces enough cable current to fail radiated emissions unless attenuated right at the ECU connector.
 
@@ -103,7 +103,7 @@ Always verify differential mode insertion loss Sdd21 as well as common-mode atte
 
 ## Split Termination and ESD Diode Placement Order
 
-Component sequence along the PCB path from transceiver to connector pins strongly affects both emissions and <a href="https://www.sae.org/standards/content/j551_2_202205/" rel="noopener noreferrer">SAE J551-2 radio disturbance margins</a>. Place the split 60.4 ohm termination resistors and 4.7 nF center capacitor on the transceiver side or immediately adjacent to the choke depending on bus reflection rules.
+Component sequence along the PCB path from transceiver to connector pins strongly affects both emissions and <a href="https://saemobilus.sae.org/standards/j5511_202001-performance-levels-methods-measurement-electromagnetic-compatibility-vehicles-boats-15-m-machines-166-hz-18-ghz" rel="noopener noreferrer">SAE J551-2 radio disturbance margins</a>. Place the split 60.4 ohm termination resistors and 4.7 nF center capacitor on the transceiver side or immediately adjacent to the choke depending on bus reflection rules.
 
 When an ESD TVS array sits on the connector side of the choke, check line-to-ground capacitance balance between CANH and CANL. Standard dual-line automotive CAN TVS packages hold capacitance mismatch below 0.5 pF, preventing external diodes from re-introducing common-mode conversion.
 
@@ -137,7 +137,7 @@ Once ferrite permeability collapses under 100 mA of DC bias, common-mode impedan
 
 ## Interaction With Bulk Current Injection (BCI) Immunity
 
-Common-mode chokes serve double duty during <a href="https://www.sae.org/standards/content/j1113_1_201809/" rel="noopener noreferrer">SAE J1113-1 immunity testing</a>, blocking 100 mA Bulk Current Injection RF energy from reaching sensitive transceiver receiver pins. However, excessive RF voltage developed across a high-impedance choke during 200 MHz BCI sweeps can flash over tiny 0603 pads or exceed choke voltage ratings.
+Common-mode chokes serve double duty during <a href="https://www.sae.org/standards/j11131_201810-electromagnetic-compatibility-measurement-procedures-limits-components-vehicles-boats-15-m-machines-except-aircraft-166-hz-18-ghz" rel="noopener noreferrer">SAE J1113-1 immunity testing</a>, blocking 100 mA Bulk Current Injection RF energy from reaching sensitive transceiver receiver pins. However, excessive RF voltage developed across a high-impedance choke during 200 MHz BCI sweeps can flash over tiny 0603 pads or exceed choke voltage ratings.
 
 Place connector-side ESD capacitors and high-voltage varistors carefully so BCI energy shunts to chassis ground without saturating the choke or rectifying inside the CAN transceiver. Always monitor bus bit-error frames continuously while sweeping 1 MHz to 400 MHz injection profiles on the bench.
 

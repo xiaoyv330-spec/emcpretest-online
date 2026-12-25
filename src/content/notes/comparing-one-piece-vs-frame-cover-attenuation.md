@@ -29,24 +29,24 @@ citations:
   - code: "IEEE Std 299"
     title: "IEEE Standard Method for Measuring the Effectiveness of Electromagnetic Shielding Enclosures"
     publisher: "IEEE"
-    url: "https://standards.ieee.org/ieee/299/4409/"
+    url: "https://standards.ieee.org/ieee/299/3090/"
   - code: "CISPR 25 Ed. 5"
     title: "Vehicles, boats and internal combustion engines — Radio disturbance characteristics"
     publisher: "IEC / CISPR"
-    url: "https://webstore.iec.ch/publication/5976"
+    url: "https://webstore.iec.ch/en/publication/64645"
   - code: "IEC 61967-6"
     title: "Integrated Circuits — Magnetic Probe Measurement Method"
     publisher: "IEC"
-    url: "https://webstore.iec.ch/publication/6204"
+    url: "https://webstore.iec.ch/en/publication/6193"
   - code: "IEC 61000-4-3"
     title: "Radiated, radio-frequency, electromagnetic field immunity test"
     publisher: "IEC"
-    url: "https://webstore.iec.ch/publication/4200"
+    url: "https://webstore.iec.ch/en/publication/59849"
 ---
 
 <p>Selecting between one-piece soldered cans and removable two-piece frame-and-cover assemblies balances rework speed against high-frequency seam integrity. Near-field magnetic loop sweeps across active RF modules show cleanly where continuous metal fillets end and dimple slot physics take over. The two architectures are not separated by material or thickness; they are separated by how much unbonded perimeter length the mechanical design leaves behind.</p>
 
-<p>Under <a href="https://standards.ieee.org/ieee/299/4409/" rel="noopener noreferrer">IEEE Std 299 coupling fundamentals</a>, both architectures perform identically below 800 MHz when perimeter ground vias hold tight; above 1.8 GHz, mechanical contact density governs chamber compliance margin. The reason is geometric. A seam behaves as a slot antenna whose cutoff sits at <code>f<sub>c</sub> = c / (2 &times; L)</code> for a slot of length <code>L</code>. A 10 mm unbonded span between retention dimples has a half-wave resonance at <code>3&times;10<sup>8</sup> / (2 &times; 0.010) = 15 GHz</code> in free space, but the same span loaded by the PCB ground plane and the shield cavity wall pulls the effective resonance down by a factor of 2 to 4, landing energy squarely in the 2.4–5.8 GHz band. That is why sparse dimple pitch fails where intuition says it should not.</p>
+<p>Under <a href="https://standards.ieee.org/ieee/299/3090/" rel="noopener noreferrer">IEEE Std 299 coupling fundamentals</a>, both architectures perform identically below 800 MHz when perimeter ground vias hold tight; above 1.8 GHz, mechanical contact density governs chamber compliance margin. The reason is geometric. A seam behaves as a slot antenna whose cutoff sits at <code>f<sub>c</sub> = c / (2 &times; L)</code> for a slot of length <code>L</code>. A 10 mm unbonded span between retention dimples has a half-wave resonance at <code>3&times;10<sup>8</sup> / (2 &times; 0.010) = 15 GHz</code> in free space, but the same span loaded by the PCB ground plane and the shield cavity wall pulls the effective resonance down by a factor of 2 to 4, landing energy squarely in the 2.4–5.8 GHz band. That is why sparse dimple pitch fails where intuition says it should not.</p>
 
 <h2>1–6 GHz Seam Architecture Attenuation Matrix</h2>
 
@@ -121,7 +121,7 @@ citations:
 
 <p>Even an initially quiet two-piece shield loses <code>6 to 12 dB</code> across 2.4–5.8 GHz if thermal cycling or drop shock loosens lid flange clamping tension. Specify half-hard or spring-temper covers paired with ductile matte-tin or bare C7521 dimples rather than hard passive oxides that build &gt;50 milliohm seam resistance over humidity exposure. The transfer-impedance view is the useful one: seam SE in dB tracks <code>20&middot;log<sub>10</sub>(Z<sub>t</sub> &middot; L / (2&pi; &middot; r &middot; Z<sub>0</sub>))</code>, so doubling the unbonded length <code>L</code> costs 6 dB and doubling contact resistance costs another 6 dB — the two failure modes compound multiplicatively, which is why aged sparse lids collapse so fast.</p>
 
-<p>Compare cavity seam degradation mechanisms alongside our <a href="/notes/skin-depth-shielding-enclosure-seam-aperture-attenuation-limits/">skin depth and seam aperture limits</a> under <a href="https://webstore.iec.ch/publication/5976" rel="noopener noreferrer">CISPR 25</a> validation benches. Reject any two-piece lid whose post-aging seam sweep shows a peak more than 8 dB above the adjacent dimple baseline, or whose measured contact resistance exceeds 30 m&Omega; at any dimple.</p>
+<p>Compare cavity seam degradation mechanisms alongside our <a href="/notes/skin-depth-shielding-enclosure-seam-aperture-attenuation-limits/">skin depth and seam aperture limits</a> under <a href="https://webstore.iec.ch/en/publication/64645" rel="noopener noreferrer">CISPR 25</a> validation benches. Reject any two-piece lid whose post-aging seam sweep shows a peak more than 8 dB above the adjacent dimple baseline, or whose measured contact resistance exceeds 30 m&Omega; at any dimple.</p>
 
 <h2>Which Topology Survives 5.8 GHz Without Over-Engineering?</h2>
 

@@ -29,15 +29,15 @@ citations:
   - code: "IEC 61967-6"
     title: "Integrated Circuits — Measurement of Electromagnetic Emissions, 150 kHz to 1 GHz — Magnetic Probe Method"
     publisher: "IEC"
-    url: "https://webstore.iec.ch/publication/6204"
+    url: "https://webstore.iec.ch/en/publication/6193"
   - code: "CISPR 25 Ed. 5"
     title: "Vehicles, boats and internal combustion engines — Radio disturbance characteristics"
     publisher: "IEC / CISPR"
-    url: "https://webstore.iec.ch/publication/5976"
+    url: "https://webstore.iec.ch/en/publication/64645"
   - code: "IEEE Std 299"
     title: "IEEE Standard Method for Measuring the Effectiveness of Electromagnetic Shielding Enclosures"
     publisher: "IEEE"
-    url: "https://standards.ieee.org/ieee/299/4409/"
+    url: "https://standards.ieee.org/ieee/299/3090/"
   - code: "47 CFR 15B"
     title: "FCC Part 15 Subpart B Unintentional Radiators"
     publisher: "eCFR"
@@ -54,7 +54,7 @@ citations:
 
 Swiping an uncalibrated loop randomly over a stamped metal shield creates false peaks that waste hours before accredited chamber time. Magnetic flux from a discrete PCB loop falls as $1/r^{3}$ in the near field, so a 0.5 mm height tremor at 2 mm standoff swings amplitude by roughly 30 percent. Angular drift costs more. A 15° azimuth error on a slot-coupled loop cuts flux linkage by $\cos 15° = 0.966$, and a 45° error drops it to 0.707 — a 3 dB phantom shift that mimics a real seam defect.
 
-Consistent loop orientation turns bench probing into a repeatable delta tool under [IEC 61967-6 near-field probe methodology](https://webstore.iec.ch/publication/6204). Separating inductive seam radiation from capacitive E-field hot spots confirms whether a solder skip, corner relief slot, or ungrounded divider fence leaked energy. The playbook below fixes geometry first, then kills the common-mode artifacts that corrupt every reading above 100 MHz.
+Consistent loop orientation turns bench probing into a repeatable delta tool under [IEC 61967-6 near-field probe methodology](https://webstore.iec.ch/en/publication/6193). Separating inductive seam radiation from capacitive E-field hot spots confirms whether a solder skip, corner relief slot, or ungrounded divider fence leaked energy. The playbook below fixes geometry first, then kills the common-mode artifacts that corrupt every reading above 100 MHz.
 
 ## Magnetic Loop vs Electric Tip Probe Geometry Matrix
 
@@ -147,7 +147,7 @@ Install three cascaded clamp-on ferrite sleeves rated for VHF/UHF impedance dire
 
 Sometimes H-loop seam scans stay quiet yet 3 m radiated chamber measurements still spike near 450 MHz or 1.2 GHz. That mismatch often happens when an ungrounded metal cover picks up high dv/dt electric fields from an inductor top or buck switch node underneath. Capacitive coupling scales as $I = C \, dV/dt$; a 20 pF lid-to-inductor capacitance with a 40 V/ns switch edge injects 0.8 A of displacement current into the cover, which then radiates from every unbonded edge.
 
-Hold a shielded monopole E-field stub vertically above the shield lid center before probing perimeter feet. High reading on the solid lid ceiling coupled with steep drop once touching a grounded tweezers jumper proves floating lid capacitance rather than a slotted perimeter weld under [IEEE Std 299](https://standards.ieee.org/ieee/299/4409/) coupling principles. A 6 dB drop on jumper contact is the pass/fail line. Below 6 dB, the lid bond is adequate and the leak lives elsewhere.
+Hold a shielded monopole E-field stub vertically above the shield lid center before probing perimeter feet. High reading on the solid lid ceiling coupled with steep drop once touching a grounded tweezers jumper proves floating lid capacitance rather than a slotted perimeter weld under [IEEE Std 299](https://standards.ieee.org/ieee/299/3090/) coupling principles. A 6 dB drop on jumper contact is the pass/fail line. Below 6 dB, the lid bond is adequate and the leak lives elsewhere.
 
 ### Isolating Bench Ground-Loop Artifacts From Real Seam Flux?
 
@@ -158,7 +158,7 @@ A second check: rotate the H-loop 180° in place. Real seam flux keeps the same 
 ## Three-Step Repeatability Protocol Before Shield Modification
 
 1. **Lock mechanical Z-height with non-conductive tape or foam bumpers:** Tape a 2.0 mm Kapton standoff collar around the plastic loop shroud so every pre-fix and post-fix trace stays at identical radial distance. Verify with a depth gauge; ±0.2 mm tolerance holds amplitude repeatability inside 1 dB at 2 mm standoff.
-2. **Capture a bare-board unshielded reference sweep at max-hold:** Log peak frequencies with RBW set near 100 kHz under [CISPR 25](https://webstore.iec.ch/publication/5976) band spans before soldering the frame or pressing the cover. Record azimuth angle and standoff beside each peak. A peak without those two numbers is not a data point.
+2. **Capture a bare-board unshielded reference sweep at max-hold:** Log peak frequencies with RBW set near 100 kHz under [CISPR 25](https://webstore.iec.ch/en/publication/64645) band spans before soldering the frame or pressing the cover. Record azimuth angle and standoff beside each peak. A peak without those two numbers is not a data point.
 3. **Subtract residual noise floor before estimating shield dB delta:** Never claim 30 dB enclosure shielding where post-shield readings hit analyzer thermal noise floor; insert a 20 dB low-noise preamplifier or test higher-level continuous-wave excitation instead. The analyzer noise floor at 100 kHz RBW sits near −110 dBm; a −108 dBm reading proves nothing about the shield.
 
 For transient high-frequency return currents coupled through split chassis seams, pair magnetic sniffer scans with our [IEC 61000-4-2 ESD ground return analysis](/notes/iec-61000-4-2-esd-ground-return-path-pcb-latchup-mitigation/). The same azimuth discipline applies: fix the loop angle, choke the coax, and only then trust the delta.

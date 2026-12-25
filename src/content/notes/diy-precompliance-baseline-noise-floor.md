@@ -29,7 +29,7 @@ citations:
   - code: "CISPR 25 Ed. 5"
     title: "Vehicles, boats and internal combustion engines — Radio disturbance characteristics"
     publisher: "IEC / CISPR"
-    url: "https://webstore.iec.ch/publication/5976"
+    url: "https://webstore.iec.ch/en/publication/64645"
   - code: "47 CFR 15B"
     title: "FCC Part 15 Subpart B Unintentional Radiators"
     publisher: "eCFR"
@@ -37,16 +37,16 @@ citations:
   - code: "IEC 61967-6"
     title: "Integrated Circuits — Magnetic Probe Measurement Method"
     publisher: "IEC"
-    url: "https://webstore.iec.ch/publication/6204"
+    url: "https://webstore.iec.ch/en/publication/6193"
   - code: "IEEE Std 299"
     title: "Method for Measuring Electromagnetic Shielding Enclosures"
     publisher: "IEEE"
-    url: "https://standards.ieee.org/ieee/299/4409/"
+    url: "https://standards.ieee.org/ieee/299/3090/"
 ---
 
 <p>Low-cost USB and benchtop spectrum analyzers reveal plenty of pre-compliance defects before formal chamber booking, yet sloppy fixture setup frequently generates fake 8–12 dB swings between Tuesday and Wednesday traces. Verifying system baseline floor separates genuine DUT shield improvements cleanly from ambient lab drift.</p>
 
-<p>Before installing metal cans or changing filters under <a href="https://webstore.iec.ch/publication/5976" rel="noopener noreferrer">CISPR 25 conducted/radiated criteria</a>, log three repeatability gates across cables, analyzers, and ground reference sheets. Pre compliance emc testing lives or dies on fixture discipline; the analyzer never lies, but the bench around it often does. A disciplined emc pre compliance setup turns a noisy desk into a repeatable measurement station.</p>
+<p>Before installing metal cans or changing filters under <a href="https://webstore.iec.ch/en/publication/64645" rel="noopener noreferrer">CISPR 25 conducted/radiated criteria</a>, log three repeatability gates across cables, analyzers, and ground reference sheets. Pre compliance emc testing lives or dies on fixture discipline; the analyzer never lies, but the bench around it often does. A disciplined emc pre compliance setup turns a noisy desk into a repeatable measurement station.</p>
 
 ## Analyzer Settings & Baseline Margin Diagnostic Matrix
 

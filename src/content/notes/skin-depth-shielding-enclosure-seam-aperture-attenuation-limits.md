@@ -36,7 +36,7 @@ citations:
   - code: "Interference Tech BLS Apertures"
     title: "Analysis of Shielding Effectiveness for Board-Level Shielding with Multiple Apertures"
     publisher: "Interference Technology"
-    url: "https://interferencetechnology.com/analysis-shielding-effectiveness-board-level-shielding-apertures/"
+    url: "https://www.signalintegrityjournal.com/blogs/12-fundamentals/post/1088-far-field-emissions-from-pcb-cavities"
 ---
 ## Why Solid Metal Formulas Mislead Enclosure Designers
 
@@ -44,7 +44,7 @@ Engineers frequently select thick aluminum or copper-nickel shield cans expectin
 
 At 1 GHz, the electromagnetic skin depth of annealed copper is just 2.09 um, and even low-conductivity stainless steel exhibits a skin depth near 13.5 um. That means a 0.20 mm solid wall surpasses the 120 dB practical bulk-metal ceiling by a wide margin.
 
-Once real-world enclosures incorporate cover seams, cooling vents, and PCB ground via transitions, slot-antenna leakage bypasses the bulk metal completely. Evaluating skin depth alongside small-enclosure rules defined under <a href="https://standards.ieee.org/ieee/299.1/4061/" rel="noopener noreferrer">IEEE 299.1 shielding effectiveness methodology</a> and <a href="https://interferencetechnology.com/analysis-shielding-effectiveness-board-level-shielding-apertures/" rel="noopener noreferrer">aperture attenuation analysis for board-level shields</a> prevents costly late-stage mechanical redesigns.
+Once real-world enclosures incorporate cover seams, cooling vents, and PCB ground via transitions, slot-antenna leakage bypasses the bulk metal completely. Evaluating skin depth alongside small-enclosure rules defined under <a href="https://standards.ieee.org/ieee/299.1/4061/" rel="noopener noreferrer">IEEE 299.1 shielding effectiveness methodology</a> and <a href="https://www.signalintegrityjournal.com/blogs/12-fundamentals/post/1088-far-field-emissions-from-pcb-cavities" rel="noopener noreferrer">aperture attenuation analysis for board-level shields</a> prevents costly late-stage mechanical redesigns.
 
 ## Skin Depth and Wave-Impedance Crossover Math
 
