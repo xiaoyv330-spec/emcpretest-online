@@ -46,6 +46,7 @@ GLOBAL_BLOCKED_DOMAINS = [
     "alibaba.com", "aliexpress.com", "made-in-china.com", "dhgate.com",
     "amazon.com", "ebay.com", "globalspec.com", "thomasnet.com",
     "pinterest.com", "facebook.com", "instagram.com", "tiktok.com",
+    "unblock.federalregister.gov",
 ]
 
 GLOBAL_FORBIDDEN_STRINGS = [
@@ -357,7 +358,7 @@ def gather_verified_references(
         if fu in seen_urls:
             continue
         ok, final_or_err = verify_http_200(fu, peers, allow_root=True)
-        if ok:
+        if ok and is_allowed_url(final_or_err, allowed):
             seen_urls.add(fu)
             seen_urls.add(final_or_err)
             verified.append({
@@ -453,13 +454,14 @@ def validate_article_payload(
     if not (850 <= wc <= 1200):
         errors.append(f"Body word count {wc} outside strict 850-1200 window")
 
-    # Encoding / mojibake checks
+    # Encoding / mojibake checks (run ?-mojibake check on markup/URL-free plain prose only)
     for label, txt in (("title", title), ("takeaway", takeaway), ("body", body), ("desc", desc)):
+        plain_chk = strip_markup(re.sub(r'https?://\S+', ' ', txt))
         if "\ufffd" in txt:
             errors.append(f"Unicode replacement char detected in {label}")
         if re.search(r"[\u4e00-\u9fff]", txt):
             errors.append(f"CJK characters detected in {label}")
-        if re.search(r"[a-zA-Z]\?[a-zA-Z]", txt):
+        if re.search(r"[a-zA-Z]\?[a-zA-Z]", plain_chk):
             errors.append(f"Suspected mojibake ([a-z]?[a-z]) in {label}")
         if "&amp;amp;" in txt:
             errors.append(f"Double-escaped &amp;amp; detected in {label}")
@@ -617,7 +619,7 @@ STRICT REQUIREMENTS:
    - `category`: short category name matching domain ({', '.join(cfg['categories'])})
    - `standard_ref`: short code e.g. "{topic['target_standard']}"
    - `takeaway`: 45-60 words with concrete engineering numbers & limits
-   - `body`: target **1,020 words** (strictly 920–1,140 words across 5 substantive H2 sections + 1 native HTML table; write detailed quantitative engineering explanations, numerical tolerances, and procedural steps—do not count takeaway or FAQs). {fmt_instr} Make at least 2 core `##` / `<h2>` headings natural engineering questions ending with `?`.
+   - `body`: target **1,040 words** (strictly 950–1,140 words across 6 substantive H2/H3 engineering sections + 1 native HTML table + numbered verification checklist; write ~160 words per section with quantitative test parameters—do not drop below 920 words). {fmt_instr} Make at least 2 core `##` / `<h2>` headings natural engineering questions ending with `?`.
    - `faqs`: exact array of 3 objects `{{"q": "...", "a": "..."}}`
    - `chart_spec`: `{{"chart_type": "line" or "bar", "chart_title": "...", "x_label": "...", "y_label": "...", "x_log": false, "x_values": [5-8 items], "series": [{{"name": "...", "values": [same count floats]}}], "og_metric": "short headline metric", "figcaption": "1 concise technical sentence", "chart_alt": "descriptive alt <= 115 chars"}}`
 2. Citations rule: {cite_instr}
