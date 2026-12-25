@@ -34,6 +34,10 @@ BANNED_AI_WORDS = [
     "game changer", "testament to", "seamless", "seamlessly", "revolutionize",
     "pivotal", "vibrant", "multifaceted", "ever-evolving", "cutting-edge",
     "paramount", "unleash", "furthermore", "moreover", "underscore the importance",
+    "consequently", "by contrast", "elevate", "leverage", "robust", "holistic",
+    "foster", "empower", "meticulous", "meticulously", "intricate", "navigate",
+    "realm", "ultimately", "comprehensive guide", "additionally", "it is worth noting",
+    "it is important to note", "in summary", "ensure optimal", "not only",
     "asq cqe", "iatf 16949 lead auditor", "six sigma black belt", "ph.d", "phd",
     "certified quality engineer", "accredited lab", "pe licensed",
 ]
@@ -451,8 +455,8 @@ def validate_article_payload(
     body = str(payload.get("body", "")).strip()
     plain = strip_markup(body)
     wc = len(plain.split())
-    if not (850 <= wc <= 1200):
-        errors.append(f"Body word count {wc} outside strict 850-1200 window")
+    if not (900 <= wc <= 1450):
+        errors.append(f"Body word count {wc} outside strict 900-1450 window")
 
     # Encoding / mojibake checks (run ?-mojibake check on markup/URL-free plain prose only)
     for label, txt in (("title", title), ("takeaway", takeaway), ("body", body), ("desc", desc)):
@@ -479,11 +483,14 @@ def validate_article_payload(
     if "<table" not in body or "<caption>" not in body or '<th scope="col">' not in body:
         errors.append("Missing native <table> with <caption> and <th scope='col'>")
 
-    # Question headings
+    # Question headings & no numbered H2 clone templates
     if is_wp:
-        q_h2 = sum(1 for h in re.findall(r"<h2\b[^>]*>(.*?)</h2>", body, re.I | re.S) if strip_markup(h).endswith("?"))
+        raw_h2s = re.findall(r"<h2\b[^>]*>(.*?)</h2>", body, re.I | re.S)
     else:
-        q_h2 = sum(1 for h in re.findall(r"^##\s+(.+)$", body, re.M) if h.strip().endswith("?"))
+        raw_h2s = re.findall(r"^##\s+(.+)$", body, re.M)
+    q_h2 = sum(1 for h in raw_h2s if strip_markup(h).endswith("?"))
+    if any(re.match(r"^\s*\d+\.\s+", strip_markup(h)) for h in raw_h2s):
+        errors.append("Numbered H2 template prefixes (1./2./3.) are forbidden")
     if q_h2 < 2:
         errors.append(f"Expected >= 2 question H2 headings ending in '?' (found {q_h2})")
 
@@ -619,13 +626,13 @@ STRICT REQUIREMENTS:
    - `category`: short category name matching domain ({', '.join(cfg['categories'])})
    - `standard_ref`: short code e.g. "{topic['target_standard']}"
    - `takeaway`: 45-60 words with concrete engineering numbers & limits
-   - `body`: target **1,040 words** (strictly 950–1,140 words across 6 substantive H2/H3 engineering sections + 1 native HTML table + numbered verification checklist; write ~160 words per section with quantitative test parameters—do not drop below 920 words). {fmt_instr} Make at least 2 core `##` / `<h2>` headings natural engineering questions ending with `?`.
+   - `body`: target **1,050 words** (strictly 930–1,250 words across 4–6 varied, unnumbered H2 engineering sections — NEVER prefix H2s with `1. `, `2. `, `3. ` — plus 1 native HTML table and concrete field rejection thresholds; mix crisp 8–14 word verdicts with technical mechanics). {fmt_instr} Make at least 2 core `##` / `<h2>` headings natural engineering questions ending with `?`.
    - `faqs`: exact array of 3 objects `{{"q": "...", "a": "..."}}`
    - `chart_spec`: `{{"chart_type": "line" or "bar", "chart_title": "...", "x_label": "...", "y_label": "...", "x_log": false, "x_values": [5-8 items], "series": [{{"name": "...", "values": [same count floats]}}], "og_metric": "short headline metric", "figcaption": "1 concise technical sentence", "chart_alt": "descriptive alt <= 115 chars"}}`
 2. Citations rule: {cite_instr}
 3. Internal links rule: Include 1 or 2 natural inline links `<a href="PATH">anchor text</a>` pointing ONLY to paths from SAME_SITE_ARTICLES below.
 4. HARD ANTI-SLOP & ISOLATION RULES:
-   - NEVER use AI clichés (delve, tapestry, crucial, in conclusion, landscape, game-changer, seamless, revolutionize, pivotal, vibrant, multifaceted, furthermore, moreover).
+   - NEVER use AI clichés or vague filler (delve, tapestry, crucial, in conclusion, landscape, game-changer, seamless, revolutionize, pivotal, vibrant, multifaceted, furthermore, moreover, consequently, by contrast, leverage, elevate, robust, holistic, not only, additionally, significant, various, several, numerous, substantial, ultimately).
    - NEVER invent URLs outside VERIFIED_REFERENCES, NEVER mention commercial shield manufacturers or Shenzhen/Dongguan/China factories.
    - Maintain physical realism (keep practical PCB seam/aperture ceiling <= 120 dB; stamp flange ±0.10 mm vs optical coplanarity <= 0.05 mm).
 

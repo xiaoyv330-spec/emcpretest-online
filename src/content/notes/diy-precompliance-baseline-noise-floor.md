@@ -46,7 +46,7 @@ citations:
 
 <p>Low-cost USB and benchtop spectrum analyzers reveal plenty of pre-compliance defects before formal chamber booking, yet sloppy fixture setup frequently generates fake 8–12 dB swings between Tuesday and Wednesday traces. Verifying system baseline floor separates genuine DUT shield improvements cleanly from ambient lab drift.</p>
 
-<p>Before installing metal cans or changing filters under <a href="https://webstore.iec.ch/publication/5976" rel="noopener noreferrer">CISPR 25 conducted/radiated criteria</a>, log three repeatability gates across cables, analyzers, and ground reference sheets.</p>
+<p>Before installing metal cans or changing filters under <a href="https://webstore.iec.ch/publication/5976" rel="noopener noreferrer">CISPR 25 conducted/radiated criteria</a>, log three repeatability gates across cables, analyzers, and ground reference sheets. Pre compliance emc testing lives or dies on fixture discipline; the analyzer never lies, but the bench around it often does. A disciplined emc pre compliance setup turns a noisy desk into a repeatable measurement station.</p>
 
 ## Analyzer Settings & Baseline Margin Diagnostic Matrix
 
@@ -102,6 +102,22 @@ Run power harnesses consistently 50 mm above insulated dielectric foam spacers a
   <figcaption>Continuous bench ground reference sheet stabilized with coaxial bulkhead terminations and fixed harness routing height.</figcaption>
 </figure>
 
+## Worked Noise Margin Math: RBW, Thermal Floor, and Displayed Average
+
+Thermal noise power in a 50-ohm system is fixed physics, not a vendor claim. At 290 K, kTB gives -174 dBm/Hz. Add the analyzer noise figure (NF), then add 10·log₁₀(RBW) to get the displayed average noise level (DANL):
+
+DANL = -174 dBm/Hz + NF + 10·log₁₀(RBW)
+
+A budget analyzer with NF = 24 dB at 10 kHz RBW lands at:
+
+DANL = -174 + 24 + 40 = -110 dBm
+
+Now compare against a real FCC Part 15B Class B radiated limit of 40 dBµV/m at 3 m, which converts to roughly -55 dBm at the receive antenna port after a 6 dBi antenna factor and cable loss. Margin to the noise floor is 55 dB — comfortable. Drop RBW to 1 kHz and the floor falls another 10 dB to -120 dBm; widen to 1 MHz and it climbs to -90 dBm, leaving only 35 dB of headroom. That is the whole argument for banded RBW: narrow where you hunt, wide where you sweep.
+
+Displayed noise also depends on detector and trace mode. RMS averaging over N sweeps reduces the variance of the noise trace by 10·log₁₀(N), but it does not lower the mean floor. Sample detector with max-hold shows the noise peak, typically 8–10 dB above the mean DANL. If your "emission" sits 9 dB above the mean floor and vanishes under sample-detector averaging, you are measuring noise, not a harmonic.
+
+The practical rejection rule: any DUT line within 6 dB of the max-hold noise peak is unverified. Re-measure at 1/10 RBW and confirm the line stays fixed in amplitude while the floor drops 10 dB. True emissions hold; noise rides down with the floor. Spectrum analyzer RBW thermal noise is the single largest source of phantom margin in benchtop pre-scans.
+
 ## Checking Spectrum Analyzer Compression & Overload Limits
 
 ### Separating True Harmonics From Mixer Distortion
@@ -116,3 +132,10 @@ True DUT emissions always track linear 1:1 with inserted attenuation, whereas mi
 2. **Sweep Open Bench With DUT Powered OFF (Probes Connected):** Save ambient FM broadcast, LED room lighting, and bench SMPS supply spurs directly as reference gray trace.
 3. **Run One Known-Good Comb Generator Reference Check:** Verify amplitude repeatability within +/-1.5 dB at 100 MHz, 400 MHz, and 1 GHz before touching DUT shield cans.
 4. **Lock Probe Cable Choke Positions:** Tape probe ferrite collars identically each session so coax dipole pickup never contaminates <a href="/calculator/">cavity cutoff comparisons</a>.
+5. **Log RBW, Attenuation, and Preamp State in the Trace Header:** A pre-scan trace without its RBW stamped on it is worthless six weeks later.
+
+## Is Your Bench Noise Floor Actually Below the Limit Line?
+
+Run the arithmetic before you trust a trace. Take the target limit in dBm, subtract the measured DANL at your chosen RBW, and demand at least 20 dB of separation for a defensible pre-scan. A 12 dB gap means every "pass" is a coin flip; a 6 dB gap means you are reading the analyzer's own noise figure, not the DUT.
+
+Three checks settle the question in under ten minutes. Terminate the input with a 50-ohm load and confirm the floor matches the kTB + NF + 10·log₁₀(RBW) prediction within 2 dB. Swap in a second cable and confirm the floor does not move more than 1 dB. Then power the DUT off with probes still connected and confirm no ambient spur sits within 10 dB of the limit line. Fail any of the three and the fixture, not the product, is the problem.

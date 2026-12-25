@@ -143,6 +143,6 @@ Place connector-side ESD capacitors and high-voltage varistors carefully so BCI 
 
 ## Pre-Chamber Harness Routing Hygiene
 
-During bench current-probe checks, elevate the 1.7 m CAN harness precisely 50 mm above the ground plane using dry dielectric foam blocks. Keep the return loop area of the transceiver IC grounded solidly to Layer 2 and verify clean current probe transfer impedance calibration before logging pass margins.
+During bench current-probe checks, support the 1.7 m CAN harness precisely 50 mm above the ground plane using dry dielectric foam blocks. Keep the return loop area of the transceiver IC grounded solidly to Layer 2 and verify clean current probe transfer impedance calibration before logging pass margins.
 
 When high-frequency common-mode energy overlaps the 150 kHz–30 MHz conducted band, cross-check harness current spectra against our <a href="/notes/lisn-impedance-stabilization-conducted-emissions-150khz-30mhz/">LISN impedance stabilization benchmark</a>.

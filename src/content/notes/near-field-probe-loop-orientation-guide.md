@@ -52,9 +52,9 @@ citations:
     url: "https://interferencetechnology.com/what-you-see-with-near-field-probes/"
 ---
 
-<p>Swiping an uncalibrated loop randomly over a stamped metal shield creates false peaks that waste hours before accredited chamber time. Because magnetic flux drops roughly as distance cubed near discrete PCB loops, angular drift and height tremor swing spectrum traces more than the actual seam defect.</p>
+Swiping an uncalibrated loop randomly over a stamped metal shield creates false peaks that waste hours before accredited chamber time. Magnetic flux from a discrete PCB loop falls as $1/r^{3}$ in the near field, so a 0.5 mm height tremor at 2 mm standoff swings amplitude by roughly 30 percent. Angular drift costs more. A 15° azimuth error on a slot-coupled loop cuts flux linkage by $\cos 15° = 0.966$, and a 45° error drops it to 0.707 — a 3 dB phantom shift that mimics a real seam defect.
 
-<p>Consistent loop orientation turns bench probing into a repeatable delta tool under <a href="https://webstore.iec.ch/publication/6204" rel="noopener noreferrer">IEC 61967-6 near-field probe methodology</a>. Separating inductive seam radiation from capacitive E-field hot spots confirms whether a solder skip, corner relief slot, or ungrounded divider fence leaked energy.</p>
+Consistent loop orientation turns bench probing into a repeatable delta tool under [IEC 61967-6 near-field probe methodology](https://webstore.iec.ch/publication/6204). Separating inductive seam radiation from capacitive E-field hot spots confirms whether a solder skip, corner relief slot, or ungrounded divider fence leaked energy. The playbook below fixes geometry first, then kills the common-mode artifacts that corrupt every reading above 100 MHz.
 
 ## Magnetic Loop vs Electric Tip Probe Geometry Matrix
 
@@ -104,17 +104,19 @@ citations:
 </div>
 <p class="emc-scroll-hint" data-nosnippet>Scroll laterally for full orientation columns.</p>
 
+A matched [emc near field probe set](https://www.rohde-schwarz.com/us/products/test-and-measurement/essentials-test-equipment/rs-essentials-digital-oscilloscopes/how-to-choose-a-near-field-probe_256877.html) covers all four rows. Swapping tips mid-sweep without re-zeroing standoff invalidates the delta. Pick the tip before you touch the board.
+
 ## How Does H-Loop Azimuth Reveal True Shield Perimeter Seam Leaks?
 
 ### Aligning the Loop Window Perpendicular to Flux Rings
 
 Currents flowing along a PCB perimeter rail generate concentric magnetic rings wrapping radially around the metal edge. Whenever an aperture or missing ground via forces current to detour upward across a shield corner slot, localized flux leaks outward perpendicularly across the gap.
 
-Rotate your small 5 mm loop slowly while hovering 2 mm above the perimeter corner until the spectrum peak reaches a sharp null, then turn exactly 90 degrees. As detailed in <a href="https://interferencetechnology.com/what-you-see-with-near-field-probes/" rel="noopener noreferrer">near-field magnetic loop diagnostics</a>, that orthogonal direction maximizes flux linkage across the defect axis without confusing broad plane currents. Match loop diameter and shielded tip geometry carefully using <a href="https://www.rohde-schwarz.com/us/products/test-and-measurement/essentials-test-equipment/rs-essentials-digital-oscilloscopes/how-to-choose-a-near-field-probe_256877.html" rel="noopener noreferrer">Rohde &amp; Schwarz near-field probe selection criteria</a> before swapping tips mid-sweep.
+Rotate your small 5 mm loop slowly while hovering 2 mm above the perimeter corner until the spectrum peak reaches a sharp null, then turn exactly 90 degrees. That orthogonal direction maximizes flux linkage across the defect axis without confusing broad plane currents. The physics is a dot product: induced EMF scales as $\Phi_B = B \cdot A \cos\theta$, so the null marks $\theta = 90°$ and the peak marks $\theta = 0°$. Log both angles on the fixture drawing. As detailed in [near-field magnetic loop diagnostics](https://interferencetechnology.com/what-you-see-with-near-field-probes/), the null-then-quarter-turn method removes operator bias from the azimuth choice.
 
 ### Checking Two-Piece Snap-Lid Contact Spacing
 
-Along snap-fit shield frames, slide the loop edge cleanly along the rim between neighboring dimple detents. Compare signal rise against solid drawn areas on the same board using our <a href="/calculator/">skin depth and aperture cutoff calculator</a> to tell genuine half-wave slots from minor baseline noise.
+Along snap-fit shield frames, slide the loop edge cleanly along the rim between neighboring dimple detents. Compare signal rise against solid drawn areas on the same board using our [skin depth and aperture cutoff calculator](/calculator/) to tell genuine half-wave slots from minor baseline noise. A 12 mm slot in a 0.2 mm steel lid resonates near $f = c/2L = 12.5$ GHz — far above the 30 MHz–1 GHz band of interest. A 150 mm perimeter gap resonates near 1 GHz. If your peak sits at 450 MHz, the effective slot is roughly 330 mm of detour path, not a single dimple.
 
 <figure class="emc-fig">
   <img src="/charts/near-field-coax-choke-scan-macro.webp" alt="Miniature shielded near-field probe tip with ferrite bead collars angled along a metal shield corner gap" width="1280" height="720" loading="lazy" decoding="async" />
@@ -123,9 +125,9 @@ Along snap-fit shield frames, slide the loop edge cleanly along the rim between 
 
 ## Suppressing Coaxial Common-Mode Pickup Errors
 
-Bare braided probe jumpers turn into receiving antennas above 100 MHz whenever high-slew switch nodes sit nearby. If moving your hand along the coax tail alters harmonic amplitudes by more than 2 dB on your screen, common-mode cable currents dominate the reading.
+Bare braided probe jumpers turn into receiving antennas above 100 MHz whenever high-slew switch nodes sit nearby. If moving your hand along the coax tail alters harmonic amplitudes by more than 2 dB on your screen, common-mode cable currents dominate the reading. Treat that 2 dB hand-wave test as a rejection limit: above it, the trace is cable artifact, not seam flux.
 
-Install three cascaded clamp-on ferrite sleeves rated for VHF/UHF impedance directly behind the probe SMA barrel. Adding a compact 10 dB inline coaxial attenuator at the spectrum analyzer port further stabilizes impedance matching and keeps sensitive front-end mixers linear during <a href="/notes/cispr-25-class-5-near-field-probe-buck-converter/">buck converter pre-compliance scans</a>.
+Install three cascaded clamp-on ferrite sleeves rated for VHF/UHF impedance directly behind the probe SMA barrel. Each sleeve adds series common-mode impedance $Z_{cm} = j\omega L_{cm}$; three stacked beads at 200 MHz typically deliver 300–500 Ω, enough to break the shield-braid return path. Adding a compact 10 dB inline coaxial attenuator at the spectrum analyzer port further stabilizes impedance matching and keeps sensitive front-end mixers linear during [buck converter pre-compliance scans](/notes/cispr-25-class-5-near-field-probe-buck-converter/). The attenuator also drops the analyzer's own common-mode pickup by 10 dB while costing only 10 dB of sensitivity you can recover with a preamp.
 
 <div class="yt-lite-card" data-yt-id="oWERNOmtdbk" data-yt-title="Understanding Near Field Probes (Rohde &amp; Schwarz Bench Lab)">
   <div class="yt-lite-thumb">
@@ -143,14 +145,20 @@ Install three cascaded clamp-on ferrite sleeves rated for VHF/UHF impedance dire
 
 ### Testing Unbonded Two-Piece Lids and Tall Inductors
 
-Sometimes H-loop seam scans stay quiet yet 3 m radiated chamber measurements still spike near 450 MHz or 1.2 GHz. That mismatch often happens when an ungrounded metal cover picks up high dv/dt electric fields from an inductor top or buck switch node underneath.
+Sometimes H-loop seam scans stay quiet yet 3 m radiated chamber measurements still spike near 450 MHz or 1.2 GHz. That mismatch often happens when an ungrounded metal cover picks up high dv/dt electric fields from an inductor top or buck switch node underneath. Capacitive coupling scales as $I = C \, dV/dt$; a 20 pF lid-to-inductor capacitance with a 40 V/ns switch edge injects 0.8 A of displacement current into the cover, which then radiates from every unbonded edge.
 
-Hold a shielded monopole E-field stub vertically above the shield lid center before probing perimeter feet. High reading on the solid lid ceiling coupled with steep drop once touching a grounded tweezers jumper proves floating lid capacitance rather than a slotted perimeter weld under <a href="https://standards.ieee.org/ieee/299/4409/" rel="noopener noreferrer">IEEE Std 299</a> coupling principles.
+Hold a shielded monopole E-field stub vertically above the shield lid center before probing perimeter feet. High reading on the solid lid ceiling coupled with steep drop once touching a grounded tweezers jumper proves floating lid capacitance rather than a slotted perimeter weld under [IEEE Std 299](https://standards.ieee.org/ieee/299/4409/) coupling principles. A 6 dB drop on jumper contact is the pass/fail line. Below 6 dB, the lid bond is adequate and the leak lives elsewhere.
+
+### Isolating Bench Ground-Loop Artifacts From Real Seam Flux?
+
+Yes — and the test takes ninety seconds. Disconnect the probe from the board entirely and lay it on the bench at the same height. Any peak that survives is bench pickup. Next, clamp a ferrite on the analyzer mains cord and repeat. If the peak drops more than 3 dB, your "seam leak" was a ground-loop artifact circulating through the instrument chassis.
+
+A second check: rotate the H-loop 180° in place. Real seam flux keeps the same polarity and amplitude; a cable-borne common-mode signal often flips phase or shifts amplitude by more than 1.5 dB because the loop's own shield geometry changes relative to the cable. Log both readings. Phase flip means cable artifact. Steady amplitude means genuine aperture.
 
 ## Three-Step Repeatability Protocol Before Shield Modification
 
-1. **Lock mechanical Z-height with non-conductive tape or foam bumpers:** Tape a 2.0 mm Kapton standoff collar around the plastic loop shroud so every pre-fix and post-fix trace stays at identical radial distance.
-2. **Capture a bare-board unshielded reference sweep at max-hold:** Log peak frequencies with RBW set near 100 kHz under <a href="https://webstore.iec.ch/publication/5976" rel="noopener noreferrer">CISPR 25</a> band spans before soldering the frame or pressing the cover.
-3. **Subtract residual noise floor before estimating shield dB delta:** Never claim 30 dB enclosure shielding where post-shield readings hit analyzer thermal noise floor; insert a 20 dB low-noise preamplifier or test higher-level continuous-wave excitation instead.
+1. **Lock mechanical Z-height with non-conductive tape or foam bumpers:** Tape a 2.0 mm Kapton standoff collar around the plastic loop shroud so every pre-fix and post-fix trace stays at identical radial distance. Verify with a depth gauge; ±0.2 mm tolerance holds amplitude repeatability inside 1 dB at 2 mm standoff.
+2. **Capture a bare-board unshielded reference sweep at max-hold:** Log peak frequencies with RBW set near 100 kHz under [CISPR 25](https://webstore.iec.ch/publication/5976) band spans before soldering the frame or pressing the cover. Record azimuth angle and standoff beside each peak. A peak without those two numbers is not a data point.
+3. **Subtract residual noise floor before estimating shield dB delta:** Never claim 30 dB enclosure shielding where post-shield readings hit analyzer thermal noise floor; insert a 20 dB low-noise preamplifier or test higher-level continuous-wave excitation instead. The analyzer noise floor at 100 kHz RBW sits near −110 dBm; a −108 dBm reading proves nothing about the shield.
 
-For transient high-frequency return currents coupled through split chassis seams, pair magnetic sniffer scans with our <a href="/notes/iec-61000-4-2-esd-ground-return-path-pcb-latchup-mitigation/">IEC 61000-4-2 ESD ground return analysis</a>.
+For transient high-frequency return currents coupled through split chassis seams, pair magnetic sniffer scans with our [IEC 61000-4-2 ESD ground return analysis](/notes/iec-61000-4-2-esd-ground-return-path-pcb-latchup-mitigation/). The same azimuth discipline applies: fix the loop angle, choke the coax, and only then trust the delta.

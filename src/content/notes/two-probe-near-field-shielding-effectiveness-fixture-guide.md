@@ -43,9 +43,11 @@ citations:
 
 ## Why Open-Fixture Baseline Calibration Governs Accuracy
 
-<p>Raw S21 numbers captured with a 0.20 mm shield cover snapped in place mean nothing unless bounded by both the bare unshielded reference level and the shorted noise floor. When <a href="https://standards.ieee.org/ieee/299.1/4061/" rel="noopener noreferrer">IEEE Std 299.1-2013 small-enclosure principles</a> scale down below 50 mm PCB footprints, stray coax coupling limits usable dynamic range sharply.</p>
+Raw S21 numbers captured with a 0.20 mm shield cover snapped in place mean nothing unless bounded by both the bare unshielded reference level and the shorted noise floor. When <a href="https://standards.ieee.org/ieee/299.1/4061/" rel="noopener noreferrer">IEEE Std 299.1-2013 small-enclosure principles</a> scale down below 50 mm PCB footprints, stray coax coupling limits usable dynamic range sharply.
 
-<p>Before soldering any test frame onto the reference coupon, place a solid 0.5 mm double-sided copper laminate sheet over the TX loop bonded continuously along its entire perimeter with copper tape and low-temperature solder. Measure Port 1 to Port 2 transmission across 30 MHz to 3 GHz; any trace rising above minus 75 dB represents instrument and coax shield leakage rather than metal penetration.</p>
+Before soldering any test frame onto the reference coupon, place a solid 0.5 mm double-sided copper laminate sheet over the TX loop bonded continuously along its entire perimeter with copper tape and low-temperature solder. Measure Port 1 to Port 2 transmission across 30 MHz to 3 GHz; any trace rising above minus 75 dB represents instrument and coax shield leakage rather than metal penetration.
+
+The physics behind that floor is worth stating explicitly. At 900 MHz the skin depth in copper is 2.2 µm, so a 0.5 mm sheet is 227 skin depths thick — the metal itself contributes roughly 1,970 dB of attenuation and is effectively a perfect wall. Whatever you measure through it is bypass, not penetration. At 30 MHz skin depth climbs to 12 µm, still 42 skin depths, so the reference sheet stays opaque across the whole sweep. If your floor rises at the low end instead of the high end, the culprit is usually common-mode current on the coax braid driven by the TX loop's near field, not the sheet.
 
 <div class="emc-data-wrap">
 <table>
@@ -116,22 +118,28 @@ citations:
 
 ## Coaxial Choking and Double-Shielded Cable Routing
 
-<p>Most home-built two-probe rigs hit an artificial 35 dB ceiling not because the stamped shield leaks, but because RF current runs outside the RX coaxial braid straight across the bench. Always use phase-stable semi-rigid or double-braided RG-402 jumper cables exiting vertically beneath the test PCB rather than looping sideways past the shield cover.</p>
+Most home-built two-probe rigs hit an artificial 35 dB ceiling not because the stamped shield leaks, but because RF current runs outside the RX coaxial braid straight across the bench. Always use phase-stable semi-rigid or double-braided RG-402 jumper cables exiting vertically beneath the test PCB rather than looping sideways past the shield cover.
 
-<p>Stack three fair-rite Type 43 snap beads immediately behind the RX probe handle and insert a 6 dB attenuator directly onto VNA Port 2 to suppress standing-wave ripple along long coax spans. Narrowing analyzer IF bandwidth from 10 kHz down to 1 kHz buys an immediate 10 dB noise floor bonus without adding preamplifiers.</p>
+Stack three Fair-Rite Type 43 snap beads immediately behind the RX probe handle and insert a 6 dB attenuator directly onto VNA Port 2 to suppress standing-wave ripple along long coax spans. Narrowing analyzer IF bandwidth from 10 kHz down to 1 kHz buys an immediate 10 dB noise floor bonus without adding preamplifiers.
 
-<p>Keep physical coupling geometry rigidly repeatable via <a href="https://www.rohde-schwarz.com/us/solutions/electronics-testing/emc-testing/emi-debugging-and-analysis/emi-debugging_253442.html" rel="noopener noreferrer">Rohde &amp; Schwarz near-field localization discipline</a>: fix the external RX loop in a non-conductive Delrin or Kapton micrometer cradle 2.0 mm above the lid centerline, then index linearly along perimeter dimples to catch slot-mode dips.</p>
+Keep physical coupling geometry rigidly repeatable via <a href="https://www.rohde-schwarz.com/us/solutions/electronics-testing/emc-testing/emi-debugging-and-analysis/emi-debugging_253442.html" rel="noopener noreferrer">Rohde &amp; Schwarz near-field localization discipline</a>: fix the external RX loop in a non-conductive Delrin or Kapton micrometer cradle 2.0 mm above the lid centerline, then index linearly along perimeter dimples to catch slot-mode dips.
+
+Probe height is the single largest source of run-to-run scatter. Magnetic near-field coupling from a 12 mm H-loop falls roughly as 1/r³ in the reactive zone, so lifting the RX loop from 2.0 mm to 3.0 mm costs about 7 dB of apparent attenuation at 100 MHz — enough to fake a lid improvement. Lock the cradle with a 0.05 mm shim gauge and reject any run where the open-frame reference at 100 MHz drifts more than ±0.5 dB from the stored baseline. Loop orientation matters equally: a 90° rotation about the loop axis flips the null plane and can read 20 dB low on a seam that is actually leaking.
 
 ## Interpreting Snap-Lid Dimple Cutoff Dips vs Seam Resonance
 
-<p>Looking closely at the measured sweep curves, a continuous soldered 0.20 mm C7521 enclosure tracks within 15 dB of fixture noise ceiling up to 900 MHz before gradually sloping down as corner relief fillets become electrically significant. In contrast, the two-piece snap lid retaining dimples every 8 mm plunges sharply past 1.5 GHz.</p>
+Looking closely at the measured sweep curves, a continuous soldered 0.20 mm C7521 enclosure tracks within 15 dB of fixture noise ceiling up to 900 MHz before gradually sloping down as corner relief fillets become electrically significant. In contrast, the two-piece snap lid retaining dimples every 8 mm plunges sharply past 1.5 GHz.
 
-<p>At 2.4 GHz, an 8 mm unsupported gap represents roughly lambda over sixteen in air and approaches quarter-wave excitation inside the edge seam when adjacent traces add stray capacitance. Tightening perimeter retention dimples from 8 mm down to 4 mm recovers 14 dB to 18 dB of insertion loss across ISM Wi-Fi bands without changing sheet alloy thickness.</p>
+At 2.4 GHz, an 8 mm unsupported gap represents roughly lambda over sixteen in air and approaches quarter-wave excitation inside the edge seam when adjacent traces add stray capacitance. Tightening perimeter retention dimples from 8 mm down to 4 mm recovers 14 dB to 18 dB of insertion loss across ISM Wi-Fi bands without changing sheet alloy thickness.
 
-## PCB Reference Coupon Best Practices for Rapid A/B Screening
+The dimple contact itself is a mechanical problem before it is an RF problem. A typical snap detent on 0.20 mm C7521 deflects 0.35 mm to 0.50 mm during engagement, and if the frame land is stamped flat to ±0.03 mm while the lid skirt carries a 0.08 mm bow, contact pressure varies around the perimeter. Where pressure drops, the tin-iron intermetallic layer (FeSn2, typically 0.3 µm to 1.0 µm on tinplate) oxidizes and contact resistance climbs from milliohms to tens of ohms — a seam that measured 40 dB on the first engagement can read 22 dB after twenty mating cycles. Specify a minimum 0.15 N per dimple normal force and verify with a push-pull gauge on the first article, not on the production line.
 
-<p>Etch a four-layer FR4 coupon board featuring an underside launch SMA pad driving a single grounded 10 mm semicircular loop centered inside a 25 mm by 25 mm universal shield perimeter ring. Drill dense 0.35 mm via stitching every 2.0 mm around the solder footprint so substrate cavity radiation never masks cover leakage.</p>
+## How Do You Keep a Reference Coupon Repeatable Across Shield Revisions?
 
-<p>Solder the test fence onto the coupon once, run an open-frame baseline sweep first, and then press candidate snap covers, elastomeric strips, or perforated ventilated lids sequentially without touching TX drive amplitude. Logging repeatable delta sweeps lets teams verify fixture shielding fixes in under fifteen minutes before committing active silicon to a formal pre-scan.</p>
+Etch a four-layer FR4 coupon board featuring an underside launch SMA pad driving a single grounded 10 mm semicircular loop centered inside a 25 mm by 25 mm universal shield perimeter ring. Drill dense 0.35 mm via stitching every 2.0 mm around the solder footprint so substrate cavity radiation never masks cover leakage.
 
-<p>When interpreting snap-fit seam leakage above 2 GHz, compare measured delta curves with our <a href="/comparing-one-piece-vs-frame-cover-attenuation/">one-piece vs. two-piece shield attenuation study</a>.</p>
+Solder the test fence onto the coupon once, run an open-frame baseline sweep first, and then press candidate snap covers, elastomeric strips, or perforated ventilated lids sequentially without touching TX drive amplitude. Logging repeatable delta sweeps lets teams verify fixture shielding fixes in under fifteen minutes before committing active silicon to a formal pre-scan.
+
+Two failure modes kill coupon repeatability. First, a single cold solder joint on the fence perimeter creates a 0.1 mm gap that reads as 30 dB of "shield attenuation" at 2 GHz — inspect the fillet under 10× magnification and reject any joint with visible voiding. Second, reflowing the SMA launch more than twice lifts the center pin and shifts the open-frame reference by 3 dB to 5 dB, so dedicate one coupon per shield revision rather than reworking a single board.
+
+When interpreting snap-fit seam leakage above 2 GHz, compare measured delta curves with our <a href="/comparing-one-piece-vs-frame-cover-attenuation/">one-piece vs. two-piece shield attenuation study</a>.</p>

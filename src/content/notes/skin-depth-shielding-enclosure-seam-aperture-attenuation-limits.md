@@ -42,7 +42,7 @@ citations:
 
 Engineers frequently select thick aluminum or copper-nickel shield cans expecting 80 dB of attenuation across the entire gigahertz spectrum. Under <a href="https://webstore.iec.ch/en/publication/4193" rel="noopener noreferrer">IEC 61000-4-23 radiated protective device test methods</a>, however, measured shielding effectiveness is dictated almost entirely by discontinuities rather than solid wall physics.
 
-At 1 GHz, the electromagnetic skin depth of annealed copper is just 2.09 um, and even low-conductivity stainless steel exhibits a skin depth near 13.5 um. Consequently, a 0.20 mm solid wall surpasses the 120 dB practical bulk-metal ceiling by a wide margin.
+At 1 GHz, the electromagnetic skin depth of annealed copper is just 2.09 um, and even low-conductivity stainless steel exhibits a skin depth near 13.5 um. That means a 0.20 mm solid wall surpasses the 120 dB practical bulk-metal ceiling by a wide margin.
 
 Once real-world enclosures incorporate cover seams, cooling vents, and PCB ground via transitions, slot-antenna leakage bypasses the bulk metal completely. Evaluating skin depth alongside small-enclosure rules defined under <a href="https://standards.ieee.org/ieee/299.1/4061/" rel="noopener noreferrer">IEEE 299.1 shielding effectiveness methodology</a> and <a href="https://interferencetechnology.com/analysis-shielding-effectiveness-board-level-shielding-apertures/" rel="noopener noreferrer">aperture attenuation analysis for board-level shields</a> prevents costly late-stage mechanical redesigns.
 

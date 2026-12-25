@@ -40,7 +40,7 @@ Integrating a dual-line 50 uH LISN with a passive 0/180-degree RF hybrid splitte
 
 ## Ground Plane Bonding and Safety Limiter Setup
 
-Mount the dual-channel LISN onto a continuous galvanized steel or copper reference ground plane measuring at least 1.5 m by 1.0 m. Elevate the device under test on a 0.4 m insulating wooden or foam block above the plane and keep excess AC cord bundled into a non-inductive figure-eight.
+Mount the dual-channel LISN onto a continuous galvanized steel or copper reference ground plane measuring at least 1.5 m by 1.0 m. Rest the device under test on a 0.4 m insulating wooden or foam block above the plane and keep excess AC cord bundled into a non-inductive figure-eight.
 
 Bond the LISN chassis directly to the reference sheet using a flat copper strap rather than a round green safety wire. A round 30 cm ground lead adds 300 nH of inductance, distorting LISN termination impedance well below 15 MHz.
 
