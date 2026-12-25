@@ -69,6 +69,7 @@ const schemaPayload = jsonLd ?? {
   <meta name="twitter:description" content={description} />
   <meta name="twitter:image" content={fullOgImage} />
   <link rel="alternate" type="application/rss+xml" title={SITE_META.brand} href="/rss.xml" />
+  <link rel="sitemap" type="application/xml" href="/sitemap.xml" />
   <script type="application/ld+json" set:html={JSON.stringify(schemaPayload)} />
 </head>
 <body class="emc-body">
@@ -115,6 +116,7 @@ const schemaPayload = jsonLd ?? {
           <li><a href="/">All Technical Notes</a></li>
           <li><a href="/calculator/">Skin Depth &amp; Near-Field Calculator</a></li>
           <li><a href="/rss.xml">RSS Feed</a></li>
+          <li><a href="/sitemap.xml">Sitemap</a></li>
           <li><a href="/llms.txt">LLMs Index</a></li>
         </ul>
       </div>
