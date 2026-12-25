@@ -1,0 +1,103 @@
+{
+  "id": "emcpretest",
+  "mode": "static",
+  "static_engine": "astro",
+  "domain": "emcpretest.online",
+  "domain_scope": "RF and automotive EMC pre-compliance engineering: CISPR 25, FCC Part 15B, IEC 61000-4-2 ESD, LISN conducted emissions, skin depth, slot aperture cutoffs, and near-field loop probe troubleshooting.",
+  "content_dir": "src/content/notes",
+  "charts_data_dir": "data/charts",
+  "charts_out_dir": "public/charts",
+  "dist_dir": "dist",
+  "url_prefix": "/notes/",
+  "date_field": "pubDate",
+  "build_cmd": "npm run build",
+  "authors": [
+    "rf-bench-desk",
+    "conducted-emc-desk",
+    "shielding-physics-desk"
+  ],
+  "categories": [
+    "Pre-Compliance",
+    "Shielding Physics",
+    "Conducted EMC",
+    "Near-Field Diagnostics"
+  ],
+  "palette": [
+    "#1d4ed8",
+    "#dc2626",
+    "#0f766e",
+    "#7c3aed",
+    "#d97706"
+  ],
+  "bg_axes": "#f8fafc",
+  "header_rgb": [
+    29,
+    78,
+    216
+  ],
+  "footer_rgb": [
+    15,
+    23,
+    42
+  ],
+  "table_wrap_class": "emc-data-wrap",
+  "scroll_hint_class": "emc-scroll-hint",
+  "scroll_hint_text": "Scroll laterally for full sweep columns.",
+  "yt_button_label": "Load Lab Video",
+  "yt_kicker": "Bench Video Reference",
+  "tool_url": "/calculator/",
+  "allowed_domains": [
+    "rohde-schwarz.com",
+    "tek.com",
+    "standards.ieee.org",
+    "ieee.org",
+    "ecfr.gov",
+    "fcc.gov",
+    "eur-lex.europa.eu",
+    "single-market-economy.ec.europa.eu",
+    "webstore.iec.ch",
+    "sae.org",
+    "etsi.org",
+    "interferencetechnology.com",
+    "incompliancemag.com"
+  ],
+  "peer_domains": [],
+  "fallback_standards": [
+    {
+      "code": "47 CFR Part 15",
+      "title": "FCC 47 CFR Part 15 — Radio Frequency Devices",
+      "publisher": "U.S. eCFR / FCC",
+      "url": "https://www.ecfr.gov/current/title-47/chapter-I/subchapter-A/part-15"
+    },
+    {
+      "code": "47 CFR 15.109",
+      "title": "47 CFR 15.109 — Radiated Emission Limits (Class A and Class B)",
+      "publisher": "U.S. eCFR / FCC",
+      "url": "https://www.ecfr.gov/current/title-47/chapter-I/subchapter-A/part-15/subpart-B/section-15.109"
+    },
+    {
+      "code": "47 CFR 15.107",
+      "title": "47 CFR 15.107 — Conducted Emission Limits (150 kHz to 30 MHz)",
+      "publisher": "U.S. eCFR / FCC",
+      "url": "https://www.ecfr.gov/current/title-47/chapter-I/subchapter-A/part-15/subpart-B/section-15.107"
+    },
+    {
+      "code": "Directive 2014/30/EU",
+      "title": "EU Electromagnetic Compatibility (EMC) Directive 2014/30/EU",
+      "publisher": "EUR-Lex",
+      "url": "https://eur-lex.europa.eu/eli/dir/2014/30/oj"
+    },
+    {
+      "code": "EC EMC Guidance",
+      "title": "European Commission Electromagnetic Compatibility Directive Portal",
+      "publisher": "European Commission",
+      "url": "https://single-market-economy.ec.europa.eu/sectors/electrical-and-electronic-engineering-industries-eei/electromagnetic-compatibility-emc-directive_en"
+    },
+    {
+      "code": "IEC 61000-4-2",
+      "title": "IEC 61000-4-2:2008 — Electrostatic Discharge Immunity Test",
+      "publisher": "IEC",
+      "url": "https://webstore.iec.ch/en/publication/4189"
+    }
+  ]
+}
