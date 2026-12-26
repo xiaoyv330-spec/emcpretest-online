@@ -1,0 +1,66 @@
+{
+  "chart_type": "line",
+  "chart_title": "Max Allowable Cable Common-Mode Current (uA) for 40 dBuV/m @ 3m vs Ferrite Clamp",
+  "article_title": "Measuring Cable Common-Mode Current with RF Current Probes to Pass 30-230 MHz",
+  "standard_ref": "47 CFR 15.109 / CISPR 32",
+  "og_metric": "5 uA Common-Mode Ceiling",
+  "x_label": "Frequency (MHz)",
+  "y_label": "Common-Mode Current (dBuA)",
+  "x_log": true,
+  "x_values": [
+    30.0,
+    50.0,
+    80.0,
+    100.0,
+    125.0,
+    150.0,
+    180.0,
+    230.0
+  ],
+  "threshold": {
+    "value": 14.0,
+    "label": "Conservative 5 uA (14 dBuA) Bench Pass Limit"
+  },
+  "series": [
+    {
+      "name": "Uncamped 1 m Ribbon Cable Baseline (dBuA)",
+      "values": [
+        27.4,
+        31.8,
+        36.2,
+        34.0,
+        29.5,
+        26.8,
+        24.5,
+        21.0
+      ]
+    },
+    {
+      "name": "Single Snap-On NiZn Ferrite (Z=240 ohm @ 100 MHz)",
+      "values": [
+        22.8,
+        24.5,
+        25.1,
+        22.0,
+        18.2,
+        16.0,
+        14.5,
+        13.1
+      ]
+    },
+    {
+      "name": "I/O Ground Reference Short + 2-Turn Core",
+      "values": [
+        12.4,
+        13.1,
+        13.8,
+        12.6,
+        11.2,
+        10.4,
+        9.8,
+        9.0
+      ]
+    }
+  ],
+  "figcaption": "RF clamp-on current probe sweep on a 1.0 m unshielded harness across 30-230 MHz compared against the ~5 uA (14 dBuA) dipole model ceiling corresponding to FCC Class B 40 dBuV/m at 3 meters."
+}

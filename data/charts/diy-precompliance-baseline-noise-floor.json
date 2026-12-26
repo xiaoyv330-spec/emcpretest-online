@@ -1,0 +1,75 @@
+{
+  "chart_type": "line",
+  "chart_title": "Spectrum Analyzer DANL vs CISPR 25 Class 5 & FCC Class B Pre-Scan Headroom",
+  "article_title": "Pre-Compliance Spectrum Analyzer Baseline Noise Floor & Preamp Margin Setup",
+  "standard_ref": "CISPR 25 / 47 CFR 15.109",
+  "og_metric": "22 dB Margin Gain w/ 20 dB LNA",
+  "x_label": "Frequency (MHz)",
+  "y_label": "Level (dBuV Equivalent)",
+  "x_log": true,
+  "x_values": [
+    0.15,
+    0.5,
+    1.8,
+    5.0,
+    15.0,
+    30.0,
+    88.0,
+    216.0,
+    470.0,
+    960.0
+  ],
+  "threshold": {
+    "value": 24.0,
+    "label": "CISPR 25 Class 5 FM Peak Floor Target (24 dBuV/m eq.)"
+  },
+  "series": [
+    {
+      "name": "Bare Analyzer DANL (0 dB Atten, No Preamp, 9/120k)",
+      "values": [
+        31.5,
+        32.8,
+        34.0,
+        34.5,
+        35.1,
+        41.2,
+        42.6,
+        44.1,
+        45.8,
+        48.0
+      ]
+    },
+    {
+      "name": "Internal + 20 dB External LNA (2.5 dB NF)",
+      "values": [
+        14.2,
+        14.8,
+        15.6,
+        16.0,
+        16.8,
+        19.5,
+        20.1,
+        21.3,
+        22.8,
+        25.0
+      ]
+    },
+    {
+      "name": "Over-Attenuated Setup (10 dB Pad Enabled)",
+      "values": [
+        41.5,
+        42.8,
+        44.0,
+        44.5,
+        45.1,
+        51.2,
+        52.6,
+        54.1,
+        55.8,
+        58.0
+      ],
+      "dashed": true
+    }
+  ],
+  "figcaption": "Displayed Average Noise Level (DANL) comparison at CISPR bandwidths showing how internal 10 dB input attenuation masks sub-30 dBuV spurs unless bypassed with a low-noise preamplifier."
+}

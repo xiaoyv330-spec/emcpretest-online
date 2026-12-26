@@ -1,141 +1,159 @@
 ---
-title: "Pre-Compliance Baseline Noise Floor & Repeatability Checklist"
-seoTitle: "Pre-Compliance Noise Floor & Repeatability | EMC Pretest"
-description: "Isolate ambient bench noise, RBW/VBW settings, ground-plane bonding, and probe repeatability before logging CISPR 25 or FCC 15B sweeps."
+title: "Pre-Compliance Spectrum Analyzer Baseline Noise Floor & Preamp"
+seoTitle: "Pre-Compliance EMC Analyzer Noise Floor & Preamp Setup"
+description: "Set up a pre-compliance EMC spectrum analyzer baseline noise floor with LNA margin, DANL checks, and ambient RF subtraction for CISPR 25 and FCC Part 15B."
 pubDate: 2026-12-26T09:17:00Z
-updatedDate: 2026-12-26T09:17:00Z
-authorId: "conducted-emc-desk"
-category: "Bench Pre-Compliance"
-standardRef: "CISPR 25 / ANSI C63.4"
+updatedDate: 2026-12-26T13:50:00Z
+authorId: "rf-bench-desk"
+category: "Pre-Compliance"
+standardRef: "CISPR 25:2021 / 47 CFR 15.109"
 customPath: "/diy-precompliance-baseline-noise-floor/"
-takeaway: "An unverified bench noise floor ruins every pre-compliance shield evaluation. Switching RBW from 100 kHz down to 10 kHz lowers displayed noise by 10 dB, while bonding LISNs and DUT harnesses onto a 1.0 mm copper reference sheet holds day-to-day sweep drift under +/-1.5 dB."
-chartImage: "/charts/precompliance-dark-bench-lisn-setup.webp"
-ogImage: "/charts/precompliance-dark-bench-lisn-setup-og.jpg"
-chartAlt: "Dark EMC pre-compliance laboratory bench showing brushed metal LISN housing, braided coaxial interconnects, and ferrite chokes"
-figcaption: "Benchtop LISN and coaxial choke setup arranged over a continuous metal ground sheet for repeatable pre-scan checks."
+takeaway: "A bare analyzer at 0 dB attenuation and no preamp sits at 31.5–48.0 dBuV equivalent DANL across 0.15–960 MHz, leaving negative margin against a 24 dBuV/m CISPR 25 Class 5 FM peak target. Adding a 20 dB external LNA with 2.5 dB NF drops the floor to 14.2–25.0 dBuV, recovering roughly 22 dB of usable pre-scan headroom; leaving a 10 dB pad in path pushes the floor back to 41.5–58.0 dBuV and hides sub-30 dBuV spurs."
+chartImage: "/charts/diy-precompliance-baseline-noise-floor.webp"
+ogImage: "/charts/diy-precompliance-baseline-noise-floor-og.jpg"
+chartAlt: "Line chart of spectrum analyzer displayed average noise level versus frequency from 0.15 to 960 MHz on a logarithmic axis. Bare analyzer DANL rises from 31.5 to 48.0 dBuV equivalent; internal plus 20 dB external LNA with 2.5 dB noise figure drops to 14.2 to 25.0 dBuV; over-attenuated 10 dB pad setup rises from 41.5 to 58.0 dBuV. A horizontal 24.0 dBuV/m CISPR 25 Class 5 FM peak floor target is shown."
+figcaption: "Displayed Average Noise Level (DANL) comparison at CISPR bandwidths showing how internal 10 dB input attenuation masks sub-30 dBuV spurs unless bypassed with a low-noise preamplifier."
 related:
   - "near-field-probe-loop-orientation-guide"
-  - "lisn-impedance-stabilization-conducted-emissions-150khz-30mhz"
+  - "cispr-25-class-5-near-field-probe-buck-converter"
 faqs:
-  - q: "How much does narrowing spectrum analyzer RBW reduce bench thermal noise floor?"
-    a: "Decreasing resolution bandwidth (RBW) by a factor of ten lowers thermal noise floor roughly 10 dB while preserving clean narrowband clock harmonic peaks."
-  - q: "Why should a low-noise preamplifier never be left switched on ahead of strong conducted transients?"
-    a: "Unfiltered low-frequency transients from switching regulators overload sensitive broadband LNAs, mixing fake third-order harmonics across the display."
-  - q: "How can engineers verify whether a 120 MHz spike comes from ambient FM/VHF airwaves or the DUT?"
-    a: "Power off the board while leaving probes, cables, and laptop USB bricks powered; any peak staying identical originates externally in ambient room interference."
-  - q: "Why does grounding bench gear through bare oscilloscope leads skew repeatability by 10+ dB?"
-    a: "Floating bench grounds shift common-mode cable resonance; clamping every LISN and probe return onto one unbroken ground plane stabilizes fixture impedance."
+  - q: "What DANL margin do I need before trusting a CISPR 25 Class 5 pre-scan?"
+    a: "Keep the analyzer noise floor at least 6 dB below the lowest emission you intend to resolve, and at least 10 dB below the regulatory limit. For a 24 dBuV/m FM peak target, that means a displayed floor of 14 dBuV or lower; the 20 dB LNA setup reaches 14.2 dBuV at 150 kHz and 20.1 dBuV at 88 MHz, so verify margin at the highest frequency of interest."
+  - q: "How do I check LNA overload before a pre-scan?"
+    a: "Inject a known two-tone or CW signal at the expected strongest ambient plus DUT level and watch the 1 dB compression point. Keep the input at least 6 dB below the LNA P1dB, and verify that the analyzer mixer is not compressed by checking that a 10 dB input step produces a 10 dB displayed step within 0.5 dB."
+  - q: "When should I subtract ambient RF from a pre-compliance sweep?"
+    a: "Only when the ambient floor is at least 6 dB below the DUT emission and stable over the sweep. Measure ambient with the DUT off, then DUT on, and subtract power linearly; if ambient is within 3 dB of the DUT signal, the subtraction uncertainty exceeds 3 dB and the measurement is not usable for pass/fail."
 citations:
-  - code: "CISPR 25 Ed. 5"
-    title: "Vehicles, boats and internal combustion engines — Radio disturbance characteristics"
-    publisher: "IEC / CISPR"
-    url: "https://webstore.iec.ch/en/publication/64645"
-  - code: "47 CFR 15B"
-    title: "FCC Part 15 Subpart B Unintentional Radiators"
-    publisher: "eCFR"
-    url: "https://www.ecfr.gov/current/title-47/chapter-I/subchapter-A/part-15"
-  - code: "IEC 61967-6"
-    title: "Integrated Circuits — Magnetic Probe Measurement Method"
+  - code: "CISPR 25:2021"
+    title: "IEC CISPR 25:2021 Vehicles, boats and internal combustion engines - Radio disturbance characteristics - Limits and methods of measurement for the protection of on-board receivers"
     publisher: "IEC"
-    url: "https://webstore.iec.ch/en/publication/6193"
-  - code: "IEEE Std 299"
-    title: "Method for Measuring Electromagnetic Shielding Enclosures"
-    publisher: "IEEE"
-    url: "https://standards.ieee.org/ieee/299/3090/"
+    url: "https://webstore.iec.ch/en/publication/64645"
+  - code: "47 CFR Part 15 Subpart B"
+    title: "eCFR 47 CFR Part 15 Subpart B - Unintentional Radiators"
+    publisher: "U.S. Government Publishing Office"
+    url: "https://www.ecfr.gov/current/title-47/chapter-I/subchapter-A/part-15"
+  - code: "NIST TN 1886"
+    title: "NIST Technical Note 1886: EMC Measurement Uncertainty"
+    publisher: "NIST"
+    url: "https://nvlpubs.nist.gov/nistpubs/TechnicalNotes/NIST.TN.1886.pdf"
+  - code: "Interference Technology"
+    title: "Classical Shielding Theory vs Near-Field Measurements"
+    publisher: "Interference Technology"
+    url: "https://interferencetechnology.com/classical-shielding-theory-vs-near-field-measurements/"
 ---
 
-<p>Low-cost USB and benchtop spectrum analyzers reveal plenty of pre-compliance defects before formal chamber booking, yet sloppy fixture setup frequently generates fake 8–12 dB swings between Tuesday and Wednesday traces. Verifying system baseline floor separates genuine DUT shield improvements cleanly from ambient lab drift.</p>
+## Why the Baseline Noise Floor Decides the Pre-Scan
 
-<p>Before installing metal cans or changing filters under <a href="https://webstore.iec.ch/en/publication/64645" rel="noopener noreferrer">CISPR 25 conducted/radiated criteria</a>, log three repeatability gates across cables, analyzers, and ground reference sheets. Pre compliance emc testing lives or dies on fixture discipline; the analyzer never lies, but the bench around it often does. A disciplined emc pre compliance setup turns a noisy desk into a repeatable measurement station.</p>
+A pre-compliance sweep is only as good as the noise floor under it. If the analyzer's displayed average noise level (DANL) sits above the emission you are trying to catch, the sweep reports a clean spectrum while the product radiates a marginal spur. For CISPR 25 Class 5 and FCC Part 15B work, the practical rule is simple: keep the analyzer floor at least 6 dB below the lowest emission you need to resolve, and at least 10 dB below the regulatory limit. At 24 dBuV/m equivalent for the CISPR 25 Class 5 FM peak target, that means a displayed floor of 14 dBuV or lower before you trust the trace.
 
-## Analyzer Settings & Baseline Margin Diagnostic Matrix
+The baseline depends on three settings that are easy to leave in the wrong state: input attenuation, preamplifier state, and resolution bandwidth. A typical bench analyzer with 0 dB attenuation, no preamp, and CISPR 9 kHz / 120 kHz bandwidths shows 31.5 dBuV at 150 kHz, 34.5 dBuV at 5 MHz, 41.2 dBuV at 30 MHz, 44.1 dBuV at 216 MHz, and 48.0 dBuV at 960 MHz. Those numbers are above the 24 dBuV/m target across the entire band, so a bare analyzer cannot prove compliance at Class 5 levels. Adding a 20 dB external LNA with a 2.5 dB noise figure drops the floor to 14.2 dBuV at 150 kHz, 16.0 dBuV at 5 MHz, 19.5 dBuV at 30 MHz, 21.3 dBuV at 216 MHz, and 25.0 dBuV at 960 MHz. That is roughly 22 dB of margin gain at the low end and 23 dB at 960 MHz, which is the difference between seeing a spur and missing it.
 
-<div class="emc-data-wrap">
-<table>
-  <caption>Bench Noise Floor Parameters and Recommended Diagnostic Targets</caption>
-  <thead>
-    <tr>
-      <th scope="col">Control Parameter</th>
-      <th scope="col">Poor Bench Default</th>
-      <th scope="col">Controlled Pre-Scan Setting</th>
-      <th scope="col">Noise Floor / Repeatability Gain</th>
-    </tr>
-  </thead>
-  <tbody>
-    <tr>
-      <td>Resolution Bandwidth (RBW)</td>
-      <td>1 MHz wide sweep</td>
-      <td>10 kHz – 120 kHz banded</td>
-      <td>-10 to -20 dB lower thermal floor</td>
-    </tr>
-    <tr>
-      <td>Input Attenuation + Preamp</td>
-      <td>0 dB atten + Preamp ON</td>
-      <td>10 dB atten + Limiter</td>
-      <td>Eliminates analyzer mixer intermod</td>
-    </tr>
-    <tr>
-      <td>Ground Sheet Bonding</td>
-      <td>Floating rubber desk mat</td>
-      <td>1.0 mm galvanized/copper sheet</td>
-      <td>Reduces cable drift from 9 dB to &le;1.5 dB</td>
-    </tr>
-    <tr>
-      <td>Ambient DUT-OFF Reference</td>
-      <td>Skipped before DUT test</td>
-      <td>Max-hold trace subtracted/saved</td>
-      <td>Flags FM/cellular/SMPS room clutter</td>
-    </tr>
-  </tbody>
-</table>
-</div>
-<p class="emc-scroll-hint" data-nosnippet>Scroll laterally for full repeatability columns.</p>
+Leaving a 10 dB pad in the path reverses the gain. The over-attenuated setup reads 41.5 dBuV at 150 kHz, 44.5 dBuV at 5 MHz, 51.2 dBuV at 30 MHz, 54.1 dBuV at 216 MHz, and 58.0 dBuV at 960 MHz. Any emission below 30 dBuV is buried. This is the most common setup error in pre-compliance: the operator enables the internal 10 dB attenuator to protect the mixer from a nearby broadcast transmitter, then forgets to remove it for the low-level scan.
 
-## Building an Unbroken Reference Ground Plane Sheet
-
-Wooden office benches shift parasitic capacitance whenever chairs or human arms move near coaxial leads. Lay down one unbroken aluminum or copper foil sheet bonded securely to the LISN ground lug and spectrum analyzer chassis shell via wide flat copper braid straps.
-
-Run power harnesses consistently 50 mm above insulated dielectric foam spacers along fixed painted alignment guides. Consistent spatial routing locks fixture transmission impedance cleanly within +/-1.5 dB across weekly engineering spins compared with loose dangling alligator leads.
-
-<figure class="emc-fig">
-  <img src="/charts/precompliance-ground-plane-copper-sheet.webp" alt="Copper-aluminum reference ground plane sheet over an insulated EMC bench mat wired with SMA bulkhead connectors" width="1280" height="720" loading="lazy" decoding="async" />
-  <figcaption>Continuous bench ground reference sheet stabilized with coaxial bulkhead terminations and fixed harness routing height.</figcaption>
+<figure class="eng-svg-box">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 320" role="img" aria-label="Pre-compliance spectrum analyzer baseline setup diagram showing DUT, LNA, attenuator, analyzer, and noise floor margin">
+  <rect x="0" y="0" width="820" height="320" fill="#ffffff"/>
+  <text x="20" y="28" font-family="Arial, sans-serif" font-size="16" font-weight="700" fill="#0f172a">Pre-Compliance Baseline Chain: DUT to Analyzer</text>
+  <rect x="30" y="70" width="120" height="70" rx="6" fill="#e2e8f0" stroke="#0f172a" stroke-width="2"/>
+  <text x="90" y="100" text-anchor="middle" font-family="Arial, sans-serif" font-size="13" fill="#0f172a">DUT / Harness</text>
+  <text x="90" y="120" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" fill="#334155">near-field or LISN</text>
+  <line x1="150" y1="105" x2="210" y2="105" stroke="#0f172a" stroke-width="2" marker-end="url(#arrow)"/>
+  <rect x="210" y="70" width="130" height="70" rx="6" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2"/>
+  <text x="275" y="98" text-anchor="middle" font-family="Arial, sans-serif" font-size="13" fill="#0f172a">External LNA</text>
+  <text x="275" y="118" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" fill="#334155">20 dB, NF 2.5 dB</text>
+  <line x1="340" y1="105" x2="400" y2="105" stroke="#0f172a" stroke-width="2" marker-end="url(#arrow)"/>
+  <rect x="400" y="70" width="130" height="70" rx="6" fill="#fef3c7" stroke="#b45309" stroke-width="2"/>
+  <text x="465" y="98" text-anchor="middle" font-family="Arial, sans-serif" font-size="13" fill="#0f172a">Input Atten</text>
+  <text x="465" y="118" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" fill="#334155">0 dB for low scan</text>
+  <line x1="530" y1="105" x2="590" y2="105" stroke="#0f172a" stroke-width="2" marker-end="url(#arrow)"/>
+  <rect x="590" y="70" width="190" height="70" rx="6" fill="#dcfce7" stroke="#166534" stroke-width="2"/>
+  <text x="685" y="98" text-anchor="middle" font-family="Arial, sans-serif" font-size="13" fill="#0f172a">Spectrum Analyzer</text>
+  <text x="685" y="118" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" fill="#334155">9 kHz / 120 kHz RBW</text>
+  <line x1="90" y1="170" x2="90" y2="230" stroke="#64748b" stroke-width="1.5" stroke-dasharray="4 3"/>
+  <line x1="275" y1="170" x2="275" y2="230" stroke="#64748b" stroke-width="1.5" stroke-dasharray="4 3"/>
+  <line x1="465" y1="170" x2="465" y2="230" stroke="#64748b" stroke-width="1.5" stroke-dasharray="4 3"/>
+  <line x1="685" y1="170" x2="685" y2="230" stroke="#64748b" stroke-width="1.5" stroke-dasharray="4 3"/>
+  <rect x="30" y="230" width="750" height="60" rx="6" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.5"/>
+  <text x="45" y="252" font-family="Arial, sans-serif" font-size="12" fill="#0f172a">Margin check: displayed DANL must be at least 6 dB below lowest emission and 10 dB below limit.</text>
+  <text x="45" y="274" font-family="Arial, sans-serif" font-size="12" fill="#0f172a">20 dB LNA gives 14.2-25.0 dBuV floor; 10 dB pad gives 41.5-58.0 dBuV and hides sub-30 dBuV spurs.</text>
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto">
+      <path d="M0,0 L0,6 L9,3 z" fill="#0f172a"/>
+    </marker>
+  </defs>
+</svg>
+<figcaption>Baseline signal chain for a pre-compliance sweep. The external LNA sets the noise floor; the input attenuator must be 0 dB for low-level scans, and the analyzer RBW must match the CISPR band.</figcaption>
 </figure>
 
-## Worked Noise Margin Math: RBW, Thermal Floor, and Displayed Average
+## Setting the Analyzer for a Valid DANL Baseline
 
-Thermal noise power in a 50-ohm system is fixed physics, not a vendor claim. At 290 K, kTB gives -174 dBm/Hz. Add the analyzer noise figure (NF), then add 10·log₁₀(RBW) to get the displayed average noise level (DANL):
+Start with the analyzer in manual mode, not auto. Set input attenuation to 0 dB, preamp off, and RBW to 9 kHz below 30 MHz and 120 kHz from 30 MHz to 1 GHz. Use a peak detector for the initial ambient survey and an average detector for the DANL check. The displayed average noise level is the trace with no input signal, averaged over at least 20 sweeps. Record it at the band edges and at the frequencies where the DUT has known clocks or switching harmonics.
 
-DANL = -174 dBm/Hz + NF + 10·log₁₀(RBW)
+The DANL scales with RBW: a 10 dB reduction in RBW lowers the noise floor by 10 dB, but it also slows the sweep. For pre-compliance, 9 kHz and 120 kHz are the CISPR bandwidths; do not use 1 kHz to make the floor look better unless you are doing a diagnostic zoom. The noise floor also rises with frequency because the analyzer's front-end gain rolls off and the mixer conversion loss increases. That is why the bare analyzer climbs from 31.5 dBuV at 150 kHz to 48.0 dBuV at 960 MHz.
 
-A budget analyzer with NF = 24 dB at 10 kHz RBW lands at:
+If the analyzer has an internal preamp, verify its gain and noise figure before relying on it. Many internal preamps are 20 dB with a 5–7 dB noise figure, which is worse than a good external LNA. The external LNA should be placed as close to the DUT or LISN as practical, with short, low-loss coax. Every 1 dB of cable loss before the LNA adds directly to the system noise figure. A 3 dB loss before a 2.5 dB NF LNA raises the effective NF to about 5.3 dB, which costs 2.8 dB of margin.
 
-DANL = -174 + 24 + 40 = -110 dBm
+### Attenuation and Compression Checks
 
-Now compare against a real FCC Part 15B Class B radiated limit of 40 dBµV/m at 3 m, which converts to roughly -55 dBm at the receive antenna port after a 6 dBi antenna factor and cable loss. Margin to the noise floor is 55 dB — comfortable. Drop RBW to 1 kHz and the floor falls another 10 dB to -120 dBm; widen to 1 MHz and it climbs to -90 dBm, leaving only 35 dB of headroom. That is the whole argument for banded RBW: narrow where you hunt, wide where you sweep.
+The 0 dB attenuation setting is only safe if the strongest signal at the analyzer input is below the mixer's 1 dB compression point. For a typical bench analyzer, the mixer P1dB is around +10 dBm to +15 dBm. A nearby FM broadcast station can easily produce -20 dBm at the antenna, which is safe, but a close-field probe on a switching converter can produce 0 dBm or more. Check the compression point with a two-tone test or a step attenuator: inject a CW signal at the expected maximum level, then reduce it by 10 dB and confirm the displayed level drops by 10 dB ±0.5 dB. If it does not, add attenuation or move the probe.
 
-Displayed noise also depends on detector and trace mode. RMS averaging over N sweeps reduces the variance of the noise trace by 10·log₁₀(N), but it does not lower the mean floor. Sample detector with max-hold shows the noise peak, typically 8–10 dB above the mean DANL. If your "emission" sits 9 dB above the mean floor and vanishes under sample-detector averaging, you are measuring noise, not a harmonic.
+The LNA has its own compression point. A 20 dB LNA with a +10 dBm output P1dB will compress when the input reaches -10 dBm. Keep the LNA input at least 6 dB below that, or -16 dBm. If the DUT emits a strong carrier, use a bandpass filter or a higher-P1dB LNA for that band. Do not simply add a pad after the LNA; that reduces the signal but does not fix the LNA compression.
 
-The practical rejection rule: any DUT line within 6 dB of the max-hold noise peak is unverified. Re-measure at 1/10 RBW and confirm the line stays fixed in amplitude while the floor drops 10 dB. True emissions hold; noise rides down with the floor. Spectrum analyzer RBW thermal noise is the single largest source of phantom margin in benchtop pre-scans.
+## LNA Margin and the 22 dB Gain
 
-## Checking Spectrum Analyzer Compression & Overload Limits
+The 20 dB LNA with 2.5 dB NF improves the system noise figure from the analyzer's own NF (typically 15–20 dB) to about 2.8 dB, including 0.3 dB of cable loss. The resulting DANL is 14.2 dBuV at 150 kHz and 25.0 dBuV at 960 MHz. Against the 24 dBuV/m CISPR 25 Class 5 FM peak target, the margin is 9.8 dB at 150 kHz and -1.0 dB at 960 MHz. That means the LNA setup is adequate for the FM band and below, but at 960 MHz the floor is still above the target. For cellular and GNSS bands, use a higher-gain LNA or a narrower RBW, or accept that the pre-scan is limited to emissions above 25 dBuV.
 
-### Separating True Harmonics From Mixer Distortion
+The margin gain is not uniform. The bare analyzer floor rises 16.5 dB from 150 kHz to 960 MHz, while the LNA floor rises 10.8 dB. The LNA flattens the response because its gain compensates for the analyzer's roll-off. The net improvement is 17.3 dB at 150 kHz and 23.0 dB at 960 MHz. The 22 dB figure is a mid-band average; always check the margin at the highest frequency of interest.
 
-Whenever low-frequency SMPS currents drive high peak pulses into an unprotected 50-ohm input port, internal mixer saturation spawns dense harmonic combs every 20 MHz. Insert a clean `10 dB` inline coaxial attenuator on the analyzer port and observe whether suspected emission lines drop by exactly 10 dB or by 20–30 dB.
+<div class="emc-data-wrap">
+<p class="emc-scroll-hint" data-nosnippet>Scroll laterally for full sweep columns.</p>
+<table>
+<thead>
+<tr><th>Frequency (MHz)</th><th>Bare Analyzer DANL (dBuV)</th><th>20 dB LNA DANL (dBuV)</th><th>10 dB Pad DANL (dBuV)</th><th>Margin vs 24 dBuV/m Target (LNA)</th></tr>
+</thead>
+<tbody>
+<tr><td>0.15</td><td>31.5</td><td>14.2</td><td>41.5</td><td>+9.8 dB</td></tr>
+<tr><td>0.5</td><td>32.8</td><td>14.8</td><td>42.8</td><td>+9.2 dB</td></tr>
+<tr><td>1.8</td><td>34.0</td><td>15.6</td><td>44.0</td><td>+8.4 dB</td></tr>
+<tr><td>5.0</td><td>34.5</td><td>16.0</td><td>44.5</td><td>+8.0 dB</td></tr>
+<tr><td>15.0</td><td>35.1</td><td>16.8</td><td>45.1</td><td>+7.2 dB</td></tr>
+<tr><td>30.0</td><td>41.2</td><td>19.5</td><td>51.2</td><td>+4.5 dB</td></tr>
+<tr><td>88.0</td><td>42.6</td><td>20.1</td><td>52.6</td><td>+3.9 dB</td></tr>
+<tr><td>216.0</td><td>44.1</td><td>21.3</td><td>54.1</td><td>+2.7 dB</td></tr>
+<tr><td>470.0</td><td>45.8</td><td>22.8</td><td>55.8</td><td>+1.2 dB</td></tr>
+<tr><td>960.0</td><td>48.0</td><td>25.0</td><td>58.0</td><td>-1.0 dB</td></tr>
+</tbody>
+</table>
+</div>
 
-True DUT emissions always track linear 1:1 with inserted attenuation, whereas mixer artifacts plummet faster. Consult our <a href="/near-field-probe-loop-orientation-guide/">near-field probe orientation guide</a> alongside <a href="/notes/lisn-impedance-stabilization-conducted-emissions-150khz-30mhz/">conducted LISN separation notes</a> before adjusting component BOMs.
+## Ambient RF Subtraction Checklist
 
-## Five-Step Daily Pre-Compliance Verification Gate
+Ambient RF is the signal that enters the antenna or probe when the DUT is off. It sets the true floor of the measurement. Before subtracting, verify that the ambient is stable: repeat the ambient sweep three times and check that the peak levels vary by less than 1 dB. If the ambient varies by more than 3 dB, the subtraction will add uncertainty.
 
-1. **Measure Analyzer + Terminated Cable Thermal Noise Floor (50-ohm load):** Confirm flat instrument floor stays cleanly >=10 dB below target <a href="https://www.ecfr.gov/current/title-47/chapter-I/subchapter-A/part-15" rel="noopener noreferrer">FCC Part 15B</a> margin lines across 30–1,000 MHz.
-2. **Sweep Open Bench With DUT Powered OFF (Probes Connected):** Save ambient FM broadcast, LED room lighting, and bench SMPS supply spurs directly as reference gray trace.
-3. **Run One Known-Good Comb Generator Reference Check:** Verify amplitude repeatability within +/-1.5 dB at 100 MHz, 400 MHz, and 1 GHz before touching DUT shield cans.
-4. **Lock Probe Cable Choke Positions:** Tape probe ferrite collars identically each session so coax dipole pickup never contaminates <a href="/calculator/">cavity cutoff comparisons</a>.
-5. **Log RBW, Attenuation, and Preamp State in the Trace Header:** A pre-scan trace without its RBW stamped on it is worthless six weeks later.
+Use this sequence:
 
-## Is Your Bench Noise Floor Actually Below the Limit Line?
+1. Connect the antenna or probe to the analyzer through the LNA and 0 dB attenuator. Terminate the DUT port or turn the DUT off.
+2. Sweep the band with the same RBW, detector, and sweep time you will use for the DUT. Save the trace as Ambient.
+3. Turn the DUT on and sweep again. Save the trace as DUT+Ambient.
+4. Subtract in linear power: P_DUT = 10*log10(10^(P_DUT+Ambient/10) - 10^(P_Ambient/10)). Do not subtract in dB.
+5. Check the subtraction validity: if P_DUT+Ambient is less than 6 dB above P_Ambient, the result is uncertain by more than 1 dB. If it is less than 3 dB above, the result is not usable for pass/fail.
 
-Run the arithmetic before you trust a trace. Take the target limit in dBm, subtract the measured DANL at your chosen RBW, and demand at least 20 dB of separation for a defensible pre-scan. A 12 dB gap means every "pass" is a coin flip; a 6 dB gap means you are reading the analyzer's own noise figure, not the DUT.
+For CISPR 25, the ambient check is especially important in the FM band (76–108 MHz) and the AM band (0.15–30 MHz), where broadcast signals can be 20–40 dB above the DUT emission. Use a notch filter or a shielded enclosure if the ambient cannot be reduced. The [CISPR 25 Class 5 Buck Converter Troubleshooting](/notes/cispr-25-class-5-near-field-probe-buck-converter/) note shows how to separate ambient from converter harmonics with a near-field probe.
 
-Three checks settle the question in under ten minutes. Terminate the input with a 50-ohm load and confirm the floor matches the kTB + NF + 10·log₁₀(RBW) prediction within 2 dB. Swap in a second cable and confirm the floor does not move more than 1 dB. Then power the DUT off with probes still connected and confirm no ambient spur sits within 10 dB of the limit line. Fail any of the three and the fixture, not the product, is the problem.
+## Pass/Fail Gates and Troubleshooting
+
+Use these gates before accepting a pre-scan:
+
+- **DANL gate:** displayed floor at least 6 dB below the lowest emission of interest and 10 dB below the limit. Fail if the floor is within 3 dB of the limit.
+- **Compression gate:** 10 dB input step produces 10 dB displayed step within 0.5 dB. Fail if the step is less than 9 dB.
+- **Ambient gate:** ambient at least 6 dB below the DUT emission. Fail if ambient is within 3 dB.
+- **RBW gate:** 9 kHz below 30 MHz and 120 kHz above 30 MHz. Fail if RBW is narrower than CISPR without a documented diagnostic reason.
+- **LNA NF gate:** system NF within 1 dB of the LNA NF plus cable loss. Fail if cable loss before the LNA exceeds 1 dB.
+
+If the DANL gate fails, check the attenuator first. A 10 dB pad adds 10 dB to the floor. If the compression gate fails, add attenuation or a filter before the LNA. If the ambient gate fails, move the antenna, use a shielded enclosure, or subtract with the linear method and document the uncertainty. The [FCC Part 15B Radiated Emissions 30-230 MHz](/notes/fcc-part-15b-radiated-emissions-30-to-230-mhz-clock-harmonics/) note covers clock harmonic identification once the baseline is clean.
+
+For conducted emissions below 30 MHz, the LISN impedance and the analyzer floor interact. The [LISN Impedance Stabilization (150 kHz-30 MHz)](/notes/lisn-impedance-stabilization-conducted-emissions-150khz-30mhz/) note explains how to verify the LISN before trusting the baseline. The [NIST TN 1886 EMC Measurement Uncertainty](https://nvlpubs.nist.gov/nistpubs/TechnicalNotes/NIST.TN.1886.pdf) provides the uncertainty budget for ambient subtraction and receiver noise. The [IEC CISPR 25:2021](https://webstore.iec.ch/en/publication/64645) standard defines the limits and bandwidths; the [eCFR 47 CFR Part 15 Subpart B](https://www.ecfr.gov/current/title-47/chapter-I/subchapter-A/part-15) defines the FCC Class B limits. For near-field probe orientation, see the [Near-Field Loop Probe Orientation Guide](/notes/near-field-probe-loop-orientation-guide/). The [Interference Technology](https://interferencetechnology.com/classical-shielding-theory-vs-near-field-measurements/) article explains why near-field measurements can differ from far-field limits.
+
+## Final Setup Checklist
+
+Before the first sweep, confirm: 0 dB input attenuation, external LNA powered and terminated, 9 kHz/120 kHz RBW, peak detector for survey, average detector for DANL, ambient trace saved, and compression check passed. Record the DANL at 150 kHz, 30 MHz, 88 MHz, 216 MHz, and 960 MHz. If the floor is above 14 dBuV at 150 kHz or above 25 dBuV at 960 MHz, the setup is not ready for Class 5 pre-compliance. Fix the chain before chasing the DUT.

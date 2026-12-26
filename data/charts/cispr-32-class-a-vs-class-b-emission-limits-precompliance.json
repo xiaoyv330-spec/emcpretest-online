@@ -1,0 +1,71 @@
+{
+  "chart_type": "line",
+  "chart_title": "CISPR 32 / EN 55032 Radiated Quasi-Peak Limits Scaled to 3m Chamber Distance",
+  "article_title": "CISPR 32 Class A vs Class B Radiated & Conducted Limits: Pre-Compliance Guide",
+  "standard_ref": "CISPR 32:2015 / AMD1",
+  "og_metric": "10 dB Class B Stricter Margin",
+  "x_label": "Frequency (MHz)",
+  "y_label": "Quasi-Peak / Average Limit at 3 m (dBuV/m)",
+  "x_log": true,
+  "x_values": [
+    30.0,
+    88.0,
+    216.0,
+    230.0,
+    500.0,
+    1000.0,
+    1500.0,
+    3000.0,
+    6000.0
+  ],
+  "threshold": {
+    "value": 40.0,
+    "label": "Class B 30-230 MHz Residential Baseline (40 dBuV/m @ 3m eq.)"
+  },
+  "series": [
+    {
+      "name": "CISPR 32 Class A (Industrial/Commercial @ 3m eq.)",
+      "values": [
+        50.0,
+        50.0,
+        50.0,
+        57.0,
+        57.0,
+        57.0,
+        56.0,
+        60.0,
+        60.0
+      ]
+    },
+    {
+      "name": "CISPR 32 Class B (Residential/Domestic @ 3m eq.)",
+      "values": [
+        40.0,
+        40.0,
+        40.0,
+        47.0,
+        47.0,
+        47.0,
+        50.0,
+        54.0,
+        54.0
+      ]
+    },
+    {
+      "name": "Recommended Bench Pre-Scan Target (-6 dB Margin)",
+      "values": [
+        34.0,
+        34.0,
+        34.0,
+        41.0,
+        41.0,
+        41.0,
+        44.0,
+        48.0,
+        48.0
+      ],
+      "dashed": true
+    }
+  ],
+  "figcaption": "Radiated disturbance limit lines (dBuV/m scaled using 20*log10(10/3) = +10.46 dB where 10 m limits apply) across 30 MHz to 6 GHz comparing Class A commercial vs Class B residential thresholds."
+}

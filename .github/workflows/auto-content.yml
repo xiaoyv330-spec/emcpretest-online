@@ -52,7 +52,7 @@ jobs:
           TAVILY_API_KEYS: ${{ secrets.TAVILY_API_KEYS }}
           SERPER_API_KEYS: ${{ secrets.SERPER_API_KEYS }}
           SERPAPI_API_KEYS: ${{ secrets.SERPAPI_API_KEYS }}
-          START_AFTER_DATE: "2027-02-02"
+          START_AFTER_DATE: "2027-02-05"
         run: |
           ARGS="--config scripts/autopilot_config.json"
           if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
