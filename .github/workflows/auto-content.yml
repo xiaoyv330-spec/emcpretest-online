@@ -1,9 +1,6 @@
-name: Auto Content Engine (emcpretest.online)
+name: Auto Content Engine (emcpretest.online - Disabled)
 
 on:
-  schedule:
-    # Weekly staggered UTC trigger
-    - cron: "17 9 * * 1"
   workflow_dispatch:
     inputs:
       dry_run:
@@ -24,6 +21,7 @@ permissions:
 
 jobs:
   auto-content:
+    if: false # Disabled: replaced external LLM generation with built-in Markdown queue + scheduled-rebuild.yml
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:

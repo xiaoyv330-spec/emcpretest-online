@@ -1,0 +1,66 @@
+{
+  "chart_type": "line",
+  "chart_title": "GTEM 3-Axis Correlated Field vs. 3m OATS Peak Radiated Delta (dB)",
+  "article_title": "GTEM Cell vs. 3-Meter OATS Correlation for Shielded PCB Pre-Scans",
+  "standard_ref": "IEC 61000-4-20 / CISPR 32",
+  "og_metric": "+/-2.8 dB Above 300 MHz",
+  "x_label": "Frequency (MHz)",
+  "y_label": "Relative Shield Attenuation (dB)",
+  "x_log": true,
+  "x_values": [
+    50,
+    100,
+    200,
+    300,
+    500,
+    1000,
+    2400,
+    5000
+  ],
+  "threshold": {
+    "value": 20.0,
+    "label": "Minimum Target Vent Attenuation (20 dB)"
+  },
+  "series": [
+    {
+      "name": "3m OATS Reference Attenuation (dB)",
+      "values": [
+        14.2,
+        19.5,
+        26.8,
+        31.4,
+        34.0,
+        29.8,
+        24.5,
+        19.2
+      ]
+    },
+    {
+      "name": "GTEM 3-Axis Total Radiated Power Est. (dB)",
+      "values": [
+        10.4,
+        15.8,
+        24.9,
+        30.2,
+        32.8,
+        30.6,
+        25.1,
+        20.4
+      ]
+    },
+    {
+      "name": "GTEM Single-Axis Unrotated Error (dB)",
+      "values": [
+        4.1,
+        8.9,
+        17.2,
+        21.0,
+        23.4,
+        18.5,
+        14.0,
+        11.2
+      ],
+      "dashed": true
+    }
+  ]
+}

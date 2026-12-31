@@ -2,8 +2,8 @@
 title: "Spectrum Analyzer RBW, Peak vs Quasi-Peak Detector Dwell Margins in"
 seoTitle: "Quasi-Peak vs Peak Detector EMC RBW Dwell Margins"
 description: "Quantify quasi-peak vs peak detector offsets, CISPR 9 kHz/120 kHz RBW dwell margins, and sweep-time errors for reliable EMC pre-compliance scans."
-pubDate: 2027-01-28T09:28:44Z
-updatedDate: 2027-01-28T09:28:44Z
+pubDate: 2027-02-20T09:28:44Z
+updatedDate: 2027-02-20T09:28:44Z
 authorId: "rf-bench-desk"
 category: "Pre-Compliance"
 standardRef: "CISPR 16-1-1 / 47 CFR 15"

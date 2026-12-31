@@ -2,8 +2,8 @@
 title: "CISPR 32 Class A vs Class B Limits: Radiated & Conducted"
 seoTitle: "CISPR 32 Class A vs Class B Limits: Pre-Compliance"
 description: "Compare CISPR 32 Class A vs Class B radiated and conducted limits, 3 m vs 10 m distance correction, above-1 GHz rules, and EN 55032/FCC equivalence for bench pre-compliance."
-pubDate: 2027-01-14T08:19:14Z
-updatedDate: 2027-01-14T08:19:14Z
+pubDate: 2027-01-31T08:19:14Z
+updatedDate: 2027-01-31T08:19:14Z
 authorId: "rf-bench-desk"
 category: "Pre-Compliance"
 standardRef: "CISPR 32:2015 / AMD1:2019"

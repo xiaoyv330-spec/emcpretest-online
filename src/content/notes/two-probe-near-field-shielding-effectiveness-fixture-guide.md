@@ -2,8 +2,8 @@
 title: "Two-Probe Near-Field Shielding Effectiveness Bench Fixture Guide"
 seoTitle: "Two-Probe Shielding Effectiveness Bench Fixture Method"
 description: "Configure a repeatable two-probe VNA bench fixture to measure 30 MHz to 3 GHz board-level shield insertion loss, dynamic range, and lid seam leaks."
-pubDate: 2027-01-09T10:43:00Z
-updatedDate: 2027-01-09T10:43:00Z
+pubDate: 2027-01-20T10:43:28Z
+updatedDate: 2027-01-20T10:43:28Z
 authorId: "shielding-physics-desk"
 category: "Shielding Physics"
 standardRef: "IEEE Std 299.1-2013"

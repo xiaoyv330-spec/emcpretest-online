@@ -1,18 +1,20 @@
+# EMC Pretest Lab Notes — Search & AI Indexing Rules
 User-agent: *
 Allow: /
+Allow: /notes/
 Allow: /llms.txt
 Allow: /llms-full.txt
+Disallow: /cdn-cgi/
 
 User-agent: Googlebot
 Allow: /
 Allow: /llms.txt
-Allow: /llms-full.txt
 
 User-agent: Bingbot
 Allow: /
 Allow: /llms.txt
-Allow: /llms-full.txt
 
+# AI Retrieval & Answer Engines
 User-agent: GPTBot
 Allow: /
 Allow: /llms.txt
@@ -21,12 +23,10 @@ Allow: /llms-full.txt
 User-agent: OAI-SearchBot
 Allow: /
 Allow: /llms.txt
-Allow: /llms-full.txt
 
 User-agent: ChatGPT-User
 Allow: /
 Allow: /llms.txt
-Allow: /llms-full.txt
 
 User-agent: ClaudeBot
 Allow: /
@@ -36,16 +36,13 @@ Allow: /llms-full.txt
 User-agent: PerplexityBot
 Allow: /
 Allow: /llms.txt
-Allow: /llms-full.txt
 
 User-agent: Google-Extended
 Allow: /
 Allow: /llms.txt
-Allow: /llms-full.txt
 
 User-agent: Applebot-Extended
 Allow: /
 Allow: /llms.txt
-Allow: /llms-full.txt
 
 Sitemap: https://emcpretest.online/sitemap.xml

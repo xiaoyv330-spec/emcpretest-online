@@ -2,8 +2,8 @@
 title: "Calibrating a 5 uH Bench LISN for DC-DC Shielded Buck Tests"
 seoTitle: "5 uH DC-DC LISN Calibration for Conducted Pre-Compliance"
 description: "Verify bench 5 uH DC LISN impedance, insertion loss, and common-mode choking on shielded automotive buck converters from 150 kHz to 30 MHz."
-pubDate: 2027-01-23T15:08:00Z
-updatedDate: 2027-01-23T15:08:00Z
+pubDate: 2027-02-15T15:08:22Z
+updatedDate: 2027-02-15T15:08:22Z
 authorId: "conducted-emc-desk"
 category: "Conducted Diagnostics"
 standardRef: "CISPR 25 / 47 CFR 15B"

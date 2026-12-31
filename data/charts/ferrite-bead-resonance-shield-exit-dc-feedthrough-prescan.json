@@ -1,0 +1,70 @@
+{
+  "chart_type": "line",
+  "chart_title": "0603 600-Ohm Ferrite Bead Impedance vs. DC Bias Under Shield Wall",
+  "article_title": "Ferrite Bead Self-Resonance on Shielded Power Feedthroughs",
+  "standard_ref": "FCC 47 CFR 15.107 / CISPR 25",
+  "og_metric": "78% Impedance Drop @ 450 mA",
+  "x_label": "Frequency (MHz)",
+  "y_label": "Magnitude |Z| (Ohms)",
+  "x_log": true,
+  "x_values": [
+    10,
+    30,
+    50,
+    100,
+    200,
+    350,
+    500,
+    1000,
+    2400
+  ],
+  "threshold": {
+    "value": 150.0,
+    "label": "Minimum Effective Choke Floor (150 Ohm)"
+  },
+  "series": [
+    {
+      "name": "0 mA DC Bias (Rated 600 Ohm @ 100 MHz)",
+      "values": [
+        125,
+        290,
+        430,
+        610,
+        580,
+        410,
+        275,
+        140,
+        62
+      ]
+    },
+    {
+      "name": "450 mA DC Bias (Saturated Core)",
+      "values": [
+        38,
+        65,
+        92,
+        132,
+        118,
+        86,
+        59,
+        34,
+        18
+      ]
+    },
+    {
+      "name": "120-Ohm High-I Bead + 10 nF Feedthrough Pi",
+      "values": [
+        95,
+        185,
+        280,
+        420,
+        510,
+        495,
+        440,
+        320,
+        210
+      ],
+      "dashed": true
+    }
+  ]
+}

@@ -2,8 +2,8 @@
 title: "RF Current Probe Common Mode Emissions: 30–230 MHz Cable Fix"
 seoTitle: "RF Current Probe Common Mode Emissions 30–230 MHz"
 description: "Measure cable common-mode current with RF current probes to pass 30–230 MHz radiated limits. Includes 5 µA/m ceiling math, ferrite clamp attenuation, and bench gates."
-pubDate: 2027-02-01T11:18:47Z
-updatedDate: 2027-02-01T11:18:47Z
+pubDate: 2027-02-23T11:18:47Z
+updatedDate: 2027-02-23T11:18:47Z
 authorId: "rf-bench-desk"
 category: "Near-Field Diagnostics"
 standardRef: "47 CFR 15.109 / CISPR 32 / MIL-STD-461G CE102 & RE102"
